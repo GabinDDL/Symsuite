@@ -1,93 +1,143 @@
-# dudillieu-lin-pprog-2024
+# Symsuite
 
+## Auteurs
 
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://moule.informatique.univ-paris-diderot.fr/linm/dudillieu-lin-pprog-2024.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-- [ ] [Set up project integrations](https://moule.informatique.univ-paris-diderot.fr/linm/dudillieu-lin-pprog-2024/-/settings/integrations)
-
-## Collaborate with your team
-
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
+- Gabin Dudillieu
+- Michel Lin
 
 ## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Le sujet du projet consiste en l'implémentation d'un jeu en OCaml déjà existant nommé "[Best Fiends](https://bestfiends.com/)", qui est un jeu de puzzle de type "tile-matching".
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Voici une image d'un niveau du jeu:
+![image](./resources/readme/game.jpg){width=200px}
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Le gameplay de "Best Fiends" possède des éléments de stratégie et de progression de personnages. Voici un résumé détaillé de son gameplay :
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### Mécanique de jeu :
+Le cœur du jeu repose sur une grille de tuiles colorées. Pour attaquer les ennemis, le joueur dois faire correspondre trois tuiles ou plus de la même couleur. Chaque correspondance déclenche une attaque des alliés, contre les ennemis. Plus la chaîne de tuiles que tu connectes est longue, plus les attaques sont puissantes.
+Les tuiles peuvent etre de plusieurs nature différentes.
+ * tuiles de couleurs
+ * des boosters 
+ * des obstacles
+ * bombes etc ..
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+![image](./resources/readme/gameplay.jpg){width=200px}
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### Les Alliés :
+Chaque allié est associé à une couleur spécifique de tuile (rouge, vert, bleu, jaune, etc.). Lorsque le joueur fait correspondre des tuiles de la même couleur qu'un allié, c'est lui qui attaque les ennemis. Ils ont des capacités uniques, par exemple :
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+![image](./resources/readme/allies.png){width=400px}
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Brute : attaque les ennemis et provoque des dégâts supplémentaires.
+Multiple : peut tirer des projectiles qui touchent plusieurs ennemis à la fois.
+Au fur et à mesure que celui-ci progresse dans le jeu, le joueur débloque de nouveaux alliés que celui-ci peut ajouter à ton équipe. Chaque allié peut aussi évoluer et devenir plus fort en augmentant de niveau, ce qui améliore ses capacités.
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+### Les Ennemis :
+Ils sont les antagonistes dans chaque niveau. Ils occupent généralement une position en haut de l’écran. Leur barre de vie diminue à mesure que le joueur réussis des correspondances de tuiles et attaque avec les alliés. Certains ennemis sont protégés par des boucliers ou possèdent des résistances, ajoutant un défi supplémentaire. Les niveaux deviennent plus complexes au fur et à mesure de la progression.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+![image](./resources/readme/ennemy.png){width=200px}
 
-## License
-For open source projects, say how it is licensed.
+### Objectifs des Niveaux :
+Les niveaux ont des objectifs spécifiques, tels que :
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Vaincre un certain nombre d'ennemis.
+Collecter des ressources (comme des fleurs ou des diamants) en les faisant correspondre avec les tuiles de la grille.
+Détruire des blocs ou des obstacles qui empêchent les tuiles de tomber correctement.
+Et encore d'autres.
+Ces objectifs varient d’un niveau à l’autre, ce qui rend chaque niveau unique en termes de stratégie.
+
+![image](./resources/readme/goals.png){width=200px}
+
+### Boosters et Capacités Spéciales :
+Au fil du jeu, le joueur débloque des boosters qui peuvent aider à surmonter des niveaux difficiles. Par exemple :
+
+![image](./resources/readme/bonus.png){width=200px}
+
+Des bombes qui explosent et détruisent de grandes sections de la grille.
+Des rayons laser qui touchent les ennemis à distance.
+Des bonus de combo qui se déclenchent lorsque celui-ci matche un grand nombre de tuiles en une seule fois.
+Ces boosters peuvent être activés en créant de longues chaînes ou via des objets spécifiques à certains niveaux.
+
+![image](./resources/readme/bonus_gameplay.png){width=200px}
+
+### Évolution des alliés :
+Un aspect central du jeu est la progression et l’évolution des alliés. Ceux-ci peuvent augmenter de niveau, ce qui :
+
+Augmente leur puissance d'attaque.
+Améliore leurs capacités spéciales.
+
+![image](./resources/readme/allies_upgrade.png){width=200px}
+
+### Système de Progression :
+Cartes du Jeu: Chaque niveau devient de plus en plus complexe.
+
+Boss : À la fin de chaque section du jeu, le joueur affronte un boss, un ennemi plus puissant avec une barre de vie plus élevée et des attaques spéciales.
+
+![image](./resources/readme/map.png){width=200px}
+
+### Aide aux joueurs  : 
+Le jeu propose des aides au joueurs sous différentes formes :
+* Plus long chemin automatique
+* Indication de mouvement possible après un certains temps d'inactivité
+* Une IA qui joue seul un niveau  
+
+![exemple d'aide: recherche du plus long chemin](./resources/readme/demo_longest_path.mov){width=200px}
+### Stratégie et Planification :
+Même si le jeu suit une mécanique simple, il exige de la planification. Pour réussir les niveaux, le joueur dois souvent faire attention à l’ordre des correspondances de tuiles pour maximiser les dégâts contre les ennemis ou libérer des blocs qui obstruent la grille.
+
+En résumé, le jeu combine le gameplay des puzzles tile-matching avec des éléments de progression de personnages et une stratégie simple mais pas évidente.
+
+## Problème du projet
+
+Le problème principal est l'implémentation d'un jeu tout d'abord en OCaml, avec une interface graphique mêlant le gameplay tiles-matching et la progression avec les niveaux et les alliés. Le jeu se jouera à la souris.
+
+## Objectifs
+
+- Implémenter toutes les règles de bases du jeu, c'est-à-dire les alliés, les bonus, les différents types de cases, ...
+- Avoir une interface graphique dynamique.
+- Avoir un système de progression efficace avec l'augmentation des niveaux des alliés ainsi que ceux des niveaux.
+- Avoir un système de sauvegarde.
+- Avoir un système d'aide au joueur qui aide à trouver une solution possible (pas forcement optimal) pour faire des dégâts à l'ennemi.
+- Implémenter un systeme d'aide avancé, qui donnerait une solution optimal selon un plateau donné à l'aide d'algorithmie de graphe (plus long chemin, problème du  voyageur,...).
+
+## Testabilité
+
+- Avoir une CI.
+- Implémenter des tests unitaires, avec Alcotest et QCheck.
+
+## Originalité du projet
+
+Le système de progression couplé avec le gameplay type puzzle, mêlant algorithmique des graphes et gestionnement, en fait pour nous, une implémentation original d'un jeu, surtout dans un langage fonctionnel comme OCaml, qui n'est pas destiné à la programmation orientée objet, qui celui-ci est majoritairement utilisé dans la programmation de jeu avec interface graphique.
+
+De plus, il n'existe pas d'API en OCaml implémentant ce jeu ou certaines parties de gameplay, ce qui en fait pour nous un jeu original à implémenter.
+
+## Calendrier
+###### (Les dates sont là pour donner un odre d'idée et peuvent varier)
+
+- Modélisation du jeu : plateau du jeu, des types de cases, des bonus, des alliés et des ennemis. (3 semaines - 1 mois)
+[08 novembre - 29 novembre]
+
+- Début de l'interface graphique de la grille et la liaison avec le modèle (1 mois - 1 mois et demi)[29 novembre - ? décembre]
+
+- pause examen [ ? decembre - ? janvier]
+
+- Implémentation du système de niveau (carte, augmentation de difficulté, niveaux qui changent au fur à mesure, ennemis et alliés qui augmente de niveau)+ graphisme (3 semaines - 1 mois)[ ? janvier - 21 février]
+
+- Implémentation aide simple et optimal au joueur (2 semaines).
+[22 février - 10 mars]
+
+- Implémentation du graphique de l'aide au joueur(1-2 semaines)
+[11 mars - 21 mars]
+
+- Implémentation de la sauvegarde(1-2 semaines)
+[22 mars - 4 avril]
+
+- Implémentation de la gestion des alliés, avec un système d'argent à dépenser qui est récupéré à chaque niveau + graphisme (1 mois).
+[4 avril - 9 mai]
+
+- Implémentation d'eventuelles extensions (méchanisme de jeu différents ,un IA jouant seul un niveau , ...). (?)
+
+## Mention
+
+- Izaura Servanton pour le nom
