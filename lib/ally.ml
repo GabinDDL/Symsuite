@@ -1,0 +1,39 @@
+open Element
+
+type type_ally = Brute | Multiple
+type stat_ally = { attack : int }
+
+type ally_profile = {
+  name : string;
+  type_ally : type_ally;
+  level : int;
+  element : element;
+  stat : stat_ally;
+}
+
+type ally_ingame = { profile : ally_profile; use_counter : int }
+type allies_profile = ally_profile list
+type allies_ingame = ally_ingame list
+
+(* Pretty printers *)
+
+let pp_ally_profile _ _ = failwith "TODO"
+let pp_ally_ingame _ _ = failwith "TODO"
+let pp_allies_profile _ _ = failwith "TODO"
+let pp_allies_ingame _ _ = failwith "TODO"
+
+(* Init functions *)
+
+let init_ally _ _ _ = failwith "TODO"
+let init_allies_ingame _ = failwith "TODO"
+
+(* Ally functions *)
+
+let increase_level _ = failwith "TODO"
+let decrease_use_counter _ = failwith "TODO"
+let can_use_ally _ = failwith "TODO"
+let can_use_ally_of _ _ = failwith "TODO"
+let use_ally _ _ = failwith "TODO"
+let use_ally_of _ _ _ = failwith "TODO"
+let get_damage_ally_caused _ _ = failwith "TODO"
+let get_damage_ally_caused_of _ _ _ = failwith "TODO"
