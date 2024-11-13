@@ -1,0 +1,21 @@
+open Coordinate
+type zone = Horizontal | Vertical | Cross | Square
+
+(** Type used to represent the zone that a booster take effect :
+- [Horizontal] : a horizontal line 
+- [Vertical] : a vertical line
+- [Cross] : a cross with the booster in the center
+- [Square] : a square of 3x3 with the booster in the center*)
+
+type booster = Explosion of zone | Transform of zone
+
+(** type used to represent different type of booster:
+- [Explosion] : destroy/reduce the durability of tile/obstacle
+- [Trasnform] : transform tile into the booster element*)
+
+(* Pretty printer *)
+
+val pp_zone : Format.formatter -> zone -> unit
+val pp_booster : Format.formatter -> booster -> unit
+
+(* Booster's function*)

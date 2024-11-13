@@ -1,0 +1,12 @@
+type element = Water | Fire | Leaf | Electro
+
+(* Pretty printer *)
+val pp_element : element -> Format.formatter -> unit
+
+(* Element functions*)
+
+val is_strong_against : element -> element -> bool
+(**[is_strong_against element1 element2] return true if [element1] is strong against [element2]*)
+
+val is_weak_against : element -> element -> bool
+(** [is_weak_against element1 element2] return true if [element1] is weak against [element2]*)

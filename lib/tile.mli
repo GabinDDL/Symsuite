@@ -1,0 +1,18 @@
+open Booster
+open Element
+
+type tile = { element : element; boost : booster option }
+(** Type used to represented a tile with an [element] and an optional [booster]*)
+
+(* Pretty Priner *)
+
+val pp_tile : Format.formatter -> tile -> unit
+
+(* Init functions *)
+
+val init_tile : element -> booster option -> tile
+
+(* Tile function *)
+
+val trigger_tile : tile -> booster -> tile option
+(** [trigger_tile tile booster] return a new tile after applying the booster *)
