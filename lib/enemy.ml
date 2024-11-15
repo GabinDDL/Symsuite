@@ -4,11 +4,12 @@ type type_enemy = Boss | Basic
 type stat_enemy = { pv : int; shield : int }
 
 type enemy = {
-  nom : string;
+  name : string;
   type_enemy : type_enemy;
   stat : stat_enemy;
   resistance : element list;
   weakness : element list;
+  pv_remaining : int;
 }
 
 (* Pretty printers *)
