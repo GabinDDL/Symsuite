@@ -33,10 +33,7 @@ let init_allies_ingame _ = failwith "TODO"
 (* Ally functions *)
 
 let increase_level _ = failwith "TODO"
-let decrease_use_counter _ = failwith "TODO"
-let can_use_ally _ = failwith "TODO"
-let can_use_ally_of _ _ = failwith "TODO"
-let use_ally _ = failwith "TODO"
-let use_ally_of _ _ = failwith "TODO"
+let update_ally _ _ = failwith "TODO"
+let update_ally_of _ _ _ = failwith "TODO"
 let get_damage_ally_caused _ _ _ = failwith "TODO"
 let get_damage_ally_caused_of _ _ _ _ = failwith "TODO"
