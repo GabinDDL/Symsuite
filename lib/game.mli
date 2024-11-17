@@ -50,11 +50,11 @@ val is_win : game_profil -> bool
 val update_coordinate_stack : coordinate -> game  -> game
 (** [update_coordinate_stack coord game ] return a new game where the coordinate_stack is updated according to [coord] *)  
 
-val update_enemies : enemy list -> int -> enemy list -> 
+val update_enemies : enemy list -> int -> enemy option * enemy list 
 (** [update_enemies enemies damage] inflict [damage] to the first enemy and return an updated [enemies] *)
 
-val update_board : board -> coordinate list -> board 
-(** [update_board board coords] update [board] with [coords] and return it *)
+val update_board : board -> coordinate list -> case list * board 
+(** [update_board board coords] update [board] with [coords] and return couple (clst,[board]) with clst the list of case that have been trigger *)
 
 val update_goals : goal list -> case list -> enemy list -> goal list 
 (** [update_goals goals clst elst] returns [glst] with its counters possibly reduced according to [clst] and [elst] *)
@@ -62,5 +62,5 @@ val update_goals : goal list -> case list -> enemy list -> goal list
 val update_player : player_ingame -> case list -> player_ingame 
 (** [update_player player clst] return a updated [player] *)
 
-val update_game : game -> coordinate list -> case list -> enemy list -> game 
-(** [update_game game coords clst elst] return a updated [game] *)
+val update_game : game -> coordinate list -> game 
+(** [update_game game coords] return a updated [game] *)
