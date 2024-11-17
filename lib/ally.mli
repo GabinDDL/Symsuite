@@ -17,11 +17,11 @@ type ally_profile = {
   element : element;
   stat : stat_ally;
   booster : booster;
-  can_use_counter : int;
+  can_use_limit : int;
 }
 (** Type used to represents ally profile with its [name], its [type],
  its [level], its [element], its base [stat], its booster it can invoked
- and its counter of when it can invoked it *)
+ and its limit of when it can invoked it *)
 
 type ally_ingame = { profile : ally_profile; use_counter : int }
 (** Type used to represents ally in a game with its profile and the
