@@ -50,21 +50,16 @@ val init_allies_ingame : allies_profile -> allies_ingame
 val increase_level : ally_profile -> ally_profile
 (** [increase_level ally] returns [ally] with its level increased by 1 *)
 
-val decrease_use_counter : ally_ingame -> ally_ingame
-(** [decrease_use_counter ally tlst] returns [ally] with its counter decreased by 1 *)
+val update_ally : ally_ingame -> tile list -> ally_ingame * tile option
+(** [update_ally ally tlst] returns [ally] with its use counter depending on the tile list,
+    the possibly tile with booster invoked.
+    If a tile is returned, the counter of [ally] is reset to 0 *)
 
-val can_use_ally : ally_ingame -> bool
-(** [can_use_ally ally] returns if the counter of [ally] is null *)
-
-val can_use_ally_of : allies_ingame -> int -> bool
-(** [can_use_ally_of allies id] returns true if the [id] ally of [allies] can be used *)
-
-val use_ally : ally_ingame -> ally_ingame * booster
-(** [use_ally ally tlst] returns [ally] with its use counter decreased depending on
-    the tile list [tlst], and the booster invoked *)
-
-val use_ally_of : allies_ingame -> int -> allies_ingame * booster
-(** [use_ally_of allies id tiles] returns [allies] with the [id] ally used and the booster invoked *)
+val update_ally_of :
+  allies_ingame -> int -> tile list -> allies_ingame * tile option
+(** [update_ally_of allies id tlst] returns [allies] with the [id] ally with its
+    counter increment depending on [tlst], and the possibly tile with booster invoked.
+    If a tile is returned, the counter of the ally is reset to 0 *)
 
 val get_damage_ally_caused : ally_ingame -> tile list -> element option -> int
 (** [get_damage_ally_caused ally tlst element_opt] returns the total damage the ally can do on 
