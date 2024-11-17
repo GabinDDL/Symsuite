@@ -1,8 +1,8 @@
 open Enemy
-open Plateau
+open Board
 open Goal
-open Stack
 open Coordinatestack
+open Player
 
 type game_profil = {
   id : int;
@@ -15,8 +15,28 @@ type game_profil = {
 
 type game = {
   profil : game_profil;
-  tiles_stack : CoordinateStack.stack;
   player : player_ingame;
+  coordinate_stack : CoordinateStack.stack;
 }
 
+(* Pretty printers *)
 
+let pp_game_profil _ _ = failwith "TODO"
+let pp_game _ _ = failwith "TODO"
+
+(* Init functions *)
+
+let init_game_profil _ _ _ _ _ = failwith "TODO"
+let init_game _ _ = failwith "TODO"
+
+(* Game functions *)
+
+let decrease_nb_moves _ = failwith "TODO"
+let is_loose _ = failwith "TODO"
+let is_win _ = failwith "TODO"
+let update_coordinate_stack _ _ = failwith "TODO"
+let update_enemies _ _ = failwith "TODO"
+let update_board _ _ = failwith "TODO"
+let update_goals _ _ _ = failwith "TODO"
+let update_player _ _ = failwith "TODO"
+let update_game _ _ = failwith "TODO"
