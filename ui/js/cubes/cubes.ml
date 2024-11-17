@@ -21,32 +21,29 @@ open Js_of_ocaml
 open Js_of_ocaml_lwt
 
 let n = 12
-
 let h = 20.
-
 let w = floor ((h *. sqrt 3. /. 2.) +. 0.5)
 
 (****)
 
 let _ = Random.self_init ()
 
-let create_cubes v = Array.init n (fun _ -> Array.init n (fun _ -> Array.make n v))
+let create_cubes v =
+  Array.init n (fun _ -> Array.init n (fun _ -> Array.make n v))
 
-let get a i j k = i < 0 || j < 0 || k < 0 || (i < n && j < n && k < n && a.(i).(j).(k))
+let get a i j k =
+  i < 0 || j < 0 || k < 0 || (i < n && j < n && k < n && a.(i).(j).(k))
 
 let update a =
   let i = Random.int n in
   let j = Random.int n in
   let k = Random.int n in
-  if a.(i).(j).(k)
-  then
-    if not (get a (i + 1) j k || get a i (j + 1) k || get a i j (k + 1))
-    then (
+  if a.(i).(j).(k) then
+    if not (get a (i + 1) j k || get a i (j + 1) k || get a i j (k + 1)) then (
       a.(i).(j).(k) <- false;
       true)
     else false
-  else if get a (i - 1) j k && get a i (j - 1) k && get a i j (k - 1)
-  then (
+  else if get a (i - 1) j k && get a i (j - 1) k && get a i j (k - 1) then (
     a.(i).(j).(k) <- true;
     true)
   else false
@@ -56,9 +53,7 @@ let update a =
 module Html = Dom_html
 
 let top = Js.string "#a8a8f6"
-
 let left = Js.string "#d9d9d9"
-
 let right = Js.string "#767676"
 
 let on_cube c i j k f =
@@ -163,25 +158,13 @@ let create_canvas () =
 
 let redraw ctx canvas a =
   let c = canvas##getContext Html._2d_ in
-  c##setTransform
-    (Js.float 1.)
-    (Js.float 0.)
-    (Js.float 0.)
-    (Js.float 1.)
-    (Js.float 0.)
-    (Js.float 0.);
-  c##clearRect
-    (Js.float 0.)
-    (Js.float 0.)
+  c##setTransform (Js.float 1.) (Js.float 0.) (Js.float 0.) (Js.float 1.)
+    (Js.float 0.) (Js.float 0.);
+  c##clearRect (Js.float 0.) (Js.float 0.)
     (Js.float (float canvas##.width))
     (Js.float (float canvas##.height));
-  c##setTransform
-    (Js.float 1.)
-    (Js.float 0.)
-    (Js.float 0.)
-    (Js.float 1.)
-    (Js.float 0.5)
-    (Js.float 0.5);
+  c##setTransform (Js.float 1.) (Js.float 0.) (Js.float 0.) (Js.float 1.)
+    (Js.float 0.5) (Js.float 0.5);
   c##.globalCompositeOperation := Js.string "lighter";
   tile c a (draw_top, draw_right, draw_left);
   c##.globalCompositeOperation := Js.string "source-over";
@@ -192,8 +175,7 @@ let redraw ctx canvas a =
 let ( >>= ) = Lwt.bind
 
 let rec loop c c' a =
-  Lwt_js.sleep 0.2
-  >>= fun () ->
+  Lwt_js.sleep 0.2 >>= fun () ->
   let need_redraw = ref false in
   for _i = 0 to 99 do
     need_redraw := update a || !need_redraw
@@ -213,4 +195,3 @@ let start _ =
   Js._false
 
 let _ = Html.window##.onload := Html.handler start
-
