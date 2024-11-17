@@ -1,0 +1,5 @@
+(executable
+ (name cubes)
+ (modes byte js)
+ (preprocess (pps js_of_ocaml-ppx))
+ (libraries symsuite js_of_ocaml-lwt))
