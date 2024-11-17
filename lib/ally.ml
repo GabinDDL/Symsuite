@@ -1,4 +1,5 @@
 open Element
+open Booster
 
 type type_ally = Brute | Multiple
 type stat_ally = { attack : int }
@@ -9,6 +10,8 @@ type ally_profile = {
   level : int;
   element : element;
   stat : stat_ally;
+  booster : booster;
+  can_use_counter : int;
 }
 
 type ally_ingame = { profile : ally_profile; use_counter : int }
@@ -33,7 +36,7 @@ let increase_level _ = failwith "TODO"
 let decrease_use_counter _ = failwith "TODO"
 let can_use_ally _ = failwith "TODO"
 let can_use_ally_of _ _ = failwith "TODO"
-let use_ally _ _ = failwith "TODO"
-let use_ally_of _ _ _ = failwith "TODO"
-let get_damage_ally_caused _ _ = failwith "TODO"
-let get_damage_ally_caused_of _ _ _ = failwith "TODO"
+let use_ally _ = failwith "TODO"
+let use_ally_of _ _ = failwith "TODO"
+let get_damage_ally_caused _ _ _ = failwith "TODO"
+let get_damage_ally_caused_of _ _ _ _ = failwith "TODO"
