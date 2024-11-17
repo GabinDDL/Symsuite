@@ -1,4 +1,5 @@
 open Booster
+
 type obstacle = Breakable of int | Unbreakable
 
 (** Type used  to represents an obstacle :
