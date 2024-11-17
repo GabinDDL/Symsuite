@@ -1,6 +1,7 @@
 open Element
 open Tile
 open Booster
+open Collectibles
 
 (** Type used to represents different type of ally :
 - [Brut] which attack a single enemy but with a more powerful attack
@@ -47,8 +48,23 @@ val init_allies_ingame : allies_profile -> allies_ingame
 
 (* Ally functions *)
 
-val increase_level : ally_profile -> ally_profile
-(** [increase_level ally] returns [ally] with its level increased by 1 *)
+val can_increase_ally_level : ally_profile -> collectibles -> bool
+(** [can_increase_ally_level ally collectibles] returns true if the number [collectibles] is sufficient 
+    to increase the [ally] level *)
+
+val can_increase_ally_level_of : allies_profile -> int -> collectibles -> bool
+(** [can_increase_ally_level_of allies id collectibles] returns true if the number [collectibles] is sufficient 
+    to increase the [id] [ally] level of [allies] *)
+
+val increase_ally_level :
+  ally_profile -> collectibles -> ally_profile * collectibles
+(** [increase_ally_level ally collectibles] returns [ally] with its level increased by 1,
+    and [collectibles] with its decreased elements if the number of collectibles is sufficient *)
+
+val increase_ally_level_of :
+  allies_profile -> int -> collectibles -> ally_profile * collectibles
+(** [increase_ally_level_of allies id collectibles] returns [allies] with [id] [ally] level increased by 1,
+    and [collectibles] with its decreased elements if the number of collectibles is sufficient *)
 
 val update_ally : ally_ingame -> tile list -> ally_ingame * tile option
 (** [update_ally ally tlst] returns [ally] with its use counter depending on the tile list,
