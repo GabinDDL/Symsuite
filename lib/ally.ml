@@ -11,7 +11,7 @@ type ally_profile = {
   element : element;
   stat : stat_ally;
   booster : booster;
-  can_use_counter : int;
+  can_use_limit : int;
 }
 
 type ally_ingame = { profile : ally_profile; use_counter : int }
