@@ -33,7 +33,8 @@ val increase_level : player -> player
 (** [increase_level player] returns the level of [player] increased by 1 *)
 
 val add_ally : player -> ally_profile -> player
-(** [add_ally player ally] returns [player] with [ally] added into its list *)
+(** [add_ally player ally] returns [player] with [ally] added into its list,
+ ensuring that the player has only one ally per element *)
 
 val can_use_ally : player_ingame -> int -> bool
 (** [can_use_ally player i] returns true if the ally [i] of [player] can be used *)
