@@ -66,11 +66,11 @@ val use_ally : ally_ingame -> ally_ingame * booster
 val use_ally_of : allies_ingame -> int -> allies_ingame * booster
 (** [use_ally_of allies id tiles] returns [allies] with the [id] ally used and the booster invoked *)
 
-val get_damage_ally_caused : ally_ingame -> tile list -> element -> int
-(** [get_damage_ally_caused ally tlst element] returns the total damage the ally can do on [element]
-    with destroyed tiles [tlst] *)
+val get_damage_ally_caused : ally_ingame -> tile list -> element option -> int
+(** [get_damage_ally_caused ally tlst element_opt] returns the total damage the ally can do on 
+    the possibly element [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
 
 val get_damage_ally_caused_of :
-  allies_ingame -> int -> tile list -> element -> int
-(** [get_damage_ally_caused_of allies id tlst element] returns the total damage the ally [id] of [allies]
-    on [element] with destroyed tiles [tlst] *)
+  allies_ingame -> int -> tile list -> element option -> int
+(** [get_damage_ally_caused_of allies id tlst element_opt] returns the total damage the ally [id] of [allies]
+    on the possibly element [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
