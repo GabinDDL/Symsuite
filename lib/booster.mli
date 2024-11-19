@@ -1,4 +1,3 @@
-open Coordinate
 type zone = Horizontal | Vertical | Cross | Square
 
 (** Type used to represent the zone that a booster take effect :
