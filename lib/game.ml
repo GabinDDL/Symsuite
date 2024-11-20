@@ -15,7 +15,7 @@ type game_profil = {
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
-  game_state = state ;   
+  game_state : state ;   
 }
 
 
