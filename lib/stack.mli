@@ -7,4 +7,4 @@ module Stack : sig
   val pop : 'a stack -> 'a * 'a stack
   val peek : 'a stack -> 'a option
   val is_empty : 'a stack -> bool
-end 
+end
