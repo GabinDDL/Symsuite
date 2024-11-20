@@ -15,7 +15,6 @@ type game_profil = {
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
-  game_state : state ;   
 }
 
 
@@ -23,6 +22,7 @@ type game = {
   profil : game_profil;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
+  game_state : state ;   
 }
 
 (* Pretty printers *)
