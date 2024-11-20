@@ -9,7 +9,7 @@ open Case
 type game_profil = {
   id : int;
   name : string;
-  board : board;
+  board : case Board.t;
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
@@ -31,7 +31,7 @@ val pp_game : Format.formatter -> game -> unit
 (* Init functions *)
 
 val init_game_profil :
-  string -> board -> enemy list -> goal list -> int -> game_profil
+  string -> case Board.t -> enemy list -> goal list -> int -> game_profil
 (**[init_game_profil name board enemies goals nb_moves] return a new game_profil *)
 
 val init_game : game_profil -> player_ingame -> game
@@ -54,7 +54,7 @@ val update_coordinate_stack : coordinate -> game -> game
 val update_enemies : enemy list -> int -> enemy option * enemy list
 (** [update_enemies enemies damage] inflict [damage] to the first enemy and return an updated [enemies] *)
 
-val update_board : board -> coordinate list -> case list * board
+val update_board : case Board.t -> coordinate list -> case list * case Board.t
 (** [update_board board coords] update [board] with [coords] and return couple (clst,[board]) with clst the list of case that have been trigger *)
 
 val update_goals : goal list -> case list -> enemy list -> goal list

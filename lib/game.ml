@@ -3,12 +3,13 @@ open Board
 open Goal
 open Stack
 open Coordinate
+open Case
 open Player
 
 type game_profil = {
   id : int;
   name : string;
-  board : board;
+  board : case Board.t;
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
