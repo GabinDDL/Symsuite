@@ -1,7 +1,7 @@
 open Enemy
 open Board
 open Goal
-open Coordinatestack
+open Stack
 open Coordinate
 open Player
 open Case
@@ -19,7 +19,7 @@ type game_profil = {
 type game = {
   profil : game_profil;
   player : player_ingame;
-  coordinate_stack : CoordinateStack.stack;
+  coordinate_stack : coordinate Stack.t;
 }
 (** Type used to represente the game , it contain [profil] the profil of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
 

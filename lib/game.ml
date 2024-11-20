@@ -1,7 +1,8 @@
 open Enemy
 open Board
 open Goal
-open Coordinatestack
+open Stack
+open Coordinate
 open Player
 
 type game_profil = {
@@ -16,7 +17,7 @@ type game_profil = {
 type game = {
   profil : game_profil;
   player : player_ingame;
-  coordinate_stack : CoordinateStack.stack;
+  coordinate_stack : coordinate Stack.t;
 }
 
 (* Pretty printers *)

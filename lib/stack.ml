@@ -1,16 +1,18 @@
-module Stack (Elem : sig
-  type t
-end) =
-struct
-  type t = Elem.t
-  type stack = t list
+module Stack = struct
+  type 'a t = 'a list
+  type 'a stack = 'a t
 
-  let empty : stack = []
-  let push (x : t) (s : stack) : stack = x :: s
+  let empty = []
 
-  let pop (s : stack) : t * stack =
-    match s with [] -> failwith "Stack is empty" | x :: xs -> (x, xs)
+  let push x stack = x :: stack
 
-  let peek (s : stack) : t option = match s with [] -> None | x :: _ -> Some x
-  let is_empty (s : stack) : bool = s = []
+  let pop = function
+    | [] -> failwith "Empty stack"
+    | x :: xs -> (x, xs)
+
+  let peek = function
+    | [] -> None
+    | x :: _ -> Some x
+
+  let is_empty stack = stack = []
 end
