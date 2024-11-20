@@ -41,7 +41,7 @@ val init_game_profil :
 (**[init_game_profil name board enemies goals nb_moves] return a new game_profil *)
 
 val init_game : game_profil -> player_ingame -> game
-(** [init_game profil player] return a new game associated to [profil] and [player] *)
+(** [init_game profil player] return a new game associated to [profil] and [player] with an empty coordinate_stack *)
 
 (* Game functions *)
 
