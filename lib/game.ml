@@ -6,6 +6,8 @@ open Coordinate
 open Case
 open Player
 
+type state = |Loose | Win | Ingame
+
 type game_profil = {
   id : int;
   name : string;
@@ -13,7 +15,9 @@ type game_profil = {
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
+  game_state = state ;   
 }
+
 
 type game = {
   profil : game_profil;
