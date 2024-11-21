@@ -1,10 +1,16 @@
 open Case
+open Coordinate
+open Obstacle
 
 type dimension = { width : int; height : int }
 
 let init_dimension _ _ = failwith "TODO"
 
-type board = { contents : case list list; dim : dimension }
+type board = {
+  contents : case list list;
+  dim : dimension;
+  barriers : (coordinate * coordinate) * obstacle;
+}
 
 let init_board _ _ = failwith "TODO"
 let get_element _ _ = failwith "TODO"

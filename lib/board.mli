@@ -1,12 +1,17 @@
 open Coordinate
 open Case
+open Obstacle
 
 type dimension = { width : int; height : int }
 
 val init_dimension : int -> int -> dimension
 (** [init_dimension witdh height] returns a dimension with its [width] and [height] *)
 
-type board = { contents : case list list; dim : dimension }
+type board = {
+  contents : case list list;
+  dim : dimension;
+  barriers : (coordinate * coordinate) * obstacle;
+}
 
 val init_board : int -> dimension -> board
 (** [init_board level dim] returns a board generate considering [level] of it and [dim]*)
