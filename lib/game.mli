@@ -6,7 +6,7 @@ open Coordinate
 open Player
 open Case
 
-type state = |Loose | Win | Ingame
+type state = Loose | Win | Ingame
 
 type game_profil = {
   id : int;
@@ -17,14 +17,12 @@ type game_profil = {
   nb_moves : int;
 }
 
-
 (** Type used to represent a game's profil with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
 
 type game = {
   profil : game_profil;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
-
 }
 (** Type used to represente the game , it contain [profil] the profil of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
 
@@ -50,10 +48,10 @@ val decrease_nb_moves : int -> int
 val is_loose : game -> bool
 (** [is_loose game_profil] return false if nb_moves > 0 *)
 
-val is_win : game-> bool
+val is_win : game -> bool
 (** [is_win game_profil] return true if goals are completed *)
 
-val get_game_state : game -> state 
+val get_game_state : game -> state
 (** [get_game_state game ] return the [state] of the game *)
 
 val update_coordinate_stack : coordinate -> game -> game

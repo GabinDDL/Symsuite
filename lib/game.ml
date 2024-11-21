@@ -6,7 +6,7 @@ open Coordinate
 open Case
 open Player
 
-type state = |Loose | Win | Ingame
+type state = Loose | Win | Ingame
 
 type game_profil = {
   id : int;
@@ -17,12 +17,11 @@ type game_profil = {
   nb_moves : int;
 }
 
-
 type game = {
   profil : game_profil;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
-  game_state : state ;   
+  game_state : state;
 }
 
 (* Pretty printers *)
