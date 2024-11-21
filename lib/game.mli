@@ -1,0 +1,76 @@
+open Enemy
+open Board
+open Goal
+open Stack
+open Coordinate
+open Player
+open Case
+
+type state = Loose | Win | Ingame
+
+type game_content = {
+  board : case Board.t;
+  enemies : enemy list;
+  goals : goal list;
+  nb_moves : int;
+}
+
+type game_profil = { id : int; name : string; content : game_content }
+
+(** Type used to represent a game's profil with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
+
+type game = {
+  content : game_content;
+  player : player_ingame;
+  coordinate_stack : coordinate Stack.t;
+}
+(** Type used to represente the game , it contain [profil] the profil of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
+
+(* Pretty printers *)
+
+val pp_game_content : Format.formatter -> game_content -> unit
+val pp_game_profil : Format.formatter -> game_profil -> unit
+val pp_game : Format.formatter -> game -> unit
+
+(* Init functions *)
+
+val init_game_content :
+  case Board.t -> enemy list -> goal list -> int -> game_content
+
+val init_game_profil : int -> string -> game_content -> game_profil
+(**[init_game_profil id name content] return a new game_profil initialized with [id], [name] and [content]  *)
+
+val init_game : game_content -> player_ingame -> game
+(** [init_game content player] return a new game associated to [content], [player] and an empty coordinate_stack *)
+
+(* Game functions *)
+
+val decrease_nb_moves : game -> game
+(** [decrease_nb_move game] return [game] with it nb_moves decrease by one *)
+
+val is_loose : game -> bool
+(** [is_loose game_profil] return false if nb_moves > 0 *)
+
+val is_win : game -> bool
+(** [is_win game_profil] return true if goals are completed *)
+
+val get_game_state : game -> state
+(** [get_game_state game ] return the [state] of the game *)
+
+val update_coordinate_stack : coordinate -> game -> game
+(** [update_coordinate_stack coord game ] return a new game where the coordinate_stack is updated according to [coord] *)
+
+val update_enemies : enemy list -> int -> enemy option * enemy list
+(** [update_enemies enemies damage] inflict [damage] to the first enemy and return an updated [enemies] *)
+
+val update_board : case Board.t -> coordinate list -> case list * case Board.t
+(** [update_board board coords] update [board] with [coords] and return couple (clst,[board]) with clst the list of case that have been trigger *)
+
+val update_goals : goal list -> case list -> enemy list -> goal list
+(** [update_goals goals clst elst] returns [glst] with its counters possibly reduced according to [clst] and [elst] *)
+
+val update_player : player_ingame -> case list -> player_ingame
+(** [update_player player clst] return a updated [player] *)
+
+val update_game : game -> coordinate list -> game
+(** [update_game game coords] return a updated [game] *)
