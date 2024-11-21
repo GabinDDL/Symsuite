@@ -24,7 +24,6 @@ type game = {
   profil : game_profil;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
-  game_state : state ;   
 
 }
 (** Type used to represente the game , it contain [profil] the profil of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
@@ -48,11 +47,14 @@ val init_game : game_profil -> player_ingame -> game
 val decrease_nb_moves : int -> int
 (** [decrease_nb_move nb_moves] return [nb_moves] decrease by one if >0 *)
 
-val is_loose : game_profil -> bool
-(** [is_loose game_profil] return true if nb_moves > 0 *)
+val is_loose : game -> bool
+(** [is_loose game_profil] return false if nb_moves > 0 *)
 
-val is_win : game_profil -> bool
+val is_win : game-> bool
 (** [is_win game_profil] return true if goals are completed *)
+
+val get_game_state : game -> state 
+(** [get_game_state game ] return the [state] of the game *)
 
 val update_coordinate_stack : coordinate -> game -> game
 (** [update_coordinate_stack coord game ] return a new game where the coordinate_stack is updated according to [coord] *)
