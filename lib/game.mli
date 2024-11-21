@@ -8,18 +8,14 @@ open Case
 
 type state = Loose | Win | Ingame
 
-type game_content = { 
+type game_content = {
   board : case Board.t;
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
 }
 
-type game_profil = {
-  id : int;
-  name : string;
-  content : game_content;
-}
+type game_profil = { id : int; name : string; content : game_content }
 
 (** Type used to represent a game's profil with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
 
@@ -32,15 +28,16 @@ type game = {
 
 (* Pretty printers *)
 
-val pp_game_content : Format.formatter -> game_content -> unit 
+val pp_game_content : Format.formatter -> game_content -> unit
 val pp_game_profil : Format.formatter -> game_profil -> unit
 val pp_game : Format.formatter -> game -> unit
 
 (* Init functions *)
 
-val init_game_content : case Board.t -> enemy list -> goal list -> int -> game_content
+val init_game_content :
+  case Board.t -> enemy list -> goal list -> int -> game_content
 
-val init_game_profil :int -> string -> game_content -> game_profil
+val init_game_profil : int -> string -> game_content -> game_profil
 (**[init_game_profil id name content] return a new game_profil initialized with [id], [name] and [content]  *)
 
 val init_game : game_content -> player_ingame -> game
@@ -48,7 +45,7 @@ val init_game : game_content -> player_ingame -> game
 
 (* Game functions *)
 
-val decrease_nb_moves : game -> game 
+val decrease_nb_moves : game -> game
 (** [decrease_nb_move game] return [game] with it nb_moves decrease by one *)
 
 val is_loose : game -> bool
@@ -59,7 +56,6 @@ val is_win : game -> bool
 
 val get_game_state : game -> state
 (** [get_game_state game ] return the [state] of the game *)
-
 
 val update_coordinate_stack : coordinate -> game -> game
 (** [update_coordinate_stack coord game ] return a new game where the coordinate_stack is updated according to [coord] *)

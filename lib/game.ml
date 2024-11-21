@@ -8,18 +8,14 @@ open Player
 
 type state = Loose | Win | Ingame
 
-type game_content = { 
+type game_content = {
   board : case Board.t;
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
 }
 
-type game_profil = {
-  id : int;
-  name : string;
-  content : game_content;
-}
+type game_profil = { id : int; name : string; content : game_content }
 
 (** Type used to represent a game's profil with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
 
@@ -31,7 +27,7 @@ type game = {
 
 (* Pretty printers *)
 
-let pp_game_content _ _ = failwith "TODO" 
+let pp_game_content _ _ = failwith "TODO"
 let pp_game_profil _ _ = failwith "TODO"
 let pp_game _ _ = failwith "TODO"
 
