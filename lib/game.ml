@@ -21,7 +21,6 @@ type game = {
   profil : game_profil;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
-  game_state : state;
 }
 
 (* Pretty printers *)
@@ -39,6 +38,7 @@ let init_game _ _ = failwith "TODO"
 let decrease_nb_moves _ = failwith "TODO"
 let is_loose _ = failwith "TODO"
 let is_win _ = failwith "TODO"
+let get_game_state _ = failwith "TODO"
 let update_coordinate_stack _ _ = failwith "TODO"
 let update_enemies _ _ = failwith "TODO"
 let update_board _ _ = failwith "TODO"
