@@ -9,7 +9,7 @@ let init_dimension _ _ = failwith "TODO"
 type board = {
   contents : case list list;
   dim : dimension;
-  barriers : (coordinate * coordinate) * obstacle;
+  barriers : ((coordinate * coordinate) * obstacle) list;
 }
 
 let init_board _ _ = failwith "TODO"

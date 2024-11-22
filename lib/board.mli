@@ -10,8 +10,11 @@ val init_dimension : int -> int -> dimension
 type board = {
   contents : case list list;
   dim : dimension;
-  barriers : (coordinate * coordinate) * obstacle;
+  barriers : ((coordinate * coordinate) * obstacle) list;
 }
+(* Type used to represents the board of the game, with cases in [contents], the dimension
+    of the board and the list of obstacle, represented by the coordinates of cases between
+    which the barrier is *)
 
 val init_board : int -> dimension -> board
 (** [init_board level dim] returns a board generate considering [level] of it and [dim]*)
