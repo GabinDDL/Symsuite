@@ -3,13 +3,12 @@ open Board
 open Goal
 open Stack
 open Coordinate
-open Case
 open Player
 
 type state = Loose | Win | Ingame
 
 type game_content = {
-  board : case Board.t;
+  board : board;
   enemies : enemy list;
   goals : goal list;
   nb_moves : int;
