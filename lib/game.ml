@@ -14,9 +14,9 @@ type game_content = {
   nb_moves : int;
 }
 
-type game_profil = { id : int; name : string; content : game_content }
+type game_profile = { id : int; name : string; content : game_content }
 
-(** Type used to represent a game's profil with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
+(** Type used to represent a game's profile with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
 
 type game = {
   content : game_content;
@@ -27,12 +27,12 @@ type game = {
 (* Pretty printers *)
 
 let pp_game_content _ _ = failwith "TODO"
-let pp_game_profil _ _ = failwith "TODO"
+let pp_game_profile _ _ = failwith "TODO"
 let pp_game _ _ = failwith "TODO"
 
 (* Init functions *)
 let init_game_content _ _ _ _ = failwith "TODO"
-let init_game_profil _ _ _ = failwith "TODO"
+let init_game_profile _ _ _ = failwith "TODO"
 let init_game _ _ = failwith "TODO"
 
 (* Game functions *)
