@@ -4,6 +4,10 @@ open Element
 type tile = { element : element; boost : booster option }
 (** Type used to represented a tile with an [element] and an optional [booster]*)
 
+(* To string*)
+
+val to_string_tile : tile -> string
+
 (* Pretty Priner *)
 
 val pp_tile : Format.formatter -> tile -> unit

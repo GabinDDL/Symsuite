@@ -1,7 +1,10 @@
-type element = Water | Fire | Leaf | Electro
+type element = Water | Fire | Leaf | Light | Psycho
 
 (* Pretty printer *)
-val pp_element : element -> Format.formatter -> unit
+val pp_element : Format.formatter -> element -> unit
+
+(* To String *)
+val to_string_element : element -> string
 
 (* Element functions*)
 
