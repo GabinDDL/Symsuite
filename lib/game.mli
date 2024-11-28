@@ -26,6 +26,12 @@ type game = {
 }
 (** Type used to represente the game , it contain [content] the content of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
 
+(* To string *)
+
+val to_string_game_content : game_content -> string
+val to_string_game_profile : game_profile -> string
+val to_string_game : game -> string
+
 (* Pretty printers *)
 
 val pp_game_content : Format.formatter -> game_content -> unit

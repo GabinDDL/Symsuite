@@ -24,6 +24,12 @@ type game = {
   coordinate_stack : coordinate Stack.t;
 }
 
+(* To string *)
+
+let to_string_game_content _ = failwith "TODO"
+let to_string_game_profile _ = failwith "TODO"
+let to_string_game _ = failwith "TODO"
+
 (* Pretty printers *)
 
 let pp_game_content _ _ = failwith "TODO"
