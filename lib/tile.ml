@@ -23,4 +23,7 @@ let init_tile elt boost_opt = { element = elt; boost = boost_opt }
 
 (* Tile function *)
 
-let trigger_tile _ _ = failwith "TODO"
+let trigger_tile _ booster =
+  match booster with
+  | Explosion _ -> None
+  | Transform (_, elt) -> Some (init_tile elt None)

@@ -3,8 +3,15 @@ open Tile
 
 type case = Obstacle of obstacle | Tile of tile | Empty
 
+exception NotAnObstacle
+exception NotATile
+
+(* To string *)
+
+val to_string_case : case -> string
+
 (* Pretty printer *)
-val pp_case : case -> Format.formatter -> unit
+val pp_case : Format.formatter -> case -> unit
 
 (* Case functions *)
 
@@ -17,8 +24,8 @@ val is_tile : case -> bool
 val is_empty : case -> bool
 (** [is_empty case] return true if [case] is empty*)
 
-val get_obstacle : case -> obstacle
+val get_obstacle : case -> (obstacle, string) result
 (** [get_obstacle case] return the obstacle if [case] contain it , throw error else*)
 
-val get_tile : case -> tile
+val get_tile : case -> (tile, string) result
 (** [get_tile case] return the tile if [case] contain it , throw error else *)
