@@ -1,10 +1,8 @@
 open Obstacle
+open Booster
 open Tile
 
 type case = Obstacle of obstacle | Tile of tile | Empty
-
-exception NotAnObstacle
-exception NotATile
 
 (* To string *)
 
@@ -29,3 +27,6 @@ val get_obstacle : case -> (obstacle, string) result
 
 val get_tile : case -> (tile, string) result
 (** [get_tile case] return the tile if [case] contain it , throw error else *)
+
+val trigger_case : case -> booster -> case
+(** [trigger_case case booster] return a new case after applying the booster to [case] *)

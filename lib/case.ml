@@ -1,10 +1,8 @@
 open Obstacle
+open Booster
 open Tile
 
 type case = Obstacle of obstacle | Tile of tile | Empty
-
-exception NotAnObstacle
-exception NotATile
 
 (* To string *)
 
@@ -27,3 +25,12 @@ let get_obstacle case =
   match case with Obstacle o -> Ok o | _ -> Error "NotAnObstacle"
 
 let get_tile case = match case with Tile t -> Ok t | _ -> Error "NotATile"
+
+let trigger_case case booster =
+  match case with
+  | Obstacle o -> (
+      let newo = trigger_obstacle o booster in
+      match newo with Some o -> Obstacle o | None -> Empty)
+  | Tile t -> (
+      let newt = trigger_tile t booster in
+      match newt with Some t -> Tile t | None -> Empty)
