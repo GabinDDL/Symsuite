@@ -1,5 +1,4 @@
 open Obstacle
-open Booster
 open Tile
 
 type case = Obstacle of obstacle | Tile of tile | Empty
@@ -34,3 +33,4 @@ let trigger_case case booster =
   | Tile t -> (
       let newt = trigger_tile t booster in
       match newt with Some t -> Tile t | None -> Empty)
+  | Empty -> Empty
