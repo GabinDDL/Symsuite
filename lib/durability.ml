@@ -18,14 +18,14 @@ let init_durability value = { max_durability = value; act_durability = value }
 let decrease_durability durability =
   {
     max_durability = durability.max_durability;
-    act_durability = min 0 (durability.act_durability - 1);
+    act_durability = max 0 (durability.act_durability - 1);
   }
 
 let increase_durability durability =
   {
     max_durability = durability.max_durability;
     act_durability =
-      max durability.max_durability (durability.act_durability + 1);
+      min durability.max_durability (durability.act_durability + 1);
   }
 
 let is_depleted dura = dura.act_durability = 0

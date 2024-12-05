@@ -4,11 +4,11 @@ type element = Water | Fire | Leaf | Light | Psycho
 
 let to_string_element elt =
   match elt with
-  | Water -> "water"
-  | Fire -> "fire"
-  | Leaf -> "leaf"
-  | Light -> "light"
-  | Psycho -> "psycho"
+  | Water -> "Water"
+  | Fire -> "Fire"
+  | Leaf -> "Leaf"
+  | Light -> "Light"
+  | Psycho -> "Psycho"
 
 (* Pretty printer *)
 

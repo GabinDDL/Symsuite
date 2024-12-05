@@ -13,9 +13,9 @@ let to_string_zone zone =
 
 let to_string_booster booster =
   match booster with
-  | Explosion zone -> Printf.sprintf "Explosion(%s) " (to_string_zone zone)
+  | Explosion zone -> Printf.sprintf "Explosion(%s)" (to_string_zone zone)
   | Transform (zone, elt) ->
-      Printf.sprintf "Transform(%s * %s) " (to_string_zone zone)
+      Printf.sprintf "Transform(%s, %s)" (to_string_zone zone)
         (to_string_element elt)
 
 (* Pretty printers *)
