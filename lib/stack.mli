@@ -7,8 +7,7 @@ module Stack : sig
   val pop : 'a stack -> 'a * 'a stack
   val peek : 'a stack -> 'a option
   val is_empty : 'a stack -> bool
-  val to_string_stack : 'a stack -> (string -> 'a -> string) -> string
 
   val pp_stack :
-    Format.formatter -> 'a stack -> (string -> 'a -> string) -> unit
+    Format.formatter -> (Format.formatter -> 'a -> unit) -> 'a stack -> unit
 end
