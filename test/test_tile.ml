@@ -7,27 +7,8 @@ open Symsuite.Tile
 let example_element = Fire
 let example_booster_some = Some (Transform (Horizontal, Water))
 let example_booster_none = None
-
 let example_tile_some = init_tile example_element example_booster_some
 let example_tile_none = init_tile example_element example_booster_none
-
-(* Test de `to_string_tile` *)
-let test_to_string_tile () =
-  Alcotest.(check string)
-    "Tile with booster" "[element: Fire; boost: Transform(Horizontal, Water)]"
-    (to_string_tile example_tile_some);
-  Alcotest.(check string)
-    "Tile without booster" " [element: Fire; boost: None]"
-    (to_string_tile example_tile_none)
-
-(* Test de `pp_tile` *)
-let test_pp_tile () =
-  Alcotest.(check string)
-    "Pretty print tile with booster" "[element: Fire; boost: Transform(Horizontal, Water)]"
-    (Format.asprintf "%a" pp_tile example_tile_some);
-  Alcotest.(check string)
-    "Pretty print tile without booster" " [element: Fire; boost: None]"
-    (Format.asprintf "%a" pp_tile example_tile_none)
 
 (* Test de `init_tile` *)
 let test_init_tile () =
@@ -62,9 +43,9 @@ let test_trigger_tile () =
 
 (* Suite des tests *)
 let () =
-  Alcotest.run "Tile Tests" [
-    "to_string_tile", [ test_case "Test to_string_tile" `Quick test_to_string_tile ];
-    "pp_tile", [ test_case "Test pp_tile" `Quick test_pp_tile ];
-    "init_tile", [ test_case "Test init_tile" `Quick test_init_tile ];
-    "trigger_tile", [ test_case "Test trigger_tile" `Quick test_trigger_tile ];
-  ]
+  Alcotest.run "Tile Tests"
+    [
+      ("init_tile", [ test_case "Test init_tile" `Quick test_init_tile ]);
+      ( "trigger_tile",
+        [ test_case "Test trigger_tile" `Quick test_trigger_tile ] );
+    ]

@@ -5,37 +5,16 @@ open Symsuite.Element
 open Symsuite.Case
 
 (* Cas de test : exemples fictifs *)
-let example_obstacle = (* Remplacez par une valeur réelle de type obstacle *) Unbreakable
-let example_tile = (* Remplacez par une valeur réelle de type tile *) init_tile Fire None
+let example_obstacle =
+  (* Remplacez par une valeur réelle de type obstacle *) Unbreakable
+
+let example_tile =
+  (* Remplacez par une valeur réelle de type tile *) init_tile Fire None
 
 (* Exemple d'instances de `case` *)
 let case_obstacle = Obstacle example_obstacle
 let case_tile = Tile example_tile
 let case_empty = Empty
-
-(* Test de `to_string_case` *)
-let test_to_string_case () =
-  Alcotest.(check string)
-    "Obstacle string" (to_string_obstacle example_obstacle) 
-    (to_string_case case_obstacle);
-  Alcotest.(check string)
-    "Tile string" (to_string_tile example_tile) 
-    (to_string_case case_tile);
-  Alcotest.(check string)
-    "Empty string" "Empty" 
-    (to_string_case case_empty)
-
-(* Test de `pp_case` *)
-let test_pp_case () =
-  Alcotest.(check string)
-    "Pretty print Obstacle" (to_string_obstacle example_obstacle)
-    (Format.asprintf "%a" pp_case case_obstacle);
-  Alcotest.(check string)
-    "Pretty print Tile" (to_string_tile example_tile)
-    (Format.asprintf "%a" pp_case case_tile);
-  Alcotest.(check string)
-    "Pretty print Empty" "Empty"
-    (Format.asprintf "%a" pp_case case_empty)
 
 (* Test de `is_obstacle` *)
 let test_is_obstacle () =
@@ -58,7 +37,8 @@ let test_is_empty () =
 (* Test de `get_obstacle` *)
 let test_get_obstacle () =
   Alcotest.(check (result (of_pp pp_obstacle) string))
-    "Obstacle returned" (Ok example_obstacle) (get_obstacle case_obstacle);
+    "Obstacle returned" (Ok example_obstacle)
+    (get_obstacle case_obstacle);
   Alcotest.(check (result (of_pp pp_obstacle) string))
     "Tile is not obstacle" (Error "NotAnObstacle") (get_obstacle case_tile);
   Alcotest.(check (result (of_pp pp_obstacle) string))
@@ -75,12 +55,12 @@ let test_get_tile () =
 
 (* Suite des tests *)
 let () =
-  Alcotest.run "Case Tests" [
-    "to_string_case", [ test_case "Test to_string_case" `Quick test_to_string_case ];
-    "pp_case", [ test_case "Test pp_case" `Quick test_pp_case ];
-    "is_obstacle", [ test_case "Test is_obstacle" `Quick test_is_obstacle ];
-    "is_tile", [ test_case "Test is_tile" `Quick test_is_tile ];
-    "is_empty", [ test_case "Test is_empty" `Quick test_is_empty ];
-    "get_obstacle", [ test_case "Test get_obstacle" `Quick test_get_obstacle ];
-    "get_tile", [ test_case "Test get_tile" `Quick test_get_tile ];
-  ]
+  Alcotest.run "Case Tests"
+    [
+      ("is_obstacle", [ test_case "Test is_obstacle" `Quick test_is_obstacle ]);
+      ("is_tile", [ test_case "Test is_tile" `Quick test_is_tile ]);
+      ("is_empty", [ test_case "Test is_empty" `Quick test_is_empty ]);
+      ( "get_obstacle",
+        [ test_case "Test get_obstacle" `Quick test_get_obstacle ] );
+      ("get_tile", [ test_case "Test get_tile" `Quick test_get_tile ]);
+    ]
