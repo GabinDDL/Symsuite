@@ -2,8 +2,7 @@ type durability = { max_durability : int; act_durability : int }
 
 (* To string *)
 
-let to_string_durability durability =
-  match durability with
+let to_string_durability = function
   | { max_durability; act_durability } ->
       Printf.sprintf "%d/%d" max_durability act_durability
 

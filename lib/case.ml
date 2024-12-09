@@ -5,8 +5,7 @@ type case = Obstacle of obstacle | Tile of tile | Empty
 
 (* To string *)
 
-let to_string_case case =
-  match case with
+let to_string_case = function
   | Obstacle o -> to_string_obstacle o
   | Tile t -> to_string_tile t
   | Empty -> "Empty"
@@ -16,14 +15,11 @@ let pp_case fmt case = Format.fprintf fmt "%s" (to_string_case case)
 
 (* Case functions *)
 
-let is_obstacle case = match case with Obstacle _ -> true | _ -> false
-let is_tile case = match case with Tile _ -> true | _ -> false
-let is_empty case = match case with Empty -> true | _ -> false
-
-let get_obstacle case =
-  match case with Obstacle o -> Ok o | _ -> Error "NotAnObstacle"
-
-let get_tile case = match case with Tile t -> Ok t | _ -> Error "NotATile"
+let is_obstacle = function Obstacle _ -> true | _ -> false
+let is_tile = function Tile _ -> true | _ -> false
+let is_empty = function Empty -> true | _ -> false
+let get_obstacle = function Obstacle o -> Ok o | _ -> Error "NotAnObstacle"
+let get_tile = function Tile t -> Ok t | _ -> Error "NotATile"
 
 let trigger_case case booster =
   match case with

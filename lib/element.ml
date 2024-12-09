@@ -2,8 +2,7 @@ type element = Water | Fire | Leaf | Light | Psycho
 
 (* To string *)
 
-let to_string_element elt =
-  match elt with
+let to_string_element = function
   | Water -> "Water"
   | Fire -> "Fire"
   | Leaf -> "Leaf"

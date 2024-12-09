@@ -4,15 +4,13 @@ type zone = Horizontal | Vertical | Cross | Square
 type booster = Explosion of zone | Transform of zone * element
 
 (* To string *)
-let to_string_zone zone =
-  match zone with
+let to_string_zone = function
   | Horizontal -> "Horizontal"
   | Vertical -> "Vertical"
   | Cross -> "Cross"
   | Square -> "Square"
 
-let to_string_booster booster =
-  match booster with
+let to_string_booster = function
   | Explosion zone -> Printf.sprintf "Explosion(%s)" (to_string_zone zone)
   | Transform (zone, elt) ->
       Printf.sprintf "Transform(%s, %s)" (to_string_zone zone)

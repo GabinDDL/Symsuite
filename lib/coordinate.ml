@@ -2,8 +2,7 @@ type coordinate = { x : int; y : int }
 
 (* To string *)
 
-let to_string_coordinate coord =
-  match coord with { x; y } -> Printf.sprintf "(%d,%d)" x y
+let to_string_coordinate = function { x; y } -> Printf.sprintf "(%d,%d)" x y
 
 (* Pretty printer *)
 
