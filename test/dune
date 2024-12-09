@@ -1,3 +1,10 @@
 (tests
- (names test)
+ (names
+  test
+  test_case
+  test_tile
+  test_booster
+  test_element
+  test_durability
+  test_obstacle)
  (libraries symsuite alcotest))

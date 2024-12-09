@@ -1,7 +1,11 @@
 type coordinate = { x : int; y : int }
 
+(* To string *)
+
+val to_string_coordinate : coordinate -> string
+
 (* Pretty Printer *)
-val pp_coordinate : coordinate -> Format.formatter -> unit
+val pp_coordinate : Format.formatter -> coordinate -> unit
 
 (* Init functions*)
 
@@ -15,3 +19,6 @@ val plus : coordinate -> coordinate -> coordinate
 
 val minus : coordinate -> coordinate -> coordinate
 (** [minus c1 c2] return a new coordinate that is the substraction of [c1] and [c2 ]*)
+
+val equal : coordinate -> coordinate -> bool
+(** [equal c1 c2] return tru if [c1] and [c2] have the same value *)
