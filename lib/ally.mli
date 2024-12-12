@@ -40,8 +40,8 @@ val pp_allies_ingame : Format.formatter -> allies_ingame -> unit
 
 (* Init functions *)
 
-val init_ally : string -> type_ally -> element -> ally_profile
-(** [init_ally name type element] returns a level 1 ally named [name] with a [type] and an [element] *)
+val init_ally : string -> type_ally -> element -> booster -> int -> ally_profile
+(** [init_ally name type element booster can_use_limit] returns a level 1 ally named [name] with a [type] and an [element] *)
 
 val init_allies_ingame : allies_profile -> allies_ingame
 (** [init_allies_ingame profiles] returns the allies_ingame associated to profiles *)
@@ -52,7 +52,8 @@ val can_increase_ally_level : ally_profile -> collectibles -> bool
 (** [can_increase_ally_level ally collectibles] returns true if the number [collectibles] is sufficient 
     to increase the [ally] level *)
 
-val can_increase_ally_level_of : allies_profile -> int -> collectibles -> bool
+val can_increase_ally_level_of :
+  allies_profile -> int -> collectibles -> (bool, string) result
 (** [can_increase_ally_level_of allies id collectibles] returns true if the number [collectibles] is sufficient 
     to increase the [id] [ally] level of [allies] *)
 
@@ -62,7 +63,10 @@ val increase_ally_level :
     and [collectibles] with its decreased elements if the number of collectibles is sufficient *)
 
 val increase_ally_level_of :
-  allies_profile -> int -> collectibles -> ally_profile * collectibles
+  allies_profile ->
+  int ->
+  collectibles ->
+  (allies_profile * collectibles, string) result
 (** [increase_ally_level_of allies id collectibles] returns [allies] with [id] [ally] level increased by 1,
     and [collectibles] with its decreased elements if the number of collectibles is sufficient *)
 
@@ -71,17 +75,17 @@ val update_ally : ally_ingame -> tile list -> ally_ingame * tile option
     the possibly tile with booster invoked.
     If a tile is returned, the counter of [ally] is reset to 0 *)
 
-val update_ally_of :
-  allies_ingame -> int -> tile list -> allies_ingame * tile option
+val update_allies : allies_ingame -> tile list -> allies_ingame * tile list
 (** [update_ally_of allies id tlst] returns [allies] with the [id] ally with its
     counter increment depending on [tlst], and the possibly tile with booster invoked.
     If a tile is returned, the counter of the ally is reset to 0 *)
 
-val get_damage_ally_caused : ally_ingame -> tile list -> element option -> int
+val get_damage_ally_caused :
+  ally_ingame -> tile list -> element -> element option -> int
 (** [get_damage_ally_caused ally tlst element_opt] returns the total damage the ally can do on 
     the possibly element [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
 
-val get_damage_ally_caused_of :
-  allies_ingame -> int -> tile list -> element option -> int
+val get_damage_allies_caused :
+  allies_ingame -> tile list -> element -> element option -> int
 (** [get_damage_ally_caused_of allies id tlst element_opt] returns the total damage the ally [id] of [allies]
     on the possibly element [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
