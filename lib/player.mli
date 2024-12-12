@@ -6,7 +6,7 @@ open Collectibles
 type stat_player = { attack : int }
 (** Type used to characterized base stat of player like [attack] *)
 
-type player_profile = { name : string; level : int; stat : stat_player }
+type player_profile = { name : string; stat : stat_player }
 (** Type used to characterized player profile like its [name], [level] and base [stat] *)
 
 type player = {
@@ -34,31 +34,27 @@ val init_player_ingame : player -> player_ingame
 
 (* Player functions *)
 
-val increase_level : player -> player
-(** [increase_level player] returns the level of [player] increased by 1 *)
-
-val can_increase_level_of_ally : player -> int -> player
+val can_increase_level_of_ally : player -> int -> (bool, string) result
 (** [can_increase_level_of_ally player id] returns true if the [collectibles] of [player]
     is sufficient to increase the level of [id] [ally] of [player] *)
 
-val increase_level_of_ally : player -> int -> player
+val increase_level_of_ally : player -> int -> (player, string) result
 (** [increase_level_of_ally player id] returns the player with its [collectibles] decreased 
     and the level of its [id] [ally] increased if its collectibles are sufficient *)
 
-val add_ally : player -> ally_profile -> player
+val add_ally : player -> ally_profile -> (player, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
  ensuring that the player has only one ally per element *)
 
-val can_use_ally : player_ingame -> int -> bool
-(** [can_use_ally player i] returns true if the ally [i] of [player] can be used *)
-
-val use_ally : player_ingame -> int -> player_ingame
+val update_allies_of_player :
+  player_ingame -> tile list -> player_ingame * tile list
 (** [use_ally player id] returns [player] with the ally [i] of [player] used *)
 
-val get_damage_ally_of_player_caused : player_ingame -> int -> element -> int
+val get_damage_allies_of_player_caused :
+  player_ingame -> tile list -> element -> element option -> int
 (** [get_damage_ally_of_player_caused player id element] returns the total damage
  that the ally [i] of [player] do on [element] enemy *)
 
-val get_damage_player_caused : player_ingame -> tile list -> element -> int
+val get_damage_player_caused : player_ingame -> tile list -> int
 (** [get_damage_player_caused player tlst element] returns the total damage
  that [player] do on [element] enemy having destroyed [tlst] tiles *)
