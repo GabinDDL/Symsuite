@@ -30,3 +30,5 @@ val get_tile : case -> (tile, string) result
 
 val trigger_case : case -> booster -> case
 (** [trigger_case case booster] return a new case after applying the booster to [case] *)
+
+val generate_random_element_case : unit -> case

@@ -30,3 +30,5 @@ let trigger_case case booster =
       let newt = trigger_tile t booster in
       match newt with Some t -> Tile t | None -> Empty)
   | Empty -> Empty
+
+let generate_random_element_case () = Tile (generate_random_element_tile ())

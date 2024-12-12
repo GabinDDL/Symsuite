@@ -25,3 +25,6 @@ let init_tile elt boost_opt = { element = elt; boost = boost_opt }
 let trigger_tile _ = function
   | Explosion _ -> None
   | Transform (_, elt) -> Some (init_tile elt None)
+
+let generate_random_element_tile () =
+  { element = generate_random_element (); boost = None }

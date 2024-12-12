@@ -19,10 +19,10 @@ type board = {
 val init_board : int -> dimension -> board
 (** [init_board level dim] returns a board generate considering [level] of it and [dim]*)
 
-val get_element : board -> coordinate -> case
-(** [get_element board coord] returns the element of coordinate [coord] in [board] *)
+val get_case_of_board : board -> coordinate -> (case, string) result
+(** [get_case_of_board board coord] returns the element of coordinate [coord] in [board] *)
 
-val get_possible_move : board -> coordinate -> coordinate list
+val get_possible_moves : board -> coordinate -> (coordinate list, string) result
 (** [get_possible_move board coord] returns the neighbors possible element to move 
    from coordinate *)
 
@@ -34,5 +34,5 @@ val update_board : board -> coordinate list -> board
 (** [update_board board coord_lst] returns the update board considering a list of
    coordinate [coord_lst] for the move*)
 
-val generate_element : board -> case -> board
-(** [generate_element board element] generates [element] in [board] *)
+val add_cases : board -> case -> board
+(** [generate_element board case] generates [case] in [board] *)
