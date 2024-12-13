@@ -15,3 +15,15 @@ TODO
 [ ] Questions sur le pdf (https://link.springer.com/chapter/10.1007/978-3-662-02880-3_8)
 [ ] Ocaml SDL2 ne marche pas
 [ ] Continuer le development du jeu avec le front end qui s'appui sur ray-lib
+
+
+# 13/12/2024 Bernardi
+
+DONE
+[X] Questions sur le pdf (https://link.springer.com/chapter/10.1007/978-3-662-02880-3_8)
+[ ] Continued developing the gameplay
+
+TODO
+
+[ ] Tests implemented in alcotest / qcheck
+[ ] Minimal GUI at least to "see" the state of a game
