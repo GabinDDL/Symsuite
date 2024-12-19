@@ -5,7 +5,7 @@ open Booster
 open Stack
 
 let () =
-  let t1 = { element = Fire; boost = Some (Explosion Horizontal) } in
+  let t1 = init_tile Fire (Some (Explosion Horizontal)) in
   let st = Stack.empty in
   let st = Stack.push 1 st in
   match t1 with

@@ -53,11 +53,11 @@ val init_game : game_content -> player_ingame -> game
 val decrease_nb_moves : game -> game
 (** [decrease_nb_move game] return [game] with it nb_moves decrease by one *)
 
-val is_loose : game -> bool
-(** [is_loose game] return false if nb_moves > 0 *)
+val has_lost : game -> bool
+(** [has_lost game] return false if nb_moves > 0 *)
 
-val is_win : game -> bool
-(** [is_win game] return true if goals are completed *)
+val has_won : game -> bool
+(** [has_won game] return true if goals are completed *)
 
 val get_game_state : game -> state
 (** [get_game_state game ] return the [state] of the game *)

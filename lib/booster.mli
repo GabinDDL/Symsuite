@@ -25,3 +25,6 @@ val pp_zone : Format.formatter -> zone -> unit
 val pp_booster : Format.formatter -> booster -> unit
 
 (* Booster's function*)
+
+val init_booster_explosion : zone -> booster
+val init_booster_transform : zone -> element -> booster

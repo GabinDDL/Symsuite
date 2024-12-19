@@ -15,7 +15,7 @@ let to_string_obstacle = function
 let pp_obstacle fmt obs = Format.fprintf fmt "%s" (to_string_obstacle obs)
 
 (* Obstacle functions*)
-let init_breakable_obstacle value = Breakable (init_durability value)
+let init_breakable_obstacle value = Breakable (init_durability value value)
 let init_unbreakable_obstacle = Unbreakable
 
 let decrease_obstacle_durability = function

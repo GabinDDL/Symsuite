@@ -57,11 +57,11 @@ let decrease_nb_moves game =
     coordinate_stack = game.coordinate_stack;
   }
 
-let is_loose game = game.content.nb_moves <= 0
-let is_win game = is_every_goals_finished game.content.goals
+let has_lost game = game.content.nb_moves <= 0
+let has_won game = is_every_goals_finished game.content.goals
 
 let get_game_state game =
-  if is_win game then Win else if is_loose game then Loose else Ingame
+  if has_won game then Win else if has_lost game then Loose else Ingame
 
 let update_coordinate_stack coordinate game =
   let new_coodinate_stack =
@@ -86,4 +86,5 @@ let update_enemies enemies dmg =
 let update_board _ _ = failwith "TODO"
 let update_goals _ _ _ = failwith "TODO"
 let update_player _ _ = failwith "TODO"
-let update_game _ _ = failwith "TODO"
+let update_game _ _ = failwith "TODO" 
+   

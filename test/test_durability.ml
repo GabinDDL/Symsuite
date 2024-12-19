@@ -2,33 +2,44 @@ open Alcotest
 open Symsuite.Durability
 
 (* Exemples de durabilité pour les tests *)
-let durability_full = { max_durability = 10; act_durability = 10 }
-let durability_partial = { max_durability = 10; act_durability = 5 }
-let durability_zero = { max_durability = 10; act_durability = 0 }
+let durability_full = init_durability 10 10
+let durability_partial = init_durability 10 5
+let durability_zero = init_durability 10 0
 
 (* Test de `init_durability` *)
 let test_init_durability () =
-  let dura = init_durability 15 in
-  Alcotest.(check int) "Max durability initialized" 15 dura.max_durability;
-  Alcotest.(check int) "Active durability initialized" 15 dura.act_durability
+  let dura = init_durability 15 10 in
+  Alcotest.(check int) "Max durability initialized" 15 (get_max_durability dura);
+  Alcotest.(check int)
+    "Active durability initialized" 10 (get_act_durability dura)
 
 (* Test de `decrease_durability` *)
 let test_decrease_durability () =
   let decreased = decrease_durability durability_full in
-  Alcotest.(check int) "Max durability unchanged" 10 decreased.max_durability;
-  Alcotest.(check int) "Active durability decreased" 9 decreased.act_durability;
+  Alcotest.(check int)
+    "Max durability unchanged" 10
+    (get_max_durability decreased);
+  Alcotest.(check int)
+    "Active durability decreased" 9
+    (get_act_durability decreased);
   let decreased_zero = decrease_durability durability_zero in
   Alcotest.(check int)
-    "Active durability stays at zero" 0 decreased_zero.act_durability
+    "Active durability stays at zero" 0
+    (get_act_durability decreased_zero)
 
 (* Test de `increase_durability` *)
 let test_increase_durability () =
   let increased = increase_durability durability_partial in
-  Alcotest.(check int) "Max durability unchanged" 10 increased.max_durability;
-  Alcotest.(check int) "Active durability increased" 6 increased.act_durability;
+  Alcotest.(check int)
+    "Max durability unchanged" 10
+    (get_max_durability increased);
+  Alcotest.(check int)
+    "Active durability increased" 6
+    (get_act_durability increased);
   let increased_max = increase_durability durability_full in
   Alcotest.(check int)
-    "Active durability capped at max" 10 increased_max.act_durability
+    "Active durability capped at max" 10
+    (get_act_durability increased_max)
 
 (* Test de `is_depleted` *)
 let test_is_depleted () =
