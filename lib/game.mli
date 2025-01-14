@@ -5,6 +5,7 @@ open Stack
 open Coordinate
 open Player
 open Case
+open Tile
 
 type state = Loose | Win | Ingame
 
@@ -25,12 +26,6 @@ type game = {
   coordinate_stack : coordinate Stack.t;
 }
 (** Type used to represente the game , it contain [content] the content of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
-
-(* To string *)
-
-val to_string_game_content : game_content -> string
-val to_string_game_profile : game_profile -> string
-val to_string_game : game -> string
 
 (* Pretty printers *)
 
@@ -71,11 +66,8 @@ val update_enemies : enemy list -> int -> enemy option * enemy list
 val update_board : board -> coordinate list -> case list * board
 (** [update_board board coords] update [board] with [coords] and return couple (clst,[board]) with clst the list of case that have been trigger *)
 
-val update_goals : goal list -> case list -> enemy list -> goal list
-(** [update_goals goals clst elst] returns [glst] with its counters possibly reduced according to [clst] and [elst] *)
-
-val update_player : player_ingame -> case list -> player_ingame
+val update_player : player_ingame -> tile list -> player_ingame
 (** [update_player player clst] return a updated [player] *)
 
-val update_game : game -> coordinate list -> game
+val update_game : game -> game
 (** [update_game game coords] return a updated [game] *)

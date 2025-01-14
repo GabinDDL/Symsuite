@@ -4,6 +4,8 @@ open Goal
 open Stack
 open Coordinate
 open Player
+open Case
+open Ally
 
 type state = Loose | Win | Ingame
 
@@ -24,17 +26,28 @@ type game = {
   coordinate_stack : coordinate Stack.t;
 }
 
-(* To string *)
-
-let to_string_game_content _ = failwith "TODO"
-let to_string_game_profile _ = failwith "TODO"
-let to_string_game _ = failwith "TODO"
-
 (* Pretty printers *)
 
-let pp_game_content _ _ = failwith "TODO"
-let pp_game_profile _ _ = failwith "TODO"
-let pp_game _ _ = failwith "TODO"
+let pp_game_content fmt = function
+  | { board; enemies; goals; nb_moves } ->
+      Format.fprintf fmt
+        "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
+        pp_board board pp_enemies enemies pp_goals goals nb_moves
+
+let pp_game_profile formatter = function
+  | { id; name; content } ->
+      Format.fprintf formatter
+        "@[<v>{ id = %d;@ name = \"%s\";@ content = @[%a@] }@]" id name
+        pp_game_content content
+
+let pp_game formatter = function
+  | { content; player; coordinate_stack } ->
+      Format.fprintf formatter
+        "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
+         }@]"
+        pp_game_content content pp_player_ingame player
+        (Stack.pp_stack pp_coordinate)
+        coordinate_stack
 
 (* Init functions *)
 let init_game_content board enemies goals nb_moves =
@@ -69,11 +82,13 @@ let update_coordinate_stack coordinate game =
       Stack.truncate coordinate game.coordinate_stack
     else Stack.push coordinate game.coordinate_stack
   in
-  {
-    content = game.content;
-    player = game.player;
-    coordinate_stack = new_coodinate_stack;
-  }
+  if is_correct_move game.content.board new_coodinate_stack then
+    {
+      content = game.content;
+      player = game.player;
+      coordinate_stack = new_coodinate_stack;
+    }
+  else game
 
 let update_enemies enemies dmg =
   match enemies with
@@ -84,7 +99,28 @@ let update_enemies enemies dmg =
       else (Some new_enemy, new_enemy :: t)
 
 let update_board _ _ = failwith "TODO"
-let update_goals _ _ _ = failwith "TODO"
-let update_player _ _ = failwith "TODO"
-let update_game _ _ = failwith "TODO" 
-   
+(* this function must be in board.ml*)
+
+let update_player p tiles =
+  let new_allies, _ = update_allies p.allies tiles in
+  { p with allies = new_allies }
+
+let update_game game =
+  let cases, new_board =
+    update_board game.content.board game.coordinate_stack
+  in
+  let tiles, _ = split_cases cases in
+  let new_player = update_player game.player tiles in
+  let damages = get_damage_player_caused game.player tiles in
+  let new_enemy, new_enemies = update_enemies game.content.enemies damages in
+  let new_enemy = match new_enemy with Some enemy -> [ enemy ] | None -> [] in
+  let new_goals = progress_goals game.content.goals cases new_enemy in
+  let new_content =
+    {
+      board = new_board;
+      enemies = new_enemies;
+      goals = new_goals;
+      nb_moves = min (game.content.nb_moves - 1) 0;
+    }
+  in
+  { content = new_content; player = new_player; coordinate_stack = [] }
