@@ -4,21 +4,52 @@ open View.Boardview
 open Tile
 open Element
 open Case
+open Coordinate
 
-type gamecontroller = { board : int array array; view : gameview }
+type gamecontroller = { board : case array array; view : gameview }
 
-(* Générer un plateau aléatoire *)
+let init_gamecontroller board gameview = { board; view = gameview }
+
+(* Generate a random board for the tests *)
 let generate_board grid_size =
   Array.init grid_size (fun _ ->
       Array.init grid_size (fun _ ->
           let random = Random.int 5 in
-
           match random with
           | 0 -> Tile (init_tile Leaf None)
           | 1 -> Tile (init_tile Dark None)
           | 2 -> Tile (init_tile Light None)
           | 3 -> Tile (init_tile Water None)
           | _ -> Tile (init_tile Fire None)))
+
+let rec loop (gc : gamecontroller) textures =
+  if window_should_close () then ()
+  else
+    let gv = gc.view in
+    (* maj de l'affichage *)
+    render gv textures;
+    let action = handle_event gv in
+    match action with
+    | UpdateGame ->
+        (* do update_game *)
+        let lst_coord = [] in
+        let new_board = generate_board gv.board.grid_size in
+        let new_gameview =
+          { gv with board = { gv.board with board = new_board; lst_coord } }
+        in
+        let new_gamecontroller = { view = new_gameview; board = new_board } in
+        loop new_gamecontroller textures
+    | UpdateCoordinateStack coord ->
+        (* do update coordinate stack *)
+        let new_lst_coord =
+          { x = coord.x; y = coord.y } :: gv.board.lst_coord
+        in
+        let new_gameview =
+          { gv with board = { gv.board with lst_coord = new_lst_coord } }
+        in
+        let new_gamecontroller = { gc with view = new_gameview } in
+        loop new_gamecontroller textures
+    | None -> loop gc textures
 
 (* Fonction principale *)
 let run =
@@ -53,18 +84,12 @@ let run =
       Color.black board lst_coord
   in
   let gameview = init_gameview screen_width screen_width boardview in
-
-  render gameview textures;
+  let gamecontroller = init_gamecontroller board gameview in
 
   (* Lancer la boucle principale *)
-  loop gameview textures;
+  loop gamecontroller textures;
 
   (* Libérer les textures *)
   Array.iter unload_texture textures;
 
   close_window ()
-(*
-and 
-let main_loop gamecontroller = 
-  let action =  loop 0 300 grid_width grid_height grid_size textures board lst_coord
-  screen_width screen_height in ()*)

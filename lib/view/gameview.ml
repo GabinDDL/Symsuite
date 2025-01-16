@@ -13,12 +13,11 @@ type gameview = {
   board : boardview;
 }
 
-type gameview_action = UpdateBoard | UpdateCoordinateStack
-
+type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
 
 let init_gameview screen_width screen_height boardview =
   { screen_width; screen_height; buttons = []; board = boardview }
-  
+
 (* Générer un plateau aléatoire *)
 let generate_board grid_size =
   Array.init grid_size (fun _ ->
@@ -38,15 +37,7 @@ let render (gv : gameview) textures =
   draw_board gv.board textures;
   end_drawing ()
 
-(* Boucle principale *)
-let rec loop (gv : gameview) textures =
-  if window_should_close () then ()
-  else (
-    (* maj de l'affichage *)
-    render gv textures;
-    handle_event loop gv textures)
-
-and handle_event loop (gv : gameview) textures =
+let handle_event (gv : gameview) =
   let mouse_x = get_mouse_x () in
   let mouse_y = get_mouse_y () in
   let cell_width = gv.board.width / gv.board.grid_size in
@@ -59,19 +50,7 @@ and handle_event loop (gv : gameview) textures =
   in
   draw_text s 0 0 20 Color.black;
   if is_mouse_button_down MouseButton.Left && mouse_y > 300 then
-    let new_lst_coord = { x = grid_x; y = grid_y } :: gv.board.lst_coord in
-    let new_gameview =
-      { gv with board = { gv.board with lst_coord = new_lst_coord } }
-    in
-    loop new_gameview textures (* gestion des evenements *)
+    UpdateCoordinateStack { x = grid_x; y = grid_y }
   else if is_mouse_button_released MouseButton.Left && mouse_y > 300 then
-    (* exemple randomize le plateau *)
-    (* ici demande une update game par selon ou on clique *)
-    let lst_coord = [] in
-    let new_board = generate_board gv.board.grid_size in
-    let new_gameview =
-      { gv with board = { gv.board with board = new_board; lst_coord } }
-    in
-    loop new_gameview textures
-  else loop gv textures
-
+    UpdateGame
+  else None
