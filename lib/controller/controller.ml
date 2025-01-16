@@ -1,10 +1,10 @@
 open Raylib
 open View.Gameview
 open View.Boardview
-open Tile
-open Element
-open Case
-open Coordinate
+open Mod.Tile
+open Mod.Element
+open Mod.Case
+open Mod.Coordinate
 
 type gamecontroller = { board : case array array; view : gameview }
 

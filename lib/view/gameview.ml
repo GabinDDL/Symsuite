@@ -1,10 +1,10 @@
 open Raylib
-open Coordinate
+open Mod.Coordinate
 open Boardview
 open Buttonview
-open Case
-open Element
-open Tile
+open Mod.Case
+open Mod.Element
+open Mod.Tile
 
 type gameview = {
   screen_width : int;
@@ -18,7 +18,7 @@ type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
 let init_gameview screen_width screen_height boardview =
   { screen_width; screen_height; buttons = []; board = boardview }
 
-(* Générer un plateau aléatoire *)
+(* Generate a random board for the test *)
 let generate_board grid_size =
   Array.init grid_size (fun _ ->
       Array.init grid_size (fun _ ->

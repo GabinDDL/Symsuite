@@ -1,6 +1,6 @@
 open Raylib
-open Coordinate
-open Case
+open Mod.Coordinate
+open Mod.Case
 open Caseview
 
 type boardview = {

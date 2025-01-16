@@ -1,5 +1,5 @@
 open Raylib
-open Tile
+open Mod.Tile
 
 let draw_tile { element; _ } x_pos y_pos cell_width cell_height is_highlight
     textures =
