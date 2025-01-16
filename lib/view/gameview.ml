@@ -2,9 +2,6 @@ open Raylib
 open Mod.Coordinate
 open Boardview
 open Buttonview
-open Mod.Case
-open Mod.Element
-open Mod.Tile
 
 type gameview = {
   screen_width : int;
@@ -17,18 +14,6 @@ type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
 
 let init_gameview screen_width screen_height boardview =
   { screen_width; screen_height; buttons = []; board = boardview }
-
-(* Generate a random board for the test *)
-let generate_board grid_size =
-  Array.init grid_size (fun _ ->
-      Array.init grid_size (fun _ ->
-          let random = Random.int 5 in
-          match random with
-          | 0 -> Tile (init_tile Leaf None)
-          | 1 -> Tile (init_tile Dark None)
-          | 2 -> Tile (init_tile Light None)
-          | 3 -> Tile (init_tile Water None)
-          | _ -> Tile (init_tile Fire None)))
 
 let render (gv : gameview) textures =
   begin_drawing ();
