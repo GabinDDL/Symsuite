@@ -1,8 +1,8 @@
 open Alcotest
-open Symsuite.Tile
-open Symsuite.Obstacle
-open Symsuite.Element
-open Symsuite.Case
+open Symsuite.Mod.Tile
+open Symsuite.Mod.Obstacle
+open Symsuite.Mod.Element
+open Symsuite.Mod.Case
 
 (* Cas de test : exemples fictifs *)
 let example_obstacle =
