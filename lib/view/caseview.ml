@@ -1,10 +1,9 @@
-open Raylib
-(* Charger les textures *)
-let textures =
-  [|
-    load_texture "resources/ui/leaf.png";
-    load_texture "resources/ui/light.png";
-    load_texture "resources/ui/water.png";
-    load_texture "resources/ui/fire.png";
-    load_texture "resources/ui/dark.png";
-  |]
+open Case
+open Tileview
+
+let draw_case case x_pos y_pos cell_width cell_height is_highlight textures =
+  match case with
+  | Obstacle _ -> failwith "Not Implemented"
+  | Empty -> ()
+  | Tile t ->
+      draw_tile t x_pos y_pos cell_width cell_height is_highlight textures
