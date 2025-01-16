@@ -120,7 +120,7 @@ let update_game game =
       board = new_board;
       enemies = new_enemies;
       goals = new_goals;
-      nb_moves = min (game.content.nb_moves - 1) 0;
+      nb_moves = max (game.content.nb_moves - 1) 0;
     }
   in
   { content = new_content; player = new_player; coordinate_stack = [] }
