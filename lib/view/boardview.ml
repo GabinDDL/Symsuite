@@ -1,6 +1,18 @@
 open Raylib
 open Coordinate
+open Case
 
+type boardview = {
+  pos_x : int;
+  pos_y : int;
+  width : int;
+  length : int;
+  grid_size : int;
+  color_grid : Color.t;
+  textures : Texture.t list;
+  board : case array array;
+  lst_coord : coordinate list;
+}
 
 (* Dessiner la grille *)
 let draw_grid x_init_pos y_init_pos grid_width grid_height grid_size color =
@@ -26,6 +38,7 @@ let draw_board x_init_pos y_init_pos grid_width grid_height grid_size textures
     for row = 0 to grid_size - 1 do
       let x_pos = row * cell_width in
       let y_pos = col * cell_height in
+
       let texture = textures.(board.(row).(col)) in
       let scale_x =
         float (cell_width * 94 / 100) /. float (Texture.width texture)

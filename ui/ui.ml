@@ -1,3 +1,3 @@
-open Symsuite.View.Gameview
+open Symsuite.Controller
 
-let _ = run 
+let _ = run
