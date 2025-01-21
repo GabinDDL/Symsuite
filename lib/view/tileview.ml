@@ -29,6 +29,4 @@ let draw_tile { element; _ } x_pos y_pos cell_width cell_height is_highlight
     (Vector2.create
        (float (x_pos + texture_margin_left))
        (float (y_pos + texture_margin_top)))
-    0.0
-    (min scale_x scale_y) 
-    color
+    0.0 (min scale_x scale_y) color

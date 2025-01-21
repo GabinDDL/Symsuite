@@ -15,10 +15,9 @@ type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
 let init_gameview screen_width screen_height boardview =
   { screen_width; screen_height; buttons = []; board = boardview }
 
-let draw_background (_: gameview) textures =
+let draw_background (_ : gameview) textures =
   let texture = textures.(5) in
-  draw_texture_ex texture (Vector2.create 0. 20.) 0. 
-  1. Color.white
+  draw_texture_ex texture (Vector2.create 0. 20.) 0. 1. Color.white
 
 let render (gv : gameview) textures =
   begin_drawing ();
