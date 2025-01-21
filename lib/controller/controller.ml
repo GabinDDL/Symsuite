@@ -55,11 +55,11 @@ let rec loop (gc : gamecontroller) textures =
 let run =
   let screen_width = 500 in
   let screen_height = 800 in
-  let grid_width = 500 in
-  let grid_height = 500 in
+  let grid_width = screen_width in
+  let grid_height = 350 in
   let grid_size = 7 in
   let grid_pos_x = 0 in
-  let grid_pos_y = 300 in
+  let grid_pos_y = screen_height - grid_height in
 
   init_window screen_width screen_height "Grille 7x7 en Raylib";
   set_target_fps 60;
@@ -72,6 +72,8 @@ let run =
       load_texture "resources/ui/water.png";
       load_texture "resources/ui/fire.png";
       load_texture "resources/ui/dark.png";
+      load_texture "resources/ui/forest.jpg";
+      load_texture "resources/ui/wood_texture.jpg";
     |]
   in
 
