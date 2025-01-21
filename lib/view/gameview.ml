@@ -15,9 +15,15 @@ type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
 let init_gameview screen_width screen_height boardview =
   { screen_width; screen_height; buttons = []; board = boardview }
 
+let draw_background (_: gameview) textures =
+  let texture = textures.(5) in
+  draw_texture_ex texture (Vector2.create 0. 20.) 0. 
+  1. Color.white
+
 let render (gv : gameview) textures =
   begin_drawing ();
   clear_background Color.raywhite;
+  draw_background gv textures;
   draw_grid gv.board;
   draw_board gv.board textures;
   end_drawing ()
@@ -33,9 +39,9 @@ let handle_event (gv : gameview) =
     Printf.sprintf " mouse pos : %d %d grid_pos : %d %d " mouse_x mouse_y grid_x
       grid_y
   in
-  draw_text s 0 0 20 Color.black;
-  if is_mouse_button_down MouseButton.Left && mouse_y > 300 then
+  draw_text s 0 0 20 Color.red;
+  if is_mouse_button_down MouseButton.Left && mouse_y > gv.board.pos_y then
     UpdateCoordinateStack { x = grid_x; y = grid_y }
-  else if is_mouse_button_released MouseButton.Left && mouse_y > 300 then
-    UpdateGame
+  else if is_mouse_button_released MouseButton.Left && mouse_y > gv.board.pos_y
+  then UpdateGame
   else None
