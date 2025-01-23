@@ -18,7 +18,7 @@ let draw_tile { element; _ } x_pos y_pos cell_width cell_height is_highlight
   let scale_y =
     float (cell_height * 94 / 100) /. float (Texture.height texture)
   in
-  let texture_margin_left = cell_height * 3 / 100 in
+  let texture_margin_left = cell_width * 3 / 100 in
   let texture_margin_top = cell_height * 3 / 100 in
   let color =
     match is_highlight with

@@ -36,7 +36,11 @@ let draw_background_board (bv : boardview) _ =
     for row = 0 to bv.grid_size - 1 do
       let x_pos = (row * cell_width) + bv.pos_x in
       let y_pos = (col * cell_height) + bv.pos_y in
-      draw_rectangle x_pos y_pos cell_width cell_height (Color.create 0 30 0 50)
+      let color =
+        if (row + col) mod 2 = 0 then Color.create 0 30 0 50
+        else Color.create 0 30 0 100
+      in
+      draw_rectangle x_pos y_pos cell_width cell_height color
     done
   done
 

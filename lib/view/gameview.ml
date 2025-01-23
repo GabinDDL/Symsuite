@@ -3,17 +3,22 @@ open Mod.Coordinate
 open Boardview
 open Buttonview
 
+type gameview_action =
+  | UpdateGame
+  | UpdateCoordinateStack of coordinate
+  | Menu
+  | None
+
 type gameview = {
   screen_width : int;
   screen_height : int;
-  buttons : buttonview list;
+  buttons : gameview_action buttonview list;
   board : boardview;
 }
 
-type gameview_action = UpdateGame | UpdateCoordinateStack of coordinate | None
-
 let init_gameview screen_width screen_height boardview =
-  { screen_width; screen_height; buttons = []; board = boardview }
+  let button1 = init_buttonview (screen_width - 100) 20 100 100 Menu in
+  { screen_width; screen_height; buttons = [ button1 ]; board = boardview }
 
 let draw_background (_ : gameview) textures =
   let texture = textures.(5) in
@@ -25,6 +30,7 @@ let render (gv : gameview) textures =
   draw_background gv textures;
   draw_grid gv.board;
   draw_board gv.board textures;
+  draw_buttons gv.buttons textures;
   end_drawing ()
 
 let handle_event (gv : gameview) =
@@ -39,8 +45,14 @@ let handle_event (gv : gameview) =
       grid_y
   in
   draw_text s 0 0 20 Color.red;
+
   if is_mouse_button_down MouseButton.Left && mouse_y > gv.board.pos_y then
     UpdateCoordinateStack { x = grid_x; y = grid_y }
-  else if is_mouse_button_released MouseButton.Left && mouse_y > gv.board.pos_y
-  then UpdateGame
+  else if is_mouse_button_released MouseButton.Left then
+    if mouse_y > gv.board.pos_y then UpdateGame
+    else
+      try
+        trigger_buttons gv.buttons
+          (Vector2.create (float mouse_x) (float mouse_y))
+      with _ -> None
   else None

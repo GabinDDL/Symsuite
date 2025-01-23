@@ -29,34 +29,41 @@ let rec loop (gc : gamecontroller) textures =
     (* maj de l'affichage *)
     render gv textures;
     let action = handle_event gv in
-    match action with
-    | UpdateGame ->
-        (* do update_game *)
-        let lst_coord = [] in
-        let new_board = generate_board gv.board.grid_size in
-        let new_gameview =
-          { gv with board = { gv.board with board = new_board; lst_coord } }
-        in
-        let new_gamecontroller = { view = new_gameview; board = new_board } in
-        loop new_gamecontroller textures
-    | UpdateCoordinateStack coord ->
-        (* do update coordinate stack *)
-        let new_lst_coord =
-          { x = coord.x; y = coord.y } :: gv.board.lst_coord
-        in
-        let new_gameview =
-          { gv with board = { gv.board with lst_coord = new_lst_coord } }
-        in
-        let new_gamecontroller = { gc with view = new_gameview } in
-        loop new_gamecontroller textures
-    | None -> loop gc textures
+    handle_action action gc textures
+
+and handle_action action gc textures =
+  let gv = gc.view in
+  match action with
+  | UpdateGame ->
+      (* do update_game *)
+      let lst_coord = [] in
+      let new_board = generate_board gv.board.grid_size in
+      let new_gameview =
+        { gv with board = { gv.board with board = new_board; lst_coord } }
+      in
+      let new_gamecontroller = { view = new_gameview; board = new_board } in
+      loop new_gamecontroller textures
+  | UpdateCoordinateStack coord ->
+      (* do update coordinate stack *)
+      let new_lst_coord = { x = coord.x; y = coord.y } :: gv.board.lst_coord in
+      let new_gameview =
+        { gv with board = { gv.board with lst_coord = new_lst_coord } }
+      in
+      let new_gamecontroller = { gc with view = new_gameview } in
+      loop new_gamecontroller textures
+  | Menu ->
+      trace_log (TraceLogLevel.to_int TraceLogLevel.Info) "TODO MENU ";
+      (*print a message in the terminal *)
+      loop gc textures
+  (*temporary*)
+  | None -> loop gc textures
 
 (* Fonction principale *)
 let run =
   let screen_width = 500 in
   let screen_height = 800 in
   let grid_width = screen_width in
-  let grid_height = 350 in
+  let grid_height =400 in
   let grid_size = 7 in
   let grid_pos_x = 0 in
   let grid_pos_y = screen_height - grid_height in

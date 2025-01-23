@@ -12,7 +12,7 @@ type boardview = {
   board : case array array;
   lst_coord : coordinate list;
 }
-(** [pos_x] :  x coordinate at the top-left corner of the component
+(** [pos_x] : x coordinate at the top-left corner of the component
     [pos_y] : y coordinate at the top-left corner of the component
     [width] : width of the component 
     [height] : height of the component 
@@ -40,3 +40,4 @@ val draw_grid : boardview -> unit
 
 val draw_board : boardview -> Texture.t array -> unit
 (** [draw_board boardview textures] draw the board , with [textures] an array of Texture.t *)
+

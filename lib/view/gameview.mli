@@ -3,20 +3,22 @@ open Mod.Coordinate
 open Boardview
 open Buttonview
 
-type gameview = {
-  screen_width : int;
-  screen_height : int;
-  buttons : buttonview list;
-  board : boardview;
-}
-
 type gameview_action =
   | UpdateGame
   | UpdateCoordinateStack of coordinate
+  | Menu
   | None
       (** type utsed to connect the view and the controller 
 - [UpdateGame] : asked to the controller to update the game 
-- [UpdatecoordinateStack] : asked to the controller to update the coordinate stack *)
+- [UpdatecoordinateStack] : asked to the controller to update the coordinate stack 
+- [Menu] : asked to the controller to go back to menu *)
+
+type gameview = {
+  screen_width : int;
+  screen_height : int;
+  buttons : gameview_action buttonview list;
+  board : boardview;
+}
 
 val init_gameview : int -> int -> boardview -> gameview
 
