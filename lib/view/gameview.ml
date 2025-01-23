@@ -24,7 +24,7 @@ let draw_background (_ : gameview) textures =
   let texture = textures.(5) in
   draw_texture_ex texture (Vector2.create 0. 20.) 0. 1. Color.white
 
-let render (gv : gameview) textures =
+let draw_gameview (gv : gameview) textures =
   begin_drawing ();
   clear_background Color.raywhite;
   draw_background gv textures;

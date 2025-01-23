@@ -27,7 +27,7 @@ let rec loop (gc : gamecontroller) textures =
   else
     let gv = gc.view in
     (* maj de l'affichage *)
-    render gv textures;
+    draw_gameview gv textures;
     let action = handle_event gv in
     handle_action action gc textures
 
