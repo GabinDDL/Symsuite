@@ -13,7 +13,7 @@ let to_string_tile = function
   | { element; boost = None } ->
       Printf.sprintf " [element: %s; boost: None]" (to_string_element element)
 
-(* Pretty Priner *)
+(* Pretty Printer *)
 
 let pp_tile fmt tile = Format.fprintf fmt "%s" (to_string_tile tile)
 (* Init functions *)

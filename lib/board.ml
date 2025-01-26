@@ -1,6 +1,7 @@
 open Case
 open Coordinate
 open Obstacle
+open Durability
 
 type dimension = { width : int; height : int }
 
@@ -27,7 +28,7 @@ let init_board _ dim =
     else if i = dim.height / 2 then
       List.init dim.width (fun _ ->
           let n = Random.int 3 in
-          if n <= 1 then Obstacle (Breakable 2) else Obstacle Unbreakable)
+          if n <= 1 then Obstacle (Breakable (init_durability 2)) else Obstacle Unbreakable)
       :: acc
     else
       aux (i - 1)

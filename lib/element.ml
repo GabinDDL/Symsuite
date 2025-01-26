@@ -34,4 +34,4 @@ let get_effectiveness_multiplicator _ _ _ = failwith "TODO"
 
 let generate_random_element () =
   let n = Random.int 4 in
-  match n with 0 -> Water | 1 -> Fire | 2 -> Leaf | 3 -> Electro | _ -> Water
+  match n with 0 -> Water | 1 -> Fire | 2 -> Leaf | 3 -> Light | _ -> Psycho
