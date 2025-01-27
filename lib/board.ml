@@ -2,6 +2,7 @@ open Case
 open Coordinate
 open Obstacle
 open Durability
+open Booster
 
 type dimension = { width : int; height : int }
 
@@ -17,24 +18,22 @@ let init_dimension w h =
   }
 
 type board = {
-  contents : case list list;
+  contents : case array array;
   dim : dimension;
   barriers : ((coordinate * coordinate) * obstacle) list;
 }
 
 let init_board _ dim =
-  let rec aux i acc =
-    if i = 0 then acc
-    else if i = dim.height / 2 then
-      List.init dim.width (fun _ ->
-          let n = Random.int 3 in
-          if n <= 1 then Obstacle (Breakable (init_durability 2)) else Obstacle Unbreakable)
-      :: acc
-    else
-      aux (i - 1)
-        (List.init dim.width (fun _ -> generate_random_element_case ()) :: acc)
+  let a =
+    Array.init dim.height (fun i ->
+        if i = dim.height / 2 then
+          Array.init dim.width (fun _ ->
+              let n = Random.int 3 in
+              if n <= 1 then Obstacle (Breakable (init_durability 2))
+              else Obstacle Unbreakable)
+        else Array.init dim.width (fun _ -> generate_random_element_case ()))
   in
-  { contents = aux dim.height []; dim; barriers = [] }
+  { contents = a; dim; barriers = [] }
 
 let is_not_in_board b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
@@ -43,27 +42,15 @@ let is_not_in_board b coord =
 let get_case_of_board b coord =
   if is_not_in_board b coord then
     Result.error "The given coordinates are not in the board"
-  else
-    let error_result =
-      Result.error "Incorrect board according to the dimension"
-    in
-    let rec aux_x i = function
-      | [] -> error_result
-      | hd :: tl -> if i = 0 then Result.ok hd else aux_x (i - 1) tl
-    and aux_y i = function
-      | [] -> error_result
-      | hd :: tl -> if i = 0 then aux_x coord.x hd else aux_y (i - 1) tl
-    in
-    aux_y coord.y b.contents
+  else Result.ok b.contents.(coord.y).(coord.x)
 
 let get_cases_of_board b coords =
   List.fold_left
     (fun acc coord ->
-      let c_res = get_case_of_board b coord in
-      if Result.is_error c_res then acc
-      else
-        let c = Result.get_ok c_res in
-        (c, coord) :: acc)
+      Result.fold
+        ~ok:(fun e -> (e, coord) :: acc)
+        ~error:(fun _ -> acc)
+        (get_case_of_board b coord))
     [] coords
 
 let is_neighbors_coord coord1 coord2 =
@@ -136,5 +123,111 @@ let get_possible_moves b coord =
                    if element <> e then None else Some coord)
                possibles_cases)
 
-let update_board _ _ = failwith "TODO"
+let update_square_zone f b coord =
+  let coords = get_neighbours_coords coord in
+  let rec aux acc = function
+    | [] -> acc
+    | c :: tl -> (
+        if is_not_in_board b c then aux acc tl
+        else
+          match f b c with
+          | None -> aux acc tl
+          | Some case -> aux ((case, c) :: acc) tl)
+  in
+  aux [] coords
+
+let update_cross_zone f b coord =
+  let rec aux_left x y acc =
+    if x >= b.dim.width || y >= b.dim.height then acc
+    else
+      let c = { x; y = coord.y } in
+      match f b c with
+      | None -> aux_left (x + 1) (y + 1) acc
+      | Some case -> aux_left (x + 1) (y + 1) ((case, c) :: acc)
+  in
+  let rec aux_right x y acc =
+    if x < 0 || y >= b.dim.height then acc
+    else
+      let c = { x; y = coord.y } in
+      match f b c with
+      | None -> aux_right (x - 1) (y + 1) acc
+      | Some case -> aux_right (x - 1) (y + 1) ((case, c) :: acc)
+  in
+  let acc =
+    if coord.x < coord.y then aux_left 0 (coord.y - coord.x) []
+    else aux_left (coord.x - coord.y) 0 []
+  in
+  if b.dim.width - coord.x - 1 < coord.y then
+    aux_right (b.dim.width - 1) (coord.y - (b.dim.width - coord.x - 1)) acc
+  else aux_right (b.dim.width - 1 - coord.y) 0 acc
+
+let update_horizontal_zone f b coord =
+  let rec aux x acc =
+    if x >= b.dim.width then acc
+    else
+      let c = { x; y = coord.y } in
+      match f b c with
+      | None -> aux (x + 1) acc
+      | Some case -> aux (x + 1) ((case, c) :: acc)
+  in
+  aux 0 []
+
+let update_vertical_zone f b coord =
+  let rec aux y acc =
+    if y >= b.dim.height then acc
+    else
+      let c = { x = coord.x; y } in
+      match f b c with
+      | None -> aux (y + 1) acc
+      | Some case -> aux (y + 1) ((case, c) :: acc)
+  in
+  aux 0 []
+
+let update_transform e b c =
+  match b.contents.(c.y).(c.x) with
+  | Tile t ->
+      b.contents.(c.y).(c.x) <- Tile { t with element = e };
+      None
+  | _ -> None
+
+let update_explosion b c =
+  match b.contents.(c.y).(c.x) with
+  | Tile _ as case ->
+      b.contents.(c.y).(c.x) <- Empty;
+      Some case
+  | Obstacle o ->
+      let o = if is_breakable o then decrease_obstacle_durability o else o in
+      if is_broken o then (
+        b.contents.(c.y).(c.x) <- Empty;
+        Some (Obstacle o))
+      else (
+        b.contents.(c.y).(c.x) <- Obstacle o;
+        None)
+  | _ -> None
+
+let update_zone f b coord = function
+  | Horizontal -> update_horizontal_zone f b coord
+  | Vertical -> update_vertical_zone f b coord
+  | Cross -> update_cross_zone f b coord
+  | Square -> update_square_zone f b coord
+
+let update_board_with_booster b coord = function
+  | Explosion z -> update_zone update_explosion b coord z
+  | Transform (z, e) -> update_zone (update_transform e) b coord z
+
+let update_board_with_coord b coord =
+  match b.contents.(coord.y).(coord.x) with
+  | Tile { element = _; boost = None } as t ->
+      b.contents.(coord.y).(coord.x) <- Empty;
+      [ (t, coord) ]
+  | Tile { element = _; boost = Some boost } ->
+      update_board_with_booster b coord boost
+  | _ -> []
+
+let update_board b coords =
+  let lst =
+    List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords
+  in
+  failwith "TODO"
+
 let add_cases _ _ = failwith "TODO"
