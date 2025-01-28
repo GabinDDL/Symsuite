@@ -3,7 +3,7 @@ open Views.Gameview
 open Models.Case
 
 type gamecontroller = { board : case array array; view : gameview }
-(* for the moment the game is represented just with case array array instead of game *)
+(* for the moment the game is represented using a case array array instead of a game *)
 
 val init_gamecontroller : case array array -> gameview -> gamecontroller
 
