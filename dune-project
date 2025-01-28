@@ -17,7 +17,7 @@
  (name symsuite)
  (synopsis "Puzzle game realized in OCaml, with a GUI.")
  (description "An interesting puzzle game, where the goal is to defeat ennemies by resolving some tiles problems.")
- (depends ocaml dune (odoc :with-doc) ppx_deriving (alcotest :with-test) js_of_ocaml js_of_ocaml-lwt (qcheck :with-test) (qcheck-alcotest :with-test) tsdl raylib)
+ (depends ocaml dune (odoc :with-doc) ppx_deriving (alcotest :with-test) js_of_ocaml js_of_ocaml-lwt (qcheck :with-test) (qcheck-alcotest :with-test) tsdl raylib raygui)
  (tags
   ("tile game" "french" "puzzle" "ocaml project" "GUI")))
 

@@ -19,6 +19,7 @@ depends: [
   "qcheck-alcotest" {with-test}
   "tsdl"
   "raylib"
+  "raygui"
 ]
 build: [
   ["dune" "subst"] {dev}
