@@ -2,7 +2,7 @@ open Obstacle
 open Booster
 open Tile
 
-type case = Obstacle of obstacle | Tile of tile | Empty
+type case = Obstacle of obstacle | Tile of tile | Empty | Void
 
 (* To string *)
 
@@ -21,6 +21,9 @@ val is_tile : case -> bool
 
 val is_empty : case -> bool
 (** [is_empty case] return true if [case] is empty*)
+
+val is_void : case -> bool
+(** [is_empty case] return true if [case] is void*)
 
 val get_obstacle : case -> (obstacle, string) result
 (** [get_obstacle case] return the obstacle if [case] contain it , throw error else*)
