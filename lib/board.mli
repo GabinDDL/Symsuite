@@ -8,11 +8,7 @@ val init_dimension : int -> int -> dimension
 (** [init_dimension witdh height] returns a dimension with its [width] and
     [height] *)
 
-type board = {
-  contents : case array array;
-  dim : dimension;
-  barriers : ((coordinate * coordinate) * obstacle) list;
-}
+type board
 (* Type used to represents the board of the game, with cases in [contents], the dimension
     of the board and the list of obstacle, represented by the coordinates of cases between
     which the barrier is *)
@@ -20,6 +16,9 @@ type board = {
 val init_board : int -> dimension -> board
 (** [init_board level dim] returns a board generate considering [level] of it
     and [dim]*)
+
+val get_barriers : board -> ((coordinate * coordinate) * obstacle) list
+(** [get_barriers board]  returns barriers of the board *)
 
 val get_case_of_board : board -> coordinate -> (case, string) result
 (** [get_case_of_board board coord] returns the element of coordinate [coord] in

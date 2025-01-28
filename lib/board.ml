@@ -39,6 +39,8 @@ let is_not_in_board b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
   || coord.x >= b.dim.height
 
+let get_barriers b = b.barriers 
+
 let get_case_of_board b coord =
   if is_not_in_board b coord then
     Result.error "The given coordinates are not in the board"
