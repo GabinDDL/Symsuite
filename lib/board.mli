@@ -38,7 +38,9 @@ val update_board : board -> coordinate list -> board * (case * coordinate) list
 (** [update_board board coord_lst] returns the update board considering a list
     of coordinate [coord_lst] for the move, and the destroyed cases *)
 
-val fill_board : board -> coordinate list -> board * coordinate list
+val fill_board_by_step : board -> coordinate list -> board * coordinate list
+(** [fill_board_by_step board coord_lst] fill the first line of coordinate, and
+    returns the new board with the rest *)
 
 val add_cases : board -> case -> board
 (** [generate_element board case] generates [case] in [board] *)

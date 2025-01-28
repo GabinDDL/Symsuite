@@ -225,9 +225,39 @@ let update_board_with_coord b coord =
   | _ -> []
 
 let update_board b coords =
-  let lst =
-    List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords
+  (b, List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords)
+
+let rec fill_up_board b c =
+  if c.y = 0 then b.contents.(c.y).(c.x) <- generate_random_element_case ()
+  else
+    let try_to_fill_with cf =
+      match b.contents.(cf.y).(cf.x) with
+      | Tile _ as t ->
+          b.contents.(c.y).(c.x) <- t;
+          fill_up_board b { x = cf.x; y = cf.y };
+          true
+      | Empty ->
+          b.contents.(c.y).(c.x) <- generate_random_element_case ();
+          fill_up_board b { x = cf.x; y = cf.y };
+          true
+      | _ -> false
+    in
+    if not (try_to_fill_with { x = c.x; y = c.y - 1 }) then
+      let cf = { x = c.x - 1; y = c.y - 1 } in
+      if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+        let cf = { x = c.x + 1; y = c.y - 1 } in
+        if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+          b.contents.(c.y).(c.x) <- generate_random_element_case ()
+
+let fill_board_by_step b clst =
+  let rec visit_coords c = function
+    | [] -> (b, [])
+    | hd :: tl as clst ->
+        if hd.y = c.y then (
+          fill_up_board b c;
+          visit_coords c tl)
+        else (b, clst)
   in
-  failwith "TODO"
+  match clst with [] -> (b, []) | hd :: tl -> visit_coords hd tl
 
 let add_cases _ _ = failwith "TODO"
