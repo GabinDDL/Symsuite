@@ -1,6 +1,6 @@
 open Raylib
-open Mod.Coordinate
-open Mod.Case
+open Models.Coordinate
+open Models.Case
 
 type boardview = {
   pos_x : int;
@@ -35,9 +35,5 @@ val init_boardview :
 (** [init_boardview pos_x pos_y width height grid_size color_grid board lst_coord]
 *)
 
-val draw_grid : boardview -> unit
-(** [draw_grid boardbview] draw the grid *)
-
-val draw_board : boardview -> Texture.t array -> unit
-(** [draw_board boardview textures] draw the board , with [textures] an array of Texture.t *)
-
+val draw : boardview -> Texture.t array -> unit
+(** [draw boardview textures] draw the board , with [textures] an array of Texture.t *)

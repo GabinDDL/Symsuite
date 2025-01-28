@@ -1,12 +1,11 @@
 open Raylib
-open View.Gameview
-open View.Boardview
-open Mod.Tile
-open Mod.Element
-open Mod.Case
-open Mod.Coordinate
+open Models.Tile
+open Models.Element
+open Models.Case
+open Models.Coordinate
+open Views
 
-type gamecontroller = { board : case array array; view : gameview }
+type gamecontroller = { board : case array array; view : Gameview.gameview }
 
 let init_gamecontroller board gameview = { board; view = gameview }
 
@@ -27,8 +26,8 @@ let rec loop (gc : gamecontroller) textures =
   else
     let gv = gc.view in
     (* maj de l'affichage *)
-    draw_gameview gv textures;
-    let action = handle_event gv in
+    Gameview.draw gv textures;
+    let action = Gameview.handle_event gv in
     handle_action action gc textures
 
 and handle_action action gc textures =
@@ -63,7 +62,7 @@ let run =
   let screen_width = 500 in
   let screen_height = 800 in
   let grid_width = screen_width in
-  let grid_height =400 in
+  let grid_height = 400 in
   let grid_size = 7 in
   let grid_pos_x = 0 in
   let grid_pos_y = screen_height - grid_height in
@@ -89,10 +88,10 @@ let run =
   let lst_coord = [] in
 
   let boardview =
-    init_boardview grid_pos_x grid_pos_y grid_width grid_height grid_size
+    Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height grid_size
       Color.black board lst_coord
   in
-  let gameview = init_gameview screen_width screen_width boardview in
+  let gameview = Gameview.init_gameview screen_width screen_width boardview in
   let gamecontroller = init_gamecontroller board gameview in
 
   (* Lancer la boucle principale *)

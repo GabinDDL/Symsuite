@@ -1,3 +1,3 @@
-open Symsuite.Controller
+open Symsuite.Controllers
 
-let _ = run
+let _ = Controller.run

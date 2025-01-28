@@ -1,7 +1,7 @@
 open Alcotest
-open Symsuite.Mod.Durability
-open Symsuite.Mod.Booster
-open Symsuite.Mod.Obstacle
+open Symsuite.Models.Durability
+open Symsuite.Models.Booster
+open Symsuite.Models.Obstacle
 
 (* Exemples d'obstacles pour les tests *)
 let durability_full = init_durability 10 10

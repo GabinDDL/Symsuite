@@ -1,7 +1,6 @@
 open Raylib
-open Mod.Coordinate
-open Mod.Case
-open Caseview
+open Models.Coordinate
+open Models.Case
 
 type boardview = {
   pos_x : int;
@@ -43,11 +42,13 @@ let draw_background_board (bv : boardview) _ =
       draw_rectangle x_pos y_pos cell_width cell_height color
     done
   done
+  
 
 (* Dessiner les textures sur le plateau *)
-let draw_board (bv : boardview) textures =
+let draw (bv : boardview) textures =
   (*draw the background of the board*)
   draw_background_board bv textures;
+  draw_grid bv; 
   let cell_width = bv.width / bv.grid_size in
   let cell_height = bv.height / bv.grid_size in
   for col = 0 to bv.grid_size - 1 do
@@ -57,7 +58,7 @@ let draw_board (bv : boardview) textures =
       let is_highlight = List.mem { x = row; y = col } bv.lst_coord in
       (*draw the background of the board*)
       (*draw the case*)
-      draw_case
+      Caseview.draw
         bv.board.(col).(row)
         x_pos y_pos cell_width cell_height is_highlight textures
     done

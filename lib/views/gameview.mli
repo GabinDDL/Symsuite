@@ -1,5 +1,5 @@
 open Raylib
-open Mod.Coordinate
+open Models.Coordinate
 open Boardview
 open Buttonview
 
@@ -22,8 +22,8 @@ type gameview = {
 
 val init_gameview : int -> int -> boardview -> gameview
 
-val draw_gameview : gameview -> Texture.t array -> unit
-(** [draw_gameview gameview] draw the view of the game *)
+val draw : gameview -> Texture.t array -> unit
+(** [draw gameview] draw the view of the game *)
 
 val handle_event : gameview -> gameview_action
 (** [handle_event gameview]  return a [gameview_action] *)

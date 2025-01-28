@@ -1,5 +1,5 @@
 open Alcotest
-open Symsuite.Mod.Durability
+open Symsuite.Models.Durability
 
 (* Exemples de durabilité pour les tests *)
 let durability_full = init_durability 10 10

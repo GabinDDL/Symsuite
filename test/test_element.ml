@@ -1,5 +1,5 @@
 open Alcotest
-open Symsuite.Mod.Element
+open Symsuite.Models.Element
 
 (* Test de `is_strong_against` *)
 let test_is_strong_against () =

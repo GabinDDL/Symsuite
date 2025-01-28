@@ -1,5 +1,5 @@
 open Raylib
-open Mod.Coordinate
+open Models.Coordinate
 open Boardview
 open Buttonview
 
@@ -24,12 +24,11 @@ let draw_background (_ : gameview) textures =
   let texture = textures.(5) in
   draw_texture_ex texture (Vector2.create 0. 20.) 0. 1. Color.white
 
-let draw_gameview (gv : gameview) textures =
+let draw (gv : gameview) textures =
   begin_drawing ();
   clear_background Color.raywhite;
   draw_background gv textures;
-  draw_grid gv.board;
-  draw_board gv.board textures;
+  Boardview.draw gv.board textures;
   draw_buttons gv.buttons textures;
   end_drawing ()
 

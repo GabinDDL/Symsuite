@@ -1,8 +1,9 @@
 open Raylib
-open View.Gameview
-open Mod.Case
+open Views.Gameview
+open Models.Case
 
 type gamecontroller = { board : case array array; view : gameview }
+(* for the moment the game is represented just with case array array instead of game *)
 
 val init_gamecontroller : case array array -> gameview -> gamecontroller
 

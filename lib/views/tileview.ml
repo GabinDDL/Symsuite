@@ -1,8 +1,8 @@
 open Raylib
-open Mod.Tile
+open Models.Tile
 
-let draw_tile { element; _ } x_pos y_pos cell_width cell_height is_highlight
-    textures =
+let draw { element; _ } x_pos y_pos cell_width cell_height is_highlight textures
+    =
   let texture =
     match element with
     | Leaf -> textures.(0)
