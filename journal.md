@@ -25,9 +25,16 @@ DONE
 
 TODO
 
-[ ] Tests implemented in alcotest / qcheck
+[X] Tests implemented in alcotest / qcheck
 [ ] Minimal GUI at least to "see" the state of a game
 
 
 # 29/01/2025 Bernardi
 
+DONE
+
+Tests (see TODOs last week )
+
+TODO
+
+[ ] Minimal GUI at least to "see" the state of a game
