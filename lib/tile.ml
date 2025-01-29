@@ -13,7 +13,7 @@ let to_string_tile = function
   | { element; boost = None } ->
       Printf.sprintf " [element: %s; boost: None]" (to_string_element element)
 
-(* Pretty Priner *)
+(* Pretty Printer *)
 
 let pp_tile fmt tile = Format.fprintf fmt "%s" (to_string_tile tile)
 (* Init functions *)
@@ -25,3 +25,6 @@ let init_tile elt boost_opt = { element = elt; boost = boost_opt }
 let trigger_tile _ = function
   | Explosion _ -> None
   | Transform (_, elt) -> Some (init_tile elt None)
+
+let generate_random_element_tile () =
+  { element = generate_random_element (); boost = None }

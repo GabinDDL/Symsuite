@@ -18,12 +18,6 @@ type goal =
 
 val pp_goal : Format.formatter -> goal -> unit
 val pp_goals : Format.formatter -> goal list -> unit
-
-(* Init functions *)
-
-val init_goals : int -> goal list
-(** [init_goals level] returns a goal list considering the given [level] *)
-
 (* Goal functions *)
 
 val progress_goal : goal -> case list -> enemy list -> goal

@@ -1,5 +1,7 @@
 type collectibles = { copper_coins : int; silver_coins : int }
 
+val pp_collectibles : Format.formatter -> collectibles -> unit
+
 val init_collectibles : unit -> collectibles
 (** [init_collectibles] returns a [collectibles] with its coins initialized to 0 *)
 
