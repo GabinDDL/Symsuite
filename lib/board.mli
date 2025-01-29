@@ -41,5 +41,6 @@ val fill_board_by_step : board -> coordinate list -> board * coordinate list
 (** [fill_board_by_step board coord_lst] fill the first line of coordinate, and
     returns the new board with the rest *)
 
-val add_cases : board -> case -> board
-(** [generate_element board case] generates [case] in [board] *)
+val add_booster : board -> element -> booster -> board
+(** [add_booster board element boost] add a tile with [element] and [boost] in [board]
+    at the first position of board which contains no boost and the same [element] *)
