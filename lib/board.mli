@@ -1,6 +1,8 @@
 open Coordinate
 open Case
 open Obstacle
+open Element
+open Booster
 
 type dimension = { width : int; height : int }
 
