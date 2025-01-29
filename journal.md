@@ -27,3 +27,7 @@ TODO
 
 [ ] Tests implemented in alcotest / qcheck
 [ ] Minimal GUI at least to "see" the state of a game
+
+
+# 29/01/2025 Bernardi
+
