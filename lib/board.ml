@@ -263,14 +263,15 @@ let fill_board_by_step b clst =
   match clst with [] -> (b, []) | hd :: tl -> visit_coords hd tl
 
 let add_booster b e boost =
-  let case = Tile { element = e; boost } in
+  let case = Tile { element = e; boost = Some boost } in
   let rec aux x y =
     if x >= b.dim.width then aux 0 (y + 1)
-    else if y >= b.dim.height then b.contents.(y).(x) <- case
+    else if y >= b.dim.height then (b.contents.(y).(x) <- case; b)
     else
       match b.contents.(x).(y) with
       | Tile { element = et; boost = None } when et = e ->
-          b.contents.(y).(x) <- case
+          b.contents.(y).(x) <- case;
+          b
       | _ -> aux (x + 1) y
   in
   aux 0 0
