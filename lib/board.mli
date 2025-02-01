@@ -50,3 +50,8 @@ val add_booster : board -> element -> booster -> board
 (* Pretty printer *)
 val pp_board : Format.formatter -> board -> unit
 
+val generate_element : board -> case -> board
+(** [generate_element board element] generates [element] in [board] *)
+
+(* Pretty printer *)
+val pp_board : Format.formatter -> board -> unit
