@@ -22,3 +22,6 @@ let pp_zone fmt zone = Format.fprintf fmt "%s" (to_string_zone zone)
 let pp_booster fmt booster = Format.fprintf fmt "%s" (to_string_booster booster)
 
 (* Booster functions *)
+
+let init_booster_explosion zone = Explosion zone
+let init_booster_transform zone elt = Transform (zone, elt)

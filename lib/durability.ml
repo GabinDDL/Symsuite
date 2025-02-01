@@ -12,7 +12,11 @@ let pp_durability fmt dura = Format.fprintf fmt "%s" (to_string_durability dura)
 
 (* Durability functions *)
 
-let init_durability value = { max_durability = value; act_durability = value }
+let init_durability max_dura act_dura =
+  let max_dura = max max_dura 1 in
+  let act_dura = max 0 act_dura in
+  let act_dura = min max_dura act_dura in
+  { max_durability = max_dura; act_durability = act_dura }
 
 let decrease_durability durability =
   {

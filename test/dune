@@ -6,5 +6,6 @@
   test_booster
   test_element
   test_durability
-  test_obstacle)
+  test_obstacle
+  test_stack)
  (libraries symsuite alcotest))

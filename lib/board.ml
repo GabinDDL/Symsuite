@@ -29,7 +29,7 @@ let init_board _ dim =
         if i = dim.height / 2 then
           Array.init dim.width (fun _ ->
               let n = Random.int 3 in
-              if n <= 1 then Obstacle (Breakable (init_durability 2))
+              if n <= 1 then Obstacle (Breakable (init_durability 2 2))
               else Obstacle Unbreakable)
         else Array.init dim.width (fun _ -> generate_random_element_case ()))
   in
@@ -275,3 +275,7 @@ let add_booster b e boost =
       | _ -> aux (x + 1) y
   in
   aux 0 0
+
+
+let pp_board _ _ = failwith "TODO"
+

@@ -46,3 +46,7 @@ val fill_board_by_step : board -> coordinate list -> board * coordinate list
 val add_booster : board -> element -> booster -> board
 (** [add_booster board element boost] add a tile with [element] and [boost] in [board]
     at the first position of board which contains no boost and the same [element] *)
+
+(* Pretty printer *)
+val pp_board : Format.formatter -> board -> unit
+

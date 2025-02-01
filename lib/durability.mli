@@ -1,4 +1,4 @@
-type durability = { max_durability : int; act_durability : int }
+type durability
 (** type used to represent the durability *)
 
 (* To string *)
@@ -11,8 +11,8 @@ val pp_durability : Format.formatter -> durability -> unit
 
 (* Durability functions *)
 
-val init_durability : int -> durability
-(** [init_durability durability] initialize a durability with max_durability and act_durability to [durability]*)
+val init_durability : int -> int -> durability
+(** [init_durability max_dura act_dura] initialize a durability with max_durability and act_durability ( max_dura>=1 ,1 >= act_dura <= max+dura ) *)
 
 val decrease_durability : durability -> durability
 (** [decrease_durability d ] return a new durability where [d] is decreased by one if act_durability > 0 *)

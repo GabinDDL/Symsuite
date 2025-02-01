@@ -4,9 +4,9 @@ open Symsuite.Booster
 open Symsuite.Obstacle
 
 (* Exemples d'obstacles pour les tests *)
-let durability_full = { max_durability = 10; act_durability = 10 }
-let durability_partial = { max_durability = 10; act_durability = 5 }
-let durability_zero = { max_durability = 10; act_durability = 0 }
+let durability_full = init_durability 10 10
+let durability_partial = init_durability 10 5
+let durability_zero = init_durability 10 0
 let breakable_obstacle = Breakable durability_full
 let breakable_obstacle_partial = Breakable durability_partial
 let unbreakable_obstacle = Unbreakable
@@ -85,7 +85,7 @@ let test_trigger_obstacle () =
   in
   Alcotest.(check (option (of_pp pp_obstacle)))
     "Trigger explosion on breakable"
-    (Some (Breakable { max_durability = 10; act_durability = 9 }))
+    (Some (Breakable (init_durability 10 9)))
     boosted_breakable;
 
   let unboosted =
