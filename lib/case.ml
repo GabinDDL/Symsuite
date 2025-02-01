@@ -35,3 +35,12 @@ let trigger_case case booster =
   | Void -> Void
 
 let generate_random_element_case () = Tile (generate_random_element_tile ())
+
+let split_cases cases =
+  List.fold_right
+    (fun elem (lefts, rights) ->
+      match elem with
+      | Tile x -> (x :: lefts, rights)
+      | Obstacle y -> (lefts, y :: rights)
+      | _ -> (lefts, rights))
+    cases ([], [])

@@ -1,7 +1,7 @@
 open Booster
 open Element
 
-type tile
+type tile = { element : element; boost : booster option }
 (** Type used to represented a tile with an [element] and an optional [booster]*)
 
 (* To string*)

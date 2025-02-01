@@ -1,5 +1,5 @@
 module Stack : sig
-  type 'a t
+  type 'a t = 'a list
   type 'a stack = 'a t
 
   val empty : 'a stack

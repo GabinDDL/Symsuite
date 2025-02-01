@@ -23,7 +23,7 @@ type enemy = {
 (* Pretty printers *)
 
 val pp_enemy : Format.formatter -> enemy -> unit
-val pp_ennemies : Format.formatter -> enemy list -> unit
+val pp_enemies : Format.formatter -> enemy list -> unit
 
 (* Init functions *)
 
