@@ -1,8 +1,7 @@
-open Symsuite
-open Element
-open Tile
-open Booster
-open Stack
+open Symsuite.Models.Element
+open Symsuite.Models.Tile
+open Symsuite.Models.Booster
+open Symsuite.Models.Stack
 
 let () =
   let t1 = init_tile Fire (Some (Explosion Horizontal)) in

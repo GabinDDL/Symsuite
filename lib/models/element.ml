@@ -34,11 +34,10 @@ let is_weak_against elt elt2 =
   | Leaf, Leaf -> true
   | _, _ -> is_strong_against elt2 elt
 
-
 let generate_random_element () =
   let n = Random.int 4 in
   match n with 0 -> Water | 1 -> Fire | 2 -> Leaf | 3 -> Light | _ -> Dark
-  
+
 let get_effectiveness_multiplicator elt elt1 elt2_opt =
   let bool_to_int b = if b then 2 else 1 in
   let calc_effectiveness_or_resistance check_function =

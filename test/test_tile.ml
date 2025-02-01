@@ -1,7 +1,7 @@
 open Alcotest
-open Symsuite.Element
-open Symsuite.Booster
-open Symsuite.Tile
+open Symsuite.Models.Element
+open Symsuite.Models.Booster
+open Symsuite.Models.Tile
 
 (* Exemples de données fictives pour les tests *)
 let example_element = Fire

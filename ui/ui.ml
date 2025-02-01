@@ -1,1 +1,3 @@
-let _ = print_endline "Hello world! I'm UI!"
+open Symsuite.Controllers
+
+let _ = Controller.run

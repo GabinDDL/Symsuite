@@ -1,6 +1,6 @@
 open Alcotest
-open Symsuite.Stack
-open Symsuite.Coordinate
+open Symsuite.Models.Stack
+open Symsuite.Models.Coordinate
 
 (* Cas de test : exemples fictifs *)
 let example_coord_stack =
