@@ -31,7 +31,7 @@ let pp_enemy fmt e =
     e.name pp_type_enemy e.type_enemy pp_stat_enemy e.stat pp_element_enemy
     e.element e.pv_remaining
 
-let pp_ennemies fmt enemies =
+let pp_enemies fmt enemies =
   List.iter (fun e -> Format.fprintf fmt "%a;" pp_enemy e) enemies
 
 (* Init functions *)
