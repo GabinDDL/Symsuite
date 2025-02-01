@@ -49,4 +49,3 @@ val add_booster : board -> element -> booster -> board
 
 (* Pretty printer *)
 val pp_board : Format.formatter -> board -> unit
-

@@ -1,6 +1,11 @@
 open Raylib
 
-type 'a buttonview = { rect : Rectangle.t;text : string ; action : 'a; color : Color.t }
+type 'a buttonview = {
+  rect : Rectangle.t;
+  text : string;
+  action : 'a;
+  color : Color.t;
+}
 
 val init_buttonview : int -> int -> int -> int -> string -> 'a -> 'a buttonview
 (** [init_buttonview pos_x pos_y width height action] return a new buttonview *)

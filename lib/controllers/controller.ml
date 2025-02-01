@@ -6,9 +6,13 @@ open Models.Goal
 open Models.Coordinate
 open Views
 
-type gamecontroller = { board : case array array; goals : goal list ;  view : Gameview.gameview }
+type gamecontroller = {
+  board : case array array;
+  goals : goal list;
+  view : Gameview.gameview;
+}
 
-let init_gamecontroller board goals gameview = { board;goals; view = gameview }
+let init_gamecontroller board goals gameview = { board; goals; view = gameview }
 
 (* Generate a random board for the tests *)
 let generate_board grid_size =
@@ -38,11 +42,13 @@ and handle_action action gc textures =
       (* do update_game *)
       let lst_coord = [] in
       let new_board = generate_board gv.board.grid_size in
-      let new_goals = gc.goals in 
+      let new_goals = gc.goals in
       let new_gameview =
         { gv with board = { gv.board with board = new_board; lst_coord } }
       in
-      let new_gamecontroller = { view = new_gameview; board = new_board ; goals = new_goals } in
+      let new_gamecontroller =
+        { view = new_gameview; board = new_board; goals = new_goals }
+      in
       loop new_gamecontroller textures
   | UpdateCoordinateStack coord ->
       (* do update coordinate stack *)
@@ -88,7 +94,7 @@ let run =
 
   (* aleatoire pour le teste *)
   let board = generate_board grid_size in
-  let goals =  [ (ElementGoal (Fire,2)) ] in 
+  let goals = [ ElementGoal (Fire, 2) ] in
   let lst_coord = [] in
 
   let boardview =

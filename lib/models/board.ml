@@ -266,7 +266,9 @@ let add_booster b e boost =
   let case = Tile { element = e; boost = Some boost } in
   let rec aux x y =
     if x >= b.dim.width then aux 0 (y + 1)
-    else if y >= b.dim.height then (b.contents.(y).(x) <- case; b)
+    else if y >= b.dim.height then (
+      b.contents.(y).(x) <- case;
+      b)
     else
       match b.contents.(x).(y) with
       | Tile { element = et; boost = None } when et = e ->
@@ -276,6 +278,4 @@ let add_booster b e boost =
   in
   aux 0 0
 
-
 let pp_board _ _ = failwith "TODO"
-

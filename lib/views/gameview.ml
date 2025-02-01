@@ -17,9 +17,18 @@ type gameview = {
 }
 
 let init_gameview screen_width screen_height boardview =
-  let button1 = init_buttonview (screen_width - 100) 20 100 100 "#40#Test button" Menu in
-  let button2 = init_buttonview (screen_width - 210) 20 100 100 "#23#Test button2" None in
-  { screen_width; screen_height; buttons = [ button1;button2 ]; board = boardview }
+  let button1 =
+    init_buttonview (screen_width - 100) 20 100 100 "#40#Test button" Menu
+  in
+  let button2 =
+    init_buttonview (screen_width - 210) 20 100 100 "#23#Test button2" None
+  in
+  {
+    screen_width;
+    screen_height;
+    buttons = [ button1; button2 ];
+    board = boardview;
+  }
 
 let draw_background (_ : gameview) textures =
   let texture = textures.(5) in

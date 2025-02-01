@@ -1,12 +1,18 @@
 open Raylib
 open Raygui
 
-type 'a buttonview = { rect : Rectangle.t; text: string ;  action : 'a; color : Color.t }
+type 'a buttonview = {
+  rect : Rectangle.t;
+  text : string;
+  action : 'a;
+  color : Color.t;
+}
 
-let init_buttonview pos_x pos_y width height text  action =
+let init_buttonview pos_x pos_y width height text action =
   {
     rect =
-      Rectangle.create (float pos_x) (float pos_y) (float width) (float height);text;
+      Rectangle.create (float pos_x) (float pos_y) (float width) (float height);
+    text;
     action;
     color = Color.gray;
   }
