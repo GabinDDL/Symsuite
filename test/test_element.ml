@@ -56,22 +56,22 @@ let test_is_weak_against () =
 let test_get_effectiveness_multiplicator () =
   Alcotest.(check (pair int int))
     "Leaf against Fire None " (1, 2)
-    (get_effectiveness_multiplicator Fire None Leaf);
+    (get_effectiveness_multiplicator Leaf Fire None);
   Alcotest.(check (pair int int))
     "Water against Fire Leaf " (2, 2)
-    (get_effectiveness_multiplicator Fire (Some Leaf) Water);
+    (get_effectiveness_multiplicator Water Fire (Some Leaf));
   Alcotest.(check (pair int int))
     "Water against Water Leaf " (1, 4)
-    (get_effectiveness_multiplicator Water (Some Leaf) Water);
+    (get_effectiveness_multiplicator Water Water (Some Leaf));
   Alcotest.(check (pair int int))
     "Water against Water Leaf " (1, 4)
-    (get_effectiveness_multiplicator Leaf (Some Water) Water);
+    (get_effectiveness_multiplicator Water Leaf (Some Water));
   Alcotest.(check (pair int int))
     "Water against Leaf Leaf " (1, 4)
-    (get_effectiveness_multiplicator Leaf (Some Leaf) Water);
+    (get_effectiveness_multiplicator Water Leaf (Some Leaf));
   Alcotest.(check (pair int int))
     "Water against Neutral Leaf " (1, 2)
-    (get_effectiveness_multiplicator Leaf (Some Neutral) Water)
+    (get_effectiveness_multiplicator Water Leaf (Some Neutral))
 
 (* Suite des tests *)
 let () =

@@ -14,8 +14,9 @@ val is_strong_against : element -> element -> bool
 val is_weak_against : element -> element -> bool
 (** [is_weak_against element1 element2] return true if [element1] is weak against [element2]*)
 
-val get_effectiveness_multiplicator : element -> element option -> element -> int * int
-(**[get_effectiveness_multiplicator elt1 elt2_opt elt] return a couple (eff,res) the effectiveness and resistance multiplicator of [elt] on [elt1] and [elt2_opt] *)
-
 
 val generate_random_element : unit -> element
+
+val get_effectiveness_multiplicator :
+  element -> element -> element option -> int * int
+(**[get_effectiveness_multiplicator elt elt1 elt2_opt] return a couple (eff,res) the effectiveness and resistance multiplicator of [elt] on [elt1] and [elt2_opt] *)
