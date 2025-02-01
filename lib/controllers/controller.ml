@@ -2,12 +2,13 @@ open Raylib
 open Models.Tile
 open Models.Element
 open Models.Case
+open Models.Goal
 open Models.Coordinate
 open Views
 
-type gamecontroller = { board : case array array; view : Gameview.gameview }
+type gamecontroller = { board : case array array; goals : goal list ;  view : Gameview.gameview }
 
-let init_gamecontroller board gameview = { board; view = gameview }
+let init_gamecontroller board goals gameview = { board;goals; view = gameview }
 
 (* Generate a random board for the tests *)
 let generate_board grid_size =
@@ -37,10 +38,11 @@ and handle_action action gc textures =
       (* do update_game *)
       let lst_coord = [] in
       let new_board = generate_board gv.board.grid_size in
+      let new_goals = gc.goals in 
       let new_gameview =
         { gv with board = { gv.board with board = new_board; lst_coord } }
       in
-      let new_gamecontroller = { view = new_gameview; board = new_board } in
+      let new_gamecontroller = { view = new_gameview; board = new_board ; goals = new_goals } in
       loop new_gamecontroller textures
   | UpdateCoordinateStack coord ->
       (* do update coordinate stack *)
@@ -62,7 +64,7 @@ let run =
   let screen_width = 500 in
   let screen_height = 800 in
   let grid_width = screen_width in
-  let grid_height = 400 in
+  let grid_height = 360 in
   let grid_size = 7 in
   let grid_pos_x = 0 in
   let grid_pos_y = screen_height - grid_height in
@@ -80,19 +82,21 @@ let run =
       load_texture "resources/ui/dark.png";
       load_texture "resources/ui/forest.jpg";
       load_texture "resources/ui/wood_texture.jpg";
+      load_texture "resources/ui/pause.png";
     |]
   in
 
   (* aleatoire pour le teste *)
   let board = generate_board grid_size in
+  let goals =  [ (ElementGoal (Fire,2)) ] in 
   let lst_coord = [] in
 
   let boardview =
-    Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height grid_size
-      Color.black board lst_coord
+    Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height
+      grid_size Color.black board lst_coord
   in
   let gameview = Gameview.init_gameview screen_width screen_width boardview in
-  let gamecontroller = init_gamecontroller board gameview in
+  let gamecontroller = init_gamecontroller board goals gameview in
 
   (* Lancer la boucle principale *)
   loop gamecontroller textures;

@@ -42,13 +42,12 @@ let draw_background_board (bv : boardview) _ =
       draw_rectangle x_pos y_pos cell_width cell_height color
     done
   done
-  
 
 (* Dessiner les textures sur le plateau *)
 let draw (bv : boardview) textures =
   (*draw the background of the board*)
   draw_background_board bv textures;
-  draw_grid bv; 
+  draw_grid bv;
   let cell_width = bv.width / bv.grid_size in
   let cell_height = bv.height / bv.grid_size in
   for col = 0 to bv.grid_size - 1 do
