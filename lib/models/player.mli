@@ -7,17 +7,20 @@ type stat_player = { attack : int }
 (** Type used to characterized base stat of player like [attack] *)
 
 type player_profile = { name : string; stat : stat_player }
-(** Type used to characterized player profile like its [name], [level] and base [stat] *)
+(** Type used to characterized player profile like its [name], [level] and base
+    [stat] *)
 
 type player = {
   profile : player_profile;
   allies : allies_profile;
   collectibles : collectibles;
 }
-(** Type used to represents player outside a game with its [profile] and [allies] *)
+(** Type used to represents player outside a game with its [profile] and
+    [allies] *)
 
 type player_ingame = { profile : player_profile; allies : allies_ingame }
-(** Type used to represents player inside a game with its [profile] and [allies] in the game *)
+(** Type used to represents player inside a game with its [profile] and [allies]
+    in the game *)
 
 (* Pretty printers *)
 
@@ -27,24 +30,27 @@ val pp_player_ingame : Format.formatter -> player_ingame -> unit
 (* Init functions *)
 
 val init_player : string -> player
-(** [init_player name] returns a level 1 player named [name] with a empty allies list *)
+(** [init_player name] returns a level 1 player named [name] with a empty allies
+    list *)
 
 val init_player_ingame : player -> player_ingame
-(** [init_player_ingame player] returns the player_ingame associated to [player] *)
+(** [init_player_ingame player] returns the player_ingame associated to [player]
+*)
 
 (* Player functions *)
 
 val can_increase_level_of_ally : player -> int -> (bool, string) result
-(** [can_increase_level_of_ally player id] returns true if the [collectibles] of [player]
-    is sufficient to increase the level of [id] [ally] of [player] *)
+(** [can_increase_level_of_ally player id] returns true if the [collectibles] of
+    [player] is sufficient to increase the level of [id] [ally] of [player] *)
 
 val increase_level_of_ally : player -> int -> (player, string) result
-(** [increase_level_of_ally player id] returns the player with its [collectibles] decreased 
-    and the level of its [id] [ally] increased if its collectibles are sufficient *)
+(** [increase_level_of_ally player id] returns the player with its
+    [collectibles] decreased and the level of its [id] [ally] increased if its
+    collectibles are sufficient *)
 
 val add_ally : player -> ally_profile -> (player, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
- ensuring that the player has only one ally per element *)
+    ensuring that the player has only one ally per element *)
 
 val update_allies_of_player :
   player_ingame -> tile list -> player_ingame * tile list
@@ -52,9 +58,9 @@ val update_allies_of_player :
 
 val get_damage_allies_of_player_caused :
   player_ingame -> tile list -> element -> element option -> int
-(** [get_damage_ally_of_player_caused player id element] returns the total damage
- that the ally [i] of [player] do on [element] enemy *)
+(** [get_damage_ally_of_player_caused player id element] returns the total
+    damage that the ally [i] of [player] do on [element] enemy *)
 
 val get_damage_player_caused : player_ingame -> tile list -> int
-(** [get_damage_player_caused player tlst element] returns the total damage
- that [player] do on [element] enemy having destroyed [tlst] tiles *)
+(** [get_damage_player_caused player tlst element] returns the total damage that
+    [player] do on [element] enemy having destroyed [tlst] tiles *)

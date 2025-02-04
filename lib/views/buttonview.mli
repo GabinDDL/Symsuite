@@ -17,7 +17,9 @@ val draw_buttons : 'a buttonview list -> Texture.t array -> unit
 (** [draw_buttons buttons textures] draw all buttonview in [buttons]*)
 
 val contain : Vector2.t -> 'a buttonview -> bool
-(** [button_contain point button] return true if [point] is contained in [button]*)
+(** [button_contain point button] return true if [point] is contained in
+    [button]*)
 
 val trigger_buttons : 'a buttonview list -> Vector2.t -> 'a
-(** [trigger_buttons buttons point] return the first buttonview'action that contain the [point] , raise Not_found if no buttonview contain [point]*)
+(** [trigger_buttons buttons point] return the first buttonview'action that
+    contain the [point] , raise Not_found if no buttonview contain [point]*)

@@ -12,15 +12,11 @@ type boardview = {
   board : case array array;
   lst_coord : coordinate list;
 }
-(** [pos_x] : x coordinate at the top-left corner of the component
-    [pos_y] : y coordinate at the top-left corner of the component
-    [width] : width of the component 
-    [height] : height of the component 
-    [grid_size] : size of the grid (number of cell in a row/col)
-    [color_grid] : color of the grid 
-    [board] : model of the board 
-    [lst_coord] : model of the coordinate stack  
-    *)
+(** [pos_x] : x coordinate at the top-left corner of the component [pos_y] : y
+    coordinate at the top-left corner of the component [width] : width of the
+    component [height] : height of the component [grid_size] : size of the grid
+    (number of cell in a row/col) [color_grid] : color of the grid [board] :
+    model of the board [lst_coord] : model of the coordinate stack *)
 
 val init_boardview :
   int ->
@@ -32,8 +28,9 @@ val init_boardview :
   case array array ->
   coordinate list ->
   boardview
-(** [init_boardview pos_x pos_y width height grid_size color_grid board lst_coord]
-*)
+(** [init_boardview pos_x pos_y width height grid_size color_grid board
+     lst_coord] *)
 
 val draw : boardview -> Texture.t array -> unit
-(** [draw boardview textures] draw the board , with [textures] an array of Texture.t *)
+(** [draw boardview textures] draw the board , with [textures] an array of
+    Texture.t *)
