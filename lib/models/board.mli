@@ -20,7 +20,7 @@ val init_board : int -> dimension -> board
     and [dim]*)
 
 val get_barriers : board -> ((coordinate * coordinate) * obstacle) list
-(** [get_barriers board]  returns barriers of the board *)
+(** [get_barriers board] returns barriers of the board *)
 
 val get_case_of_board : board -> coordinate -> (case, string) result
 (** [get_case_of_board board coord] returns the element of coordinate [coord] in
@@ -44,8 +44,10 @@ val fill_board_by_step : board -> coordinate list -> board * coordinate list
     returns the new board with the rest *)
 
 val add_booster : board -> element -> booster -> board
-(** [add_booster board element boost] add a tile with [element] and [boost] in [board]
-    at the first position of board which contains no boost and the same [element] *)
+(** [add_booster board element boost] add a tile with [element] and [boost] in
+    [board] at the first position of board which contains no boost and the same
+    [element] *)
 
 (* Pretty printer *)
+val pp_dim : Format.formatter -> dimension -> unit
 val pp_board : Format.formatter -> board -> unit
