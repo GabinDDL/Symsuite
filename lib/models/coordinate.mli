@@ -18,7 +18,8 @@ val plus : coordinate -> coordinate -> coordinate
 (** [plus c1 c2] return a new coordinate that is the sum of [c1] and [c2] *)
 
 val minus : coordinate -> coordinate -> coordinate
-(** [minus c1 c2] return a new coordinate that is the substraction of [c1] and [c2 ]*)
+(** [minus c1 c2] return a new coordinate that is the substraction of [c1] and
+    [c2 ]*)
 
 val equal : coordinate -> coordinate -> bool
 (** [equal c1 c2] return tru if [c1] and [c2] have the same value *)

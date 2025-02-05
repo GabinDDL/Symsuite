@@ -18,7 +18,8 @@ type game_content = {
 
 type game_profile = { id : int; name : string; content : game_content }
 
-(** Type used to represent a game's profile with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
+(** Type used to represent a game's profile with its [id], [name], [board],
+    [ennemies], [goals], [nb_moves] *)
 
 type game = {
   content : game_content;

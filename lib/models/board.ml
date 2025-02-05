@@ -278,4 +278,12 @@ let add_booster b e boost =
   in
   aux 0 0
 
-let pp_board _ _ = failwith "TODO"
+let pp_dim fmt dim = Format.fprintf fmt "Dim : %d / %d\n" dim.width dim.height
+
+let pp_board fmt b =
+  (* TODO barriers *)
+  let pp_line fmt a =
+    Array.iter (fun e -> Format.fprintf fmt "%a " pp_case e) a
+  in
+  Format.fprintf fmt "Board :\n%aContents :\n" pp_dim b.dim;
+  Array.iter (fun e -> Format.fprintf fmt "%a\n" pp_line e) b.contents

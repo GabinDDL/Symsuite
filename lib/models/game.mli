@@ -18,14 +18,17 @@ type game_content = {
 
 type game_profile = { id : int; name : string; content : game_content }
 
-(** Type used to represent a game's profile with its [id], [name], [board], [ennemies], [goals], [nb_moves] *)
+(** Type used to represent a game's profile with its [id], [name], [board],
+    [ennemies], [goals], [nb_moves] *)
 
 type game = {
   content : game_content;
   player : player_ingame;
   coordinate_stack : coordinate Stack.t;
 }
-(** Type used to represente the game , it contain [content] the content of the game, [player], [coordinate_stack] the stack of coordinate the player wants to trigger *)
+(** Type used to represente the game , it contain [content] the content of the
+    game, [player], [coordinate_stack] the stack of coordinate the player wants
+    to trigger *)
 
 (* Pretty printers *)
 
@@ -38,10 +41,12 @@ val pp_game : Format.formatter -> game -> unit
 val init_game_content : board -> enemy list -> goal list -> int -> game_content
 
 val init_game_profile : int -> string -> game_content -> game_profile
-(**[init_game_profile id name content] return a new game_profile initialized with [id], [name] and [content]  *)
+(**[init_game_profile id name content] return a new game_profile initialized
+   with [id], [name] and [content] *)
 
 val init_game : game_content -> player_ingame -> game
-(** [init_game content player] return a new game associated to [content], [player] and an empty coordinate_stack *)
+(** [init_game content player] return a new game associated to [content],
+    [player] and an empty coordinate_stack *)
 
 (* Game functions *)
 
@@ -58,13 +63,16 @@ val get_game_state : game -> state
 (** [get_game_state game ] return the [state] of the game *)
 
 val update_coordinate_stack : coordinate -> game -> game
-(** [update_coordinate_stack coord game ] return a new game where the coordinate_stack is updated according to [coord] *)
+(** [update_coordinate_stack coord game ] return a new game where the
+    coordinate_stack is updated according to [coord] *)
 
 val update_enemies : enemy list -> int -> enemy option * enemy list
-(** [update_enemies enemies damage] inflict [damage] to the first enemy and return an updated [enemies] *)
+(** [update_enemies enemies damage] inflict [damage] to the first enemy and
+    return an updated [enemies] *)
 
 val update_board : board -> coordinate list -> case list * board
-(** [update_board board coords] update [board] with [coords] and return couple (clst,[board]) with clst the list of case that have been trigger *)
+(** [update_board board coords] update [board] with [coords] and return couple
+    (clst,[board]) with clst the list of case that have been trigger *)
 
 val update_player : player_ingame -> tile list -> player_ingame
 (** [update_player player clst] return a updated [player] *)
