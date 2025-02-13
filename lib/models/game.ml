@@ -100,17 +100,15 @@ let update_enemies enemies dmg =
       if is_enemy_dead new_enemy then (None, t)
       else (Some new_enemy, new_enemy :: t)
 
-let update_board _ _ = failwith "update_board TODO"
-(* this function must be in board.ml*)
-
 let update_player p tiles =
   let new_allies, _ = update_allies p.allies tiles in
   { p with allies = new_allies }
 
 let update_game game =
-  let cases, new_board =
+  let new_board, cases_and_coords =
     update_board game.content.board game.coordinate_stack
   in
+  let cases = List.map fst cases_and_coords in
   let tiles, _ = split_cases cases in
   let new_player = update_player game.player tiles in
   let damages = get_damage_player_caused game.player tiles in

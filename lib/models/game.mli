@@ -4,7 +4,6 @@ open Goal
 open Stack
 open Coordinate
 open Player
-open Case
 open Tile
 open Ally
 
@@ -70,10 +69,6 @@ val update_coordinate_stack : coordinate -> game -> game
 val update_enemies : enemy list -> int -> enemy option * enemy list
 (** [update_enemies enemies damage] inflict [damage] to the first enemy and
     return an updated [enemies] *)
-
-val update_board : board -> coordinate list -> case list * board
-(** [update_board board coords] update [board] with [coords] and return couple
-    (clst,[board]) with clst the list of case that have been trigger *)
 
 val update_player : player_ingame -> tile list -> player_ingame
 (** [update_player player clst] return a updated [player] *)
