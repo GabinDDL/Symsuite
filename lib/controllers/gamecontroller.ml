@@ -42,6 +42,7 @@ and handle_action action gc =
 
 (* Fonction principale *)
 let run =
+  Random.self_init ();
   let screen_width = 500 in
   let screen_height = 800 in
   let grid_width = screen_width in
