@@ -70,6 +70,14 @@ let get_neighbours_coords coord =
     { x = coord.x + 1; y = coord.y + 1 };
   ]
 
+let get_strict_neighbours_coord coord =
+  [
+    { coord with x = coord.x - 1 };
+    { coord with x = coord.x + 1 };
+    { coord with y = coord.y - 1 };
+    { coord with y = coord.y + 1 };
+  ]
+
 let has_no_duplicates lst =
   let rec aux seen = function
     | [] -> true
@@ -192,12 +200,10 @@ let update_transform e b c =
       None
   | _ -> None
 
-let update_explosion b c =
-  match b.contents.(c.y).(c.x) with
-  | Tile _ as case ->
-      b.contents.(c.y).(c.x) <- Empty;
-      Some case
+let update_obstacle_after_hit b c = function
   | Obstacle o ->
+      Format.printf "Test2\n";
+      Format.print_flush ();
       let o = if is_breakable o then decrease_obstacle_durability o else o in
       if is_broken o then (
         b.contents.(c.y).(c.x) <- Empty;
@@ -205,6 +211,14 @@ let update_explosion b c =
       else (
         b.contents.(c.y).(c.x) <- Obstacle o;
         None)
+  | _ -> None
+
+let update_explosion b c =
+  match b.contents.(c.y).(c.x) with
+  | Tile _ as case ->
+      b.contents.(c.y).(c.x) <- Empty;
+      Some case
+  | Obstacle _ as case -> update_obstacle_after_hit b c case
   | _ -> None
 
 let update_zone f b coord = function
@@ -221,12 +235,27 @@ let update_board_with_coord b coord =
   match b.contents.(coord.y).(coord.x) with
   | Tile { element = _; boost = None } as t ->
       b.contents.(coord.y).(coord.x) <- Empty;
-      [ (t, coord) ]
+      let neighbours = get_strict_neighbours_coord coord in
+      let obstacles =
+        List.fold_left
+          (fun acc e ->
+            if is_not_in_board b e then acc
+            else
+              match
+                update_obstacle_after_hit b e b.contents.(e.y).(e.x)
+              with
+              | None -> acc
+              | Some d -> (d, e) :: acc)
+          [] neighbours
+      in
+      (t, coord) :: obstacles
   | Tile { element = _; boost = Some boost } ->
       update_board_with_booster b coord boost
   | _ -> []
 
 let update_board b coords =
+  Format.printf "Test\n";
+  Format.print_flush ();
   (b, List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords)
 
 let rec fill_up_board b c =
