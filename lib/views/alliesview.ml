@@ -1,0 +1,23 @@
+open Models.Ally
+open Models.Element
+open Raylib
+
+type alliesview = { pos_x : int; pos_y : int; scale : int }
+
+let init_alliesview pos_x pos_y scale = { pos_x; pos_y; scale }
+
+let draw_ally ally_ingame x_pos y_pos scale =
+  draw_text
+    (Format.asprintf "name: %s \ntype: %a" ally_ingame.profile.name pp_element
+       ally_ingame.profile.element)
+    x_pos y_pos scale Color.white
+
+let draw (av : alliesview) allies _ =
+  let rec aux allies pos_x pos_y =
+    match allies with
+    | [] -> ()
+    | a :: b ->
+        draw_ally a pos_x pos_y av.scale;
+        aux b (pos_x + 120) pos_y
+  in
+  aux allies av.pos_x av.pos_y

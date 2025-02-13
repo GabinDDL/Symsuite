@@ -6,6 +6,7 @@ open Coordinate
 open Player
 open Case
 open Tile
+open Ally
 
 type state = Loose | Win | Ingame
 
@@ -79,3 +80,21 @@ val update_player : player_ingame -> tile list -> player_ingame
 
 val update_game : game -> game
 (** [update_game game coords] return a updated [game] *)
+
+val get_goals : game -> goal list
+(** [get_goals game] return the goals list of the [game] *)
+
+val get_board : game -> board
+(** [get_board game ] return the board of the [game] *)
+
+val get_nb_moves : game -> int
+(** [get_nb_moves game] return the number of moves left of the [game] *)
+
+val get_coordinate_stack : game -> coordinate Stack.t
+(** [get_coordinate_stack game] return the coordiante_stack of the [game] *)
+
+val get_enemies : game -> enemy list
+(** [get_enemies game] return the enemies of the [game]*)
+
+val get_allies : game -> ally_ingame list
+(** [get_allis game] return the allies of the [game]*)

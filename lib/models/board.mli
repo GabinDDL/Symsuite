@@ -51,3 +51,4 @@ val add_booster : board -> element -> booster -> board
 (* Pretty printer *)
 val pp_dim : Format.formatter -> dimension -> unit
 val pp_board : Format.formatter -> board -> unit
+val get_dimension : board -> dimension

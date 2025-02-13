@@ -1,0 +1,127 @@
+open Raylib
+open Models.Element
+open Models.Goal
+open Models.Game
+open Models.Board
+open Models.Player
+open Models.Enemy
+open Models.Ally
+open Views
+
+type gamecontroller = { game : game; view : Gameview.gameview }
+
+let init_gamecontroller game gameview = { game; view = gameview }
+
+let rec loop (gc : gamecontroller) textures =
+  if window_should_close () then ()
+  else
+    let gv = gc.view in
+    (* maj de l'affichage *)
+    Gameview.draw gv gc.game textures;
+    let action = Gameview.handle_event gv in
+    loop (handle_action action gc) textures
+
+and handle_action action gc =
+  let gv = gc.view in
+  match action with
+  | UpdateGame ->
+      (* do update_game *)
+      let new_game = { gc.game with coordinate_stack = [] } in
+      let new_gameview = gv in
+      { view = new_gameview; game = new_game }
+  | UpdateCoordinateStack coord ->
+      (* do the update of the coordinate stack *)
+      let new_game = update_coordinate_stack coord gc.game in
+      { gc with game = new_game }
+  | Menu ->
+      trace_log (TraceLogLevel.to_int TraceLogLevel.Info) "TODO MENU ";
+      (*print a message in the terminal *)
+      gc
+  (*temporary*)
+  | None -> gc
+
+(* Fonction principale *)
+let run =
+  let screen_width = 500 in
+  let screen_height = 800 in
+  let grid_width = screen_width in
+  let grid_height = 360 in
+  let grid_size = 7 in
+  let grid_pos_x = 0 in
+  let grid_pos_y = screen_height - grid_height in
+
+  init_window screen_width screen_height "Grille 7x7 en Raylib";
+  set_target_fps 60;
+
+  (* Charger les textures *)
+  let textures =
+    [|
+      load_texture "resources/ui/leaf.png";
+      (*0*)
+      load_texture "resources/ui/light.png";
+      (*1*)
+      load_texture "resources/ui/water.png";
+      (*2*)
+      load_texture "resources/ui/fire.png";
+      (*3*)
+      load_texture "resources/ui/dark.png";
+      (*4*)
+      load_texture "resources/ui/forest.jpg";
+      (*5*)
+      load_texture "resources/ui/wood_texture.jpg";
+      (*6*)
+      load_texture "resources/ui/pause.png";
+      (*7*)
+      load_texture "resources/ui/obstacle.png";
+      (*8*)
+    |]
+  in
+
+  (* aleatoire pour le teste *)
+  let board = init_board 1 (init_dimension grid_size grid_size) in
+  let goals = [ ElementGoal (Fire, 2); DestructibleGoal 3 ] in
+  let nb_moves = 3 in
+  let enemy1 = init_enemy "miaou" Boss Leaf None 30 in
+  let game_content = init_game_content board [ enemy1 ] goals nb_moves in
+  let player = init_player "Bob" in
+  let allies_profile =
+    [
+      init_ally "Iris" Brute Water (Explosion Horizontal) 20;
+      init_ally "Amazone" Multiple Fire (Explosion Horizontal) 20;
+      init_ally "Aries" Multiple Leaf (Explosion Horizontal) 20;
+      init_ally "Apollon" Multiple Light (Explosion Horizontal) 20;
+    ]
+  in
+  let player = { player with allies = allies_profile } in
+  let player_ingame = init_player_ingame player in
+  let game = init_game game_content player_ingame in
+  let boardview =
+    Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height
+      grid_size Color.black
+  in
+  let goalsview = Goalsview.init_goalsview 0 30 15 in
+  let nbmovesview = Nbmovesview.init_nbmovesview (screen_width - 200) 100 in
+  let enemiesview = Enemiesview.init_enemiesview 120 150 20 in
+  let alliesview = Alliesview.init_alliesview 30 400 15 in
+  let button1 =
+    Button.init_button (screen_width - 100) 20 100 60 "#40#Test button"
+      Gameview.Menu
+  in
+  let button2 =
+    Button.init_button (screen_width - 210) 20 100 60 "#23#Test button2"
+      Gameview.None
+  in
+  let buttons = [ button1; button2 ] in
+  let gameview =
+    Gameview.init_gameview screen_width screen_width boardview goalsview
+      nbmovesview enemiesview alliesview buttons
+  in
+  let gamecontroller = init_gamecontroller game gameview in
+
+  (* Lancer la boucle principale *)
+  loop gamecontroller textures;
+
+  (* Libérer les textures *)
+  Array.iter unload_texture textures;
+
+  close_window ()
