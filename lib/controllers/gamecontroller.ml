@@ -26,7 +26,12 @@ and handle_action action gc =
   match action with
   | UpdateGame ->
       (* do update_game *)
-      let new_game = { gc.game with coordinate_stack = [] } in
+      let new_game =
+        (* TODO Move it into update_game *)
+        if List.length gc.game.coordinate_stack >= 3 then
+          { (update_game gc.game) with coordinate_stack = [] }
+        else { gc.game with coordinate_stack = [] }
+      in
       let new_gameview = gv in
       { view = new_gameview; game = new_game }
   | UpdateCoordinateStack coord ->
