@@ -37,7 +37,7 @@ let init_board _ dim =
 
 let is_not_in_board b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
-  || coord.x >= b.dim.height
+  || coord.y >= b.dim.height
 
 let get_barriers b = b.barriers
 
