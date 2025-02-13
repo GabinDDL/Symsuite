@@ -18,9 +18,6 @@ type game_content = {
 
 type game_profile = { id : int; name : string; content : game_content }
 
-(** Type used to represent a game's profile with its [id], [name], [board],
-    [ennemies], [goals], [nb_moves] *)
-
 type game = {
   content : game_content;
   player : player_ingame;
@@ -79,9 +76,13 @@ let get_game_state game =
 
 let update_coordinate_stack coordinate game =
   let new_coodinate_stack =
-    if Stack.is_in coordinate game.coordinate_stack then
-      Stack.truncate coordinate game.coordinate_stack
-    else Stack.push coordinate game.coordinate_stack
+    let hd = Stack.peek game.coordinate_stack in
+    match hd with
+    | Some el when equal el coordinate -> game.coordinate_stack
+    | _ ->
+        if Stack.is_in coordinate game.coordinate_stack then
+          Stack.truncate coordinate game.coordinate_stack
+        else Stack.push coordinate game.coordinate_stack
   in
   if is_correct_move game.content.board new_coodinate_stack then
     {
@@ -99,7 +100,7 @@ let update_enemies enemies dmg =
       if is_enemy_dead new_enemy then (None, t)
       else (Some new_enemy, new_enemy :: t)
 
-let update_board _ _ = failwith "TODO"
+let update_board _ _ = failwith "update_board TODO"
 (* this function must be in board.ml*)
 
 let update_player p tiles =
@@ -125,3 +126,10 @@ let update_game game =
     }
   in
   { content = new_content; player = new_player; coordinate_stack = [] }
+
+let get_goals g = g.content.goals
+let get_board g = g.content.board
+let get_nb_moves g = g.content.nb_moves
+let get_enemies g = g.content.enemies
+let get_coordinate_stack g = g.coordinate_stack
+let get_allies g = g.player.allies

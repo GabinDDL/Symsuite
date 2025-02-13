@@ -1,6 +1,6 @@
 open Raylib
 open Models.Coordinate
-open Models.Case
+open Models.Board
 
 type boardview = {
   pos_x : int;
@@ -9,11 +9,8 @@ type boardview = {
   height : int;
   grid_size : int;
   color_grid : Color.t;
-  board : case array array;
-  lst_coord : coordinate list;
 }
 
-(* Dessiner la grille *)
 let draw_grid (bv : boardview) =
   let cell_width = bv.width / bv.grid_size in
   let cell_height = bv.height / bv.grid_size in
@@ -43,8 +40,7 @@ let draw_background_board (bv : boardview) _ =
     done
   done
 
-(* Dessiner les textures sur le plateau *)
-let draw (bv : boardview) textures =
+let draw (bv : boardview) board lst_coord textures =
   (*draw the background of the board*)
   draw_background_board bv textures;
   draw_grid bv;
@@ -54,15 +50,22 @@ let draw (bv : boardview) textures =
     for row = 0 to bv.grid_size - 1 do
       let x_pos = (row * cell_width) + bv.pos_x in
       let y_pos = (col * cell_height) + bv.pos_y in
-      let is_highlight = List.mem { x = row; y = col } bv.lst_coord in
-      (*draw the background of the board*)
+      let is_highlight = List.mem { x = row; y = col } lst_coord in
       (*draw the case*)
-      Caseview.draw
-        bv.board.(col).(row)
-        x_pos y_pos cell_width cell_height is_highlight textures
+      try
+        let case =
+          Result.get_ok (get_case_of_board board { x = row; y = col })
+        in
+        Caseview.draw case x_pos y_pos cell_width cell_height is_highlight
+          textures
+      with _ -> ()
     done
   done
 
-let init_boardview pos_x pos_y width height grid_size color_grid board lst_coord
-    =
-  { pos_x; pos_y; width; height; grid_size; color_grid; board; lst_coord }
+let init_boardview pos_x pos_y width height grid_size color_grid =
+  { pos_x; pos_y; width; height; grid_size; color_grid }
+
+let contain pt bv =
+  check_collision_point_rec pt
+    (Rectangle.create (float bv.pos_x) (float bv.pos_y) (float bv.width)
+       (float bv.height))

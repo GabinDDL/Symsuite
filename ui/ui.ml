@@ -1,3 +1,3 @@
 open Symsuite.Controllers
 
-let _ = Controller.run
+let _ = Gamecontroller.run

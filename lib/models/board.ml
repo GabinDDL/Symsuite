@@ -287,3 +287,5 @@ let pp_board fmt b =
   in
   Format.fprintf fmt "Board :\n%aContents :\n" pp_dim b.dim;
   Array.iter (fun e -> Format.fprintf fmt "%a\n" pp_line e) b.contents
+
+let get_dimension board = board.dim
