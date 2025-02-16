@@ -73,8 +73,13 @@ val update_enemies : enemy list -> int -> enemy option * enemy list
 val update_player : player_ingame -> tile list -> player_ingame
 (** [update_player player clst] return a updated [player] *)
 
-val update_game : game -> game
-(** [update_game game coords] return a updated [game] *)
+val update_game : game -> game * coordinate list
+(** [update_game game coords] return a updated [game] and the list of destructed
+    cases coordinate sorted by y axe *)
+
+val fill_game_board : game -> coordinate list -> game * coordinate list
+(** [fill_game_board g coords] fill the first line of coordinate of the game
+    board, and returns the game with the rest of coordinates *)
 
 val get_goals : game -> goal list
 (** [get_goals game] return the goals list of the [game] *)

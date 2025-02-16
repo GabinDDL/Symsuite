@@ -105,25 +105,47 @@ let update_player p tiles =
   { p with allies = new_allies }
 
 let update_game game =
-  let new_board, cases_and_coords =
-    update_board game.content.board game.coordinate_stack
-  in
-  let cases = List.map fst cases_and_coords in
-  let tiles, _ = split_cases cases in
-  let new_player = update_player game.player tiles in
-  let damages = get_damage_player_caused game.player tiles in
-  let new_enemy, new_enemies = update_enemies game.content.enemies damages in
-  let new_enemy = match new_enemy with Some enemy -> [ enemy ] | None -> [] in
-  let new_goals = progress_goals game.content.goals cases new_enemy in
-  let new_content =
-    {
-      board = new_board;
-      enemies = new_enemies;
-      goals = new_goals;
-      nb_moves = max (game.content.nb_moves - 1) 0;
-    }
-  in
-  { content = new_content; player = new_player; coordinate_stack = [] }
+  if List.length game.coordinate_stack < 3 then
+    ({ game with coordinate_stack = [] }, [])
+  else
+    let new_board, cases_and_coords =
+      update_board game.content.board game.coordinate_stack
+    in
+    let cases, coords =
+      List.fold_left
+        (fun (acc1, acc2) (case, coord) -> (case :: acc1, coord :: acc2))
+        ([], []) cases_and_coords
+    in
+    let coords =
+      List.sort
+        (fun c1 c2 ->
+          if c1.y > c2.y then 1
+          else if c1.y < c2.y then -1
+          else Int.compare c1.x c2.x)
+        coords
+    in
+    let tiles, _ = split_cases cases in
+    let new_player = update_player game.player tiles in
+    let damages = get_damage_player_caused game.player tiles in
+    let new_enemy, new_enemies = update_enemies game.content.enemies damages in
+    let new_enemy =
+      match new_enemy with Some enemy -> [ enemy ] | None -> []
+    in
+    let new_goals = progress_goals game.content.goals cases new_enemy in
+    let new_content =
+      {
+        board = new_board;
+        enemies = new_enemies;
+        goals = new_goals;
+        nb_moves = max (game.content.nb_moves - 1) 0;
+      }
+    in
+    ( { content = new_content; player = new_player; coordinate_stack = [] },
+      coords )
+
+let fill_game_board game coords =
+  let b, coords = fill_board_by_step game.content.board coords in
+  ({ game with content = { game.content with board = b } }, coords)
 
 let get_goals g = g.content.goals
 let get_board g = g.content.board

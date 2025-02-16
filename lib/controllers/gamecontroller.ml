@@ -19,23 +19,31 @@ let rec loop (gc : gamecontroller) textures =
     (* maj de l'affichage *)
     Gameview.draw gv gc.game textures;
     let action = Gameview.handle_event gv in
-    loop (handle_action action gc) textures
+    loop (handle_action action gc textures) textures
 
-and handle_action action gc =
+and handle_action action gc textures =
   let gv = gc.view in
   match action with
   | UpdateGame ->
-      (* do update_game *)
+      (* update the game with coordina stack *)
       let new_game =
-        (* TODO Move it into update_game *)
-        if List.length gc.game.coordinate_stack >= 3 then
-          { (update_game gc.game) with coordinate_stack = [] }
-        else { gc.game with coordinate_stack = [] }
+        let g, coords = update_game gc.game in
+        (* Get the new game and coordinates of destructed cases *)
+        Gameview.draw gv g textures;
+        let rec fill_loop g = function
+          (* Loop to refill progressively the board *)
+          | [] -> { g with coordinate_stack = [] }
+          | coords ->
+              let g, coords = fill_game_board g coords in
+              Gameview.draw gv g textures;
+              fill_loop g coords
+        in
+        fill_loop g coords
       in
       let new_gameview = gv in
       { view = new_gameview; game = new_game }
   | UpdateCoordinateStack coord ->
-      (* do the update of the coordinate stack *)
+      (* update of the coordinate stack *)
       let new_game = update_coordinate_stack coord gc.game in
       { gc with game = new_game }
   | Menu ->
