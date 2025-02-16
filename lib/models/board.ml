@@ -202,8 +202,6 @@ let update_transform e b c =
 
 let update_obstacle_after_hit b c = function
   | Obstacle o ->
-      Format.printf "Test2\n";
-      Format.print_flush ();
       let o = if is_breakable o then decrease_obstacle_durability o else o in
       if is_broken o then (
         b.contents.(c.y).(c.x) <- Empty;
@@ -241,9 +239,7 @@ let update_board_with_coord b coord =
           (fun acc e ->
             if is_not_in_board b e then acc
             else
-              match
-                update_obstacle_after_hit b e b.contents.(e.y).(e.x)
-              with
+              match update_obstacle_after_hit b e b.contents.(e.y).(e.x) with
               | None -> acc
               | Some d -> (d, e) :: acc)
           [] neighbours
@@ -254,8 +250,6 @@ let update_board_with_coord b coord =
   | _ -> []
 
 let update_board b coords =
-  Format.printf "Test\n";
-  Format.print_flush ();
   (b, List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords)
 
 let rec fill_up_board b c =
@@ -275,9 +269,9 @@ let rec fill_up_board b c =
     in
     if not (try_to_fill_with { x = c.x; y = c.y - 1 }) then
       let cf = { x = c.x - 1; y = c.y - 1 } in
-      if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+      if is_not_in_board b cf || not (try_to_fill_with cf) then
         let cf = { x = c.x + 1; y = c.y - 1 } in
-        if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+        if is_not_in_board b cf || not (try_to_fill_with cf) then
           b.contents.(c.y).(c.x) <- generate_random_element_case ()
 
 let fill_board_by_step b clst =
@@ -285,11 +279,11 @@ let fill_board_by_step b clst =
     | [] -> (b, [])
     | hd :: tl as clst ->
         if hd.y = c.y then (
-          fill_up_board b c;
+          fill_up_board b hd;
           visit_coords c tl)
         else (b, clst)
   in
-  match clst with [] -> (b, []) | hd :: tl -> visit_coords hd tl
+  match clst with [] -> (b, []) | hd :: _ -> visit_coords hd clst
 
 let add_booster b e boost =
   let case = Tile { element = e; boost = Some boost } in
@@ -299,7 +293,7 @@ let add_booster b e boost =
       b.contents.(y).(x) <- case;
       b)
     else
-      match b.contents.(x).(y) with
+      match b.contents.(y).(x) with
       | Tile { element = et; boost = None } when et = e ->
           b.contents.(y).(x) <- case;
           b
