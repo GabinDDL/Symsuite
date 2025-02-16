@@ -19,7 +19,12 @@ let rec loop (gc : gamecontroller) textures =
     (* maj de l'affichage *)
     Gameview.draw gv gc.game textures;
     let action = Gameview.handle_event gv in
-    loop (handle_action action gc textures) textures
+    let new_gc = handle_action action gc textures in
+    (* TODO View for win and lose *)
+    if is_every_goals_finished gc.game.content.goals then
+      Format.printf "Win !\n"
+    else if gc.game.content.nb_moves <= 0 then Format.printf "Lost...\n"
+    else loop new_gc textures
 
 and handle_action action gc textures =
   let gv = gc.view in
@@ -94,7 +99,7 @@ let run =
   (* aleatoire pour le teste *)
   let board = init_board 1 (init_dimension grid_size grid_size) in
   let goals = [ ElementGoal (Fire, 2); DestructibleGoal 3 ] in
-  let nb_moves = 3 in
+  let nb_moves = 8 in
   let enemy1 = init_enemy "miaou" Boss Leaf None 30 in
   let game_content = init_game_content board [ enemy1 ] goals nb_moves in
   let player = init_player "Bob" in
