@@ -101,8 +101,8 @@ let update_enemies enemies dmg =
       else (Some new_enemy, new_enemy :: t)
 
 let update_player p tiles =
-  let new_allies, _ = update_allies p.allies tiles in
-  { p with allies = new_allies }
+  let new_allies, boosts = update_allies p.allies tiles in
+  ({ p with allies = new_allies }, boosts)
 
 let update_game game =
   if List.length game.coordinate_stack < 3 then
@@ -125,7 +125,12 @@ let update_game game =
         coords
     in
     let tiles, _ = split_cases cases in
-    let new_player = update_player game.player tiles in
+    let new_player, boosts = update_player game.player tiles in
+    let new_board =
+      List.fold_left
+        (fun acc (element, boost) -> add_booster acc element boost)
+        new_board boosts
+    in
     let damages = get_damage_player_caused game.player tiles in
     let new_enemy, new_enemies = update_enemies game.content.enemies damages in
     let new_enemy =

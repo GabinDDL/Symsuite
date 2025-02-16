@@ -8,8 +8,8 @@ let init_alliesview pos_x pos_y scale = { pos_x; pos_y; scale }
 
 let draw_ally ally_ingame x_pos y_pos scale =
   draw_text
-    (Format.asprintf "name: %s \ntype: %a" ally_ingame.profile.name pp_element
-       ally_ingame.profile.element)
+    (Format.asprintf "name: %s \ntype: %a\nCounter: %d" ally_ingame.profile.name pp_element
+       ally_ingame.profile.element ally_ingame.use_counter)
     x_pos y_pos scale Color.white
 
 let draw (av : alliesview) allies _ =

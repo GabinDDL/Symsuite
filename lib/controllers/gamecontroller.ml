@@ -121,7 +121,7 @@ let run =
   let goalsview = Goalsview.init_goalsview 0 30 15 in
   let nbmovesview = Nbmovesview.init_nbmovesview (screen_width - 200) 100 in
   let enemiesview = Enemiesview.init_enemiesview 120 150 20 in
-  let alliesview = Alliesview.init_alliesview 30 400 15 in
+  let alliesview = Alliesview.init_alliesview 30 390 15 in
   let button1 =
     Button.init_button (screen_width - 100) 20 100 60 "#40#Test button"
       Gameview.Menu

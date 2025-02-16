@@ -129,20 +129,23 @@ let update_ally ally tlst =
   List.fold_left
     (fun ( { profile = { element = element_ally; booster; _ }; use_counter },
            tile ) { element = element_tile; boost = _ } ->
-      if element_ally = element_tile then
-        ( { ally with use_counter = max (use_counter - 1) 0 },
-          Some (init_tile element_ally (Some booster)) )
+      if (not (Option.is_some tile)) && element_ally = element_tile then
+        let new_ally = { ally with use_counter = max (use_counter - 1) 0 } in
+        if new_ally.use_counter = 0 then
+          ( { ally with use_counter = ally.profile.can_use_limit },
+            Some (element_ally, booster) )
+        else (new_ally, None)
       else (ally, tile))
     (ally, None) tlst
 
 let update_allies allies tlst =
   let als, tls =
     List.fold_left
-      (fun (als, tls) al ->
-        let al, tl_opt = update_ally al tlst in
-        match tl_opt with
-        | None -> (al :: als, tls)
-        | Some tl -> (al :: als, tl :: tls))
+      (fun (als, bls) al ->
+        let al, b_opt = update_ally al tlst in
+        match b_opt with
+        | None -> (al :: als, bls)
+        | Some b -> (al :: als, b :: bls))
       ([], []) allies
   in
   (List.rev als, tls)

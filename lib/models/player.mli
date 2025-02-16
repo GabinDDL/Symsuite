@@ -2,6 +2,7 @@ open Element
 open Tile
 open Ally
 open Collectibles
+open Booster
 
 type stat_player = { attack : int }
 (** Type used to characterized base stat of player like [attack] *)
@@ -53,7 +54,7 @@ val add_ally : player -> ally_profile -> (player, string) result
     ensuring that the player has only one ally per element *)
 
 val update_allies_of_player :
-  player_ingame -> tile list -> player_ingame * tile list
+  player_ingame -> tile list -> player_ingame * (element * booster) list
 (** [use_ally player id] returns [player] with the ally [i] of [player] used *)
 
 val get_damage_allies_of_player_caused :
