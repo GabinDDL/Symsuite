@@ -274,16 +274,19 @@ let rec fill_up_board b c =
         if is_not_in_board b cf || not (try_to_fill_with cf) then
           b.contents.(c.y).(c.x) <- generate_random_element_case ()
 
+let contain_empty_upside b c =
+  if c.y = 0 then false else b.contents.(c.y - 1).(c.x) = Empty
+
 let fill_board_by_step b clst =
-  let rec visit_coords c = function
-    | [] -> (b, [])
-    | hd :: tl as clst ->
-        if hd.y = c.y then (
+  let rec aux acc = function
+    | [] -> (b, List.rev acc)
+    | hd :: tl ->
+        if contain_empty_upside b hd then aux (hd :: acc) tl
+        else (
           fill_up_board b hd;
-          visit_coords c tl)
-        else (b, clst)
+          aux acc tl)
   in
-  match clst with [] -> (b, []) | hd :: _ -> visit_coords hd clst
+  aux [] clst
 
 let add_booster b e boost =
   let case = Tile { element = e; boost = Some boost } in

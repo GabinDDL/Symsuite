@@ -119,8 +119,8 @@ let update_game game =
     let coords =
       List.sort
         (fun c1 c2 ->
-          if c1.y > c2.y then 1
-          else if c1.y < c2.y then -1
+          if c1.y < c2.y then 1
+          else if c1.y > c2.y then -1
           else Int.compare c1.x c2.x)
         coords
     in
