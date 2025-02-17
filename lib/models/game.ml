@@ -7,7 +7,7 @@ open Player
 open Case
 open Ally
 
-type state = Loose | Win | Ingame
+type state = Lost | Won | Ingame
 
 type game_content = {
   board : board;
@@ -72,7 +72,7 @@ let has_lost game = game.content.nb_moves <= 0
 let has_won game = is_every_goals_finished game.content.goals
 
 let get_game_state game =
-  if has_won game then Win else if has_lost game then Loose else Ingame
+  if has_won game then Won else if has_lost game then Lost else Ingame
 
 let update_coordinate_stack coordinate game =
   let new_coodinate_stack =
@@ -100,32 +100,57 @@ let update_enemies enemies dmg =
       if is_enemy_dead new_enemy then (None, t)
       else (Some new_enemy, new_enemy :: t)
 
-let update_board _ _ = failwith "update_board TODO"
-(* this function must be in board.ml*)
-
 let update_player p tiles =
-  let new_allies, _ = update_allies p.allies tiles in
-  { p with allies = new_allies }
+  let new_allies, boosts = update_allies p.allies tiles in
+  ({ p with allies = new_allies }, boosts)
 
 let update_game game =
-  let cases, new_board =
-    update_board game.content.board game.coordinate_stack
-  in
-  let tiles, _ = split_cases cases in
-  let new_player = update_player game.player tiles in
-  let damages = get_damage_player_caused game.player tiles in
-  let new_enemy, new_enemies = update_enemies game.content.enemies damages in
-  let new_enemy = match new_enemy with Some enemy -> [ enemy ] | None -> [] in
-  let new_goals = progress_goals game.content.goals cases new_enemy in
-  let new_content =
-    {
-      board = new_board;
-      enemies = new_enemies;
-      goals = new_goals;
-      nb_moves = max (game.content.nb_moves - 1) 0;
-    }
-  in
-  { content = new_content; player = new_player; coordinate_stack = [] }
+  if List.length game.coordinate_stack < 3 then
+    ({ game with coordinate_stack = [] }, [])
+  else
+    let new_board, cases_and_coords =
+      update_board game.content.board game.coordinate_stack
+    in
+    let cases, coords =
+      List.fold_left
+        (fun (acc1, acc2) (case, coord) -> (case :: acc1, coord :: acc2))
+        ([], []) cases_and_coords
+    in
+    let coords =
+      List.sort
+        (fun c1 c2 ->
+          if c1.y < c2.y then 1
+          else if c1.y > c2.y then -1
+          else Int.compare c1.x c2.x)
+        coords
+    in
+    let tiles, _ = split_cases cases in
+    let new_player, boosts = update_player game.player tiles in
+    let new_board =
+      List.fold_left
+        (fun acc (element, boost) -> add_booster acc element boost)
+        new_board boosts
+    in
+    let damages = get_damage_player_caused game.player tiles in
+    let new_enemy, new_enemies = update_enemies game.content.enemies damages in
+    let new_enemy =
+      match new_enemy with Some enemy -> [ enemy ] | None -> []
+    in
+    let new_goals = progress_goals game.content.goals cases new_enemy in
+    let new_content =
+      {
+        board = new_board;
+        enemies = new_enemies;
+        goals = new_goals;
+        nb_moves = max (game.content.nb_moves - 1) 0;
+      }
+    in
+    ( { content = new_content; player = new_player; coordinate_stack = [] },
+      coords )
+
+let fill_game_board game coords =
+  let b, coords = fill_board_by_step game.content.board coords in
+  ({ game with content = { game.content with board = b } }, coords)
 
 let get_goals g = g.content.goals
 let get_board g = g.content.board

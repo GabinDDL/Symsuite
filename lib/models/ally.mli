@@ -75,12 +75,12 @@ val increase_ally_level_of :
     [ally] level increased by 1, and [collectibles] with its decreased elements
     if the number of collectibles is sufficient *)
 
-val update_ally : ally_ingame -> tile list -> ally_ingame * tile option
+val update_ally : ally_ingame -> tile list -> ally_ingame * (element * booster) option
 (** [update_ally ally tlst] returns [ally] with its use counter depending on the
     tile list, the possibly tile with booster invoked. If a tile is returned,
     the counter of [ally] is reset to 0 *)
 
-val update_allies : allies_ingame -> tile list -> allies_ingame * tile list
+val update_allies : allies_ingame -> tile list -> allies_ingame * (element * booster) list
 (** [update_ally_of allies id tlst] returns [allies] with the [id] ally with its
     counter increment depending on [tlst], and the possibly tile with booster
     invoked. If a tile is returned, the counter of the ally is reset to 0 *)

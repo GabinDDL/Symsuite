@@ -19,18 +19,36 @@ let rec loop (gc : gamecontroller) textures =
     (* maj de l'affichage *)
     Gameview.draw gv gc.game textures;
     let action = Gameview.handle_event gv in
-    loop (handle_action action gc) textures
+    let new_gc = handle_action action gc textures in
+    (* TODO View for win and lose *)
+    if has_won new_gc.game then Format.printf "Win !\n"
+    else if has_lost new_gc.game then Format.printf "Lost...\n"
+    else loop new_gc textures
 
-and handle_action action gc =
+and handle_action action gc textures =
   let gv = gc.view in
   match action with
   | UpdateGame ->
-      (* do update_game *)
-      let new_game = { gc.game with coordinate_stack = [] } in
+      (* update the game with coordina stack *)
+      let new_game =
+        let g, coords = update_game gc.game in
+        (* Get the new game and coordinates of destructed cases *)
+        Gameview.draw gv g textures;
+        let rec fill_loop g = function
+          (* Loop to refill progressively the board *)
+          | [] -> { g with coordinate_stack = [] }
+          | coords ->
+              Unix.sleepf 0.1;
+              let g, coords = fill_game_board g coords in
+              Gameview.draw gv g textures;
+              fill_loop g coords
+        in
+        fill_loop g coords
+      in
       let new_gameview = gv in
       { view = new_gameview; game = new_game }
   | UpdateCoordinateStack coord ->
-      (* do the update of the coordinate stack *)
+      (* update of the coordinate stack *)
       let new_game = update_coordinate_stack coord gc.game in
       { gc with game = new_game }
   | Menu ->
@@ -42,6 +60,7 @@ and handle_action action gc =
 
 (* Fonction principale *)
 let run =
+  Random.self_init ();
   let screen_width = 500 in
   let screen_height = 800 in
   let grid_width = screen_width in
@@ -80,7 +99,7 @@ let run =
   (* aleatoire pour le teste *)
   let board = init_board 1 (init_dimension grid_size grid_size) in
   let goals = [ ElementGoal (Fire, 2); DestructibleGoal 3 ] in
-  let nb_moves = 3 in
+  let nb_moves = 8 in
   let enemy1 = init_enemy "miaou" Boss Leaf None 30 in
   let game_content = init_game_content board [ enemy1 ] goals nb_moves in
   let player = init_player "Bob" in
@@ -102,7 +121,7 @@ let run =
   let goalsview = Goalsview.init_goalsview 0 30 15 in
   let nbmovesview = Nbmovesview.init_nbmovesview (screen_width - 200) 100 in
   let enemiesview = Enemiesview.init_enemiesview 120 150 20 in
-  let alliesview = Alliesview.init_alliesview 30 400 15 in
+  let alliesview = Alliesview.init_alliesview 30 390 15 in
   let button1 =
     Button.init_button (screen_width - 100) 20 100 60 "#40#Test button"
       Gameview.Menu

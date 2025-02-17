@@ -2,4 +2,4 @@
 
 (library
  (name symsuite)
- (libraries raylib raygui))
+ (libraries raylib raygui unix))

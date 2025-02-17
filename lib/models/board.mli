@@ -19,6 +19,10 @@ val init_board : int -> dimension -> board
 (** [init_board level dim] returns a board generate considering [level] of it
     and [dim]*)
 
+val is_not_in_board : board -> coordinate -> bool
+(** [is_not_in_board board coord] returns true if the coordinate [coord] is not
+    one of [board] *)
+
 val get_barriers : board -> ((coordinate * coordinate) * obstacle) list
 (** [get_barriers board] returns barriers of the board *)
 

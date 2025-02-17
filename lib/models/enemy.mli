@@ -17,6 +17,7 @@ type enemy = {
   stat : stat_enemy;
   element : element_enemy;
   pv_remaining : int;
+  shield_remaining : int;
 }
 (** Type used to represents the profile of an enemy *)
 

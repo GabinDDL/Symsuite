@@ -37,7 +37,7 @@ let init_board _ dim =
 
 let is_not_in_board b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
-  || coord.x >= b.dim.height
+  || coord.y >= b.dim.height
 
 let get_barriers b = b.barriers
 
@@ -68,6 +68,14 @@ let get_neighbours_coords coord =
     { x = coord.x - 1; y = coord.y + 1 };
     { x = coord.x; y = coord.y + 1 };
     { x = coord.x + 1; y = coord.y + 1 };
+  ]
+
+let get_strict_neighbours_coord coord =
+  [
+    { coord with x = coord.x - 1 };
+    { coord with x = coord.x + 1 };
+    { coord with y = coord.y - 1 };
+    { coord with y = coord.y + 1 };
   ]
 
 let has_no_duplicates lst =
@@ -192,11 +200,7 @@ let update_transform e b c =
       None
   | _ -> None
 
-let update_explosion b c =
-  match b.contents.(c.y).(c.x) with
-  | Tile _ as case ->
-      b.contents.(c.y).(c.x) <- Empty;
-      Some case
+let update_obstacle_after_hit b c = function
   | Obstacle o ->
       let o = if is_breakable o then decrease_obstacle_durability o else o in
       if is_broken o then (
@@ -205,6 +209,14 @@ let update_explosion b c =
       else (
         b.contents.(c.y).(c.x) <- Obstacle o;
         None)
+  | _ -> None
+
+let update_explosion b c =
+  match b.contents.(c.y).(c.x) with
+  | Tile _ as case ->
+      b.contents.(c.y).(c.x) <- Empty;
+      Some case
+  | Obstacle _ as case -> update_obstacle_after_hit b c case
   | _ -> None
 
 let update_zone f b coord = function
@@ -221,7 +233,18 @@ let update_board_with_coord b coord =
   match b.contents.(coord.y).(coord.x) with
   | Tile { element = _; boost = None } as t ->
       b.contents.(coord.y).(coord.x) <- Empty;
-      [ (t, coord) ]
+      let neighbours = get_strict_neighbours_coord coord in
+      let obstacles =
+        List.fold_left
+          (fun acc e ->
+            if is_not_in_board b e then acc
+            else
+              match update_obstacle_after_hit b e b.contents.(e.y).(e.x) with
+              | None -> acc
+              | Some d -> (d, e) :: acc)
+          [] neighbours
+      in
+      (t, coord) :: obstacles
   | Tile { element = _; boost = Some boost } ->
       update_board_with_booster b coord boost
   | _ -> []
@@ -246,21 +269,24 @@ let rec fill_up_board b c =
     in
     if not (try_to_fill_with { x = c.x; y = c.y - 1 }) then
       let cf = { x = c.x - 1; y = c.y - 1 } in
-      if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+      if is_not_in_board b cf || not (try_to_fill_with cf) then
         let cf = { x = c.x + 1; y = c.y - 1 } in
-        if (not (is_not_in_board b cf)) && not (try_to_fill_with cf) then
+        if is_not_in_board b cf || not (try_to_fill_with cf) then
           b.contents.(c.y).(c.x) <- generate_random_element_case ()
 
+let contain_empty_upside b c =
+  if c.y = 0 then false else b.contents.(c.y - 1).(c.x) = Empty
+
 let fill_board_by_step b clst =
-  let rec visit_coords c = function
-    | [] -> (b, [])
-    | hd :: tl as clst ->
-        if hd.y = c.y then (
-          fill_up_board b c;
-          visit_coords c tl)
-        else (b, clst)
+  let rec aux acc = function
+    | [] -> (b, List.rev acc)
+    | hd :: tl ->
+        if contain_empty_upside b hd then aux (hd :: acc) tl
+        else (
+          fill_up_board b hd;
+          aux acc tl)
   in
-  match clst with [] -> (b, []) | hd :: tl -> visit_coords hd tl
+  aux [] clst
 
 let add_booster b e boost =
   let case = Tile { element = e; boost = Some boost } in
@@ -270,7 +296,7 @@ let add_booster b e boost =
       b.contents.(y).(x) <- case;
       b)
     else
-      match b.contents.(x).(y) with
+      match b.contents.(y).(x) with
       | Tile { element = et; boost = None } when et = e ->
           b.contents.(y).(x) <- case;
           b
