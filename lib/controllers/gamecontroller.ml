@@ -21,9 +21,8 @@ let rec loop (gc : gamecontroller) textures =
     let action = Gameview.handle_event gv in
     let new_gc = handle_action action gc textures in
     (* TODO View for win and lose *)
-    if is_every_goals_finished gc.game.content.goals then
-      Format.printf "Win !\n"
-    else if gc.game.content.nb_moves <= 0 then Format.printf "Lost...\n"
+    if has_won new_gc.game then Format.printf "Win !\n"
+    else if has_lost new_gc.game then Format.printf "Lost...\n"
     else loop new_gc textures
 
 and handle_action action gc textures =

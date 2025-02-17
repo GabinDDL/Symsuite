@@ -7,7 +7,7 @@ open Player
 open Case
 open Ally
 
-type state = Loose | Win | Ingame
+type state = Lost | Won | Ingame
 
 type game_content = {
   board : board;
@@ -72,7 +72,7 @@ let has_lost game = game.content.nb_moves <= 0
 let has_won game = is_every_goals_finished game.content.goals
 
 let get_game_state game =
-  if has_won game then Win else if has_lost game then Loose else Ingame
+  if has_won game then Won else if has_lost game then Lost else Ingame
 
 let update_coordinate_stack coordinate game =
   let new_coodinate_stack =

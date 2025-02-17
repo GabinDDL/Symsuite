@@ -9,7 +9,7 @@ open Ally
 open Element
 open Booster
 
-type state = Loose | Win | Ingame
+type state = Lost | Won | Ingame
 
 type game_content = {
   board : board;
