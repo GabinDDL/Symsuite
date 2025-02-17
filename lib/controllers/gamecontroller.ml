@@ -39,6 +39,7 @@ and handle_action action gc textures =
           (* Loop to refill progressively the board *)
           | [] -> { g with coordinate_stack = [] }
           | coords ->
+              Unix.sleepf 0.1;
               let g, coords = fill_game_board g coords in
               Gameview.draw gv g textures;
               fill_loop g coords
