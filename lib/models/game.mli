@@ -1,7 +1,6 @@
 open Board
 open Stack
 open Coordinate
-open Player
 
 type state = Lost | Won | Ingame
 
@@ -19,7 +18,7 @@ type game_profile = { id : int; name : string; content : game_content }
 
 type game = {
   content : game_content;
-  player : player_ingame;
+  player : Player.ingame_content;
   coordinate_stack : coordinate Stack.t;
 }
 (** Type used to represente the game , it contain [content] the content of the
@@ -40,7 +39,7 @@ val init_game_profile : int -> string -> game_content -> game_profile
 (**[init_game_profile id name content] return a new game_profile initialized
    with [id], [name] and [content] *)
 
-val init_game : game_content -> player_ingame -> game
+val init_game : game_content -> Player.ingame_content -> game
 (** [init_game content player] return a new game associated to [content],
     [player] and an empty coordinate_stack *)
 

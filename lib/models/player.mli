@@ -2,63 +2,62 @@ open Element
 open Tile
 open Booster
 
-type stat_player = { attack : int }
-(** Type used to characterized base stat of player like [attack] *)
-
-type player_profile = { name : string; stat : stat_player }
+type profile
 (** Type used to characterized player profile like its [name], [level] and base
     [stat] *)
 
-type player = {
-  profile : player_profile;
-  allies : Ally.profile list;
-  collectibles : Collectibles.t;
-}
+type t
 (** Type used to represents player outside a game with its [profile] and
     [allies] *)
 
-type player_ingame = {
-  profile : player_profile;
-  allies : Ally.ingame_content list;
-}
-(** Type used to represents player inside a game with its [profile] and [allies]
-    in the game *)
+type ingame_content
+(** Type used to represents the player content inside a game *)
 
 (* Pretty printers *)
 
-val pp_player : Format.formatter -> player -> unit
-val pp_player_ingame : Format.formatter -> player_ingame -> unit
+val pretty_print : Format.formatter -> t -> unit
+val pp_ingame_content : Format.formatter -> ingame_content -> unit
 
 (* Init functions *)
 
-val init_player : string -> player
-(** [init_player name] returns a level 1 player named [name] with a empty allies
-    list *)
-
-val init_player_ingame : player -> player_ingame
-(** [init_player_ingame player] returns the player_ingame associated to [player]
+val init : string -> t
+(** [init name] returns a level 1 player named [name] with a empty allies list
 *)
+
+val init_ingame_content : t -> ingame_content
+(** [init_ingame_content player] returns the ingame content associated to
+    [player] *)
+
+(* Getter functions *)
+val get_name : profile -> string
+val get_profile : t -> profile
+val get_profile_of_content : ingame_content -> profile
+val get_allies : t -> Ally.profile list
+val get_allies_of_content : ingame_content -> Ally.ingame_content list
+val get_collectibles : t -> Collectibles.t
+val get_number_of_allies : t -> int
 
 (* Player functions *)
 
-val can_increase_level_of_ally : player -> int -> (bool, string) result
+val can_increase_level_of_ally : t -> int -> (bool, string) result
 (** [can_increase_level_of_ally player id] returns true if the [collectibles] of
     [player] is sufficient to increase the level of [id] [ally] of [player] *)
 
-val increase_level_of_ally : player -> int -> (player, string) result
+val increase_level_of_ally : t -> int -> (t, string) result
 (** [increase_level_of_ally player id] returns the player with its
     [collectibles] decreased and the level of its [id] [ally] increased if its
     collectibles are sufficient *)
 
-val add_ally : player -> Ally.profile -> (player, string) result
+val add_ally : t -> Ally.profile -> (t, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
     ensuring that the player has only one ally per element *)
 
-val update_player :
-  player_ingame -> tile list -> player_ingame * (element * booster) list
-(** [update_player p tlst] returns the player with its allies counter updated
-    with [tlst] and returns boosters with their element invoked by them *)
+val update_content :
+  ingame_content -> tile list -> ingame_content * (element * booster) list
+(** [update_content p tlst] returns the player content with its allies counter
+    updated with [tlst] and returns boosters with their element invoked by them
+*)
 
-val get_damages_caused : player_ingame -> tile list -> Enemy.t list -> int
+val get_damages_caused : ingame_content -> tile list -> Enemy.t list -> int
 (** [get_damages_caused p tlst enemies] returns the total damages that [player]
     and its [allies] do on enemies considering their elements *)

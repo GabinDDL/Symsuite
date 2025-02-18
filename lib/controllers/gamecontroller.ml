@@ -2,7 +2,6 @@ open Raylib
 open Models.Element
 open Models.Game
 open Models.Board
-open Models.Player
 open Views
 
 type gamecontroller = { game : game; view : Gameview.gameview }
@@ -101,7 +100,7 @@ let run =
   let nb_moves = 8 in
   let enemy1 = Models.Enemy.init "miaou" Boss Leaf None 30 in
   let game_content = init_game_content board [ enemy1 ] goals nb_moves in
-  let player = init_player "Bob" in
+  let player = Models.Player.init "Bob" in
   let allies_profile =
     [
       Models.Ally.init_profile "Iris" Brute Water (Explosion Horizontal) 20;
@@ -111,8 +110,12 @@ let run =
         20;
     ]
   in
-  let player = { player with allies = allies_profile } in
-  let player_ingame = init_player_ingame player in
+  let player =
+    List.fold_left
+      (fun acc a -> Result.value ~default:acc (Models.Player.add_ally acc a))
+      player allies_profile
+  in
+  let player_ingame = Models.Player.init_ingame_content player in
   let game = init_game game_content player_ingame in
   let boardview =
     Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height

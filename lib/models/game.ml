@@ -1,7 +1,6 @@
 open Board
 open Stack
 open Coordinate
-open Player
 open Case
 
 type state = Lost | Won | Ingame
@@ -17,7 +16,7 @@ type game_profile = { id : int; name : string; content : game_content }
 
 type game = {
   content : game_content;
-  player : player_ingame;
+  player : Player.ingame_content;
   coordinate_stack : coordinate Stack.t;
 }
 
@@ -40,7 +39,7 @@ let pp_game formatter = function
       Format.fprintf formatter
         "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
          }@]"
-        pp_game_content content pp_player_ingame player
+        pp_game_content content Player.pp_ingame_content player
         (Stack.pp_stack pp_coordinate)
         coordinate_stack
 
@@ -110,13 +109,13 @@ let update_game game =
         coords
     in
     let tiles, _ = split_cases cases in
-    let new_player, boosts = update_player game.player tiles in
+    let new_player, boosts = Player.update_content game.player tiles in
     let new_board =
       List.fold_left
         (fun acc (element, boost) -> add_booster acc element boost)
         new_board boosts
     in
-    let damages = get_damages_caused game.player tiles game.content.enemies in
+    let damages = Player.get_damages_caused game.player tiles game.content.enemies in
     let new_enemy, new_enemies =
       Enemy.update_list game.content.enemies damages
     in
@@ -144,4 +143,4 @@ let get_board g = g.content.board
 let get_nb_moves g = g.content.nb_moves
 let get_enemies g = g.content.enemies
 let get_coordinate_stack g = g.coordinate_stack
-let get_allies g = g.player.allies
+let get_allies g = Player.get_allies_of_content g.player
