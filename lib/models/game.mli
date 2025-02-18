@@ -1,4 +1,3 @@
-open Enemy
 open Board
 open Goal
 open Stack
@@ -9,7 +8,7 @@ type state = Lost | Won | Ingame
 
 type game_content = {
   board : board;
-  enemies : enemy list;
+  enemies : Enemy.t list;
   goals : goal list;
   nb_moves : int;
 }
@@ -36,7 +35,7 @@ val pp_game : Format.formatter -> game -> unit
 
 (* Init functions *)
 
-val init_game_content : board -> enemy list -> goal list -> int -> game_content
+val init_game_content : board -> Enemy.t list -> goal list -> int -> game_content
 
 val init_game_profile : int -> string -> game_content -> game_profile
 (**[init_game_profile id name content] return a new game_profile initialized
@@ -64,10 +63,6 @@ val update_coordinate_stack : coordinate -> game -> game
 (** [update_coordinate_stack coord game ] return a new game where the
     coordinate_stack is updated according to [coord] *)
 
-val update_enemies : enemy list -> int -> enemy option * enemy list
-(** [update_enemies enemies damage] inflict [damage] to the first enemy and
-    return an updated [enemies] *)
-
 val update_game : game -> game * coordinate list
 (** [update_game game coords] return a updated [game] and the list of destructed
     cases coordinate sorted by y axe *)
@@ -88,7 +83,7 @@ val get_nb_moves : game -> int
 val get_coordinate_stack : game -> coordinate Stack.t
 (** [get_coordinate_stack game] return the coordiante_stack of the [game] *)
 
-val get_enemies : game -> enemy list
+val get_enemies : game -> Enemy.t list
 (** [get_enemies game] return the enemies of the [game]*)
 
 val get_allies : game -> Ally.ingame_content list

@@ -1,5 +1,4 @@
 open Element
-open Enemy
 open Case
 
 type goal =
@@ -35,11 +34,13 @@ let progress_goal g clst elst =
   in
   List.fold_left
     (fun acc e ->
-      match (acc, e) with
-      | BasicEnemyGoal i, { type_enemy; _ } ->
-          if type_enemy = Basic then BasicEnemyGoal (max (i - 1) 0) else acc
-      | BossEnemyGoal i, { type_enemy; _ } ->
-          if type_enemy = Boss then BossEnemyGoal (max (i - 1) 0) else acc
+      match acc with
+      | BasicEnemyGoal i ->
+          if Enemy.get_category e = Basic then BasicEnemyGoal (max (i - 1) 0)
+          else acc
+      | BossEnemyGoal i ->
+          if Enemy.get_category e = Boss then BossEnemyGoal (max (i - 1) 0)
+          else acc
       | _ -> acc)
     g elst
 

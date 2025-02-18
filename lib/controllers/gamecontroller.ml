@@ -4,7 +4,6 @@ open Models.Goal
 open Models.Game
 open Models.Board
 open Models.Player
-open Models.Enemy
 open Views
 
 type gamecontroller = { game : game; view : Gameview.gameview }
@@ -99,7 +98,7 @@ let run =
   let board = init_board 1 (init_dimension grid_size grid_size) in
   let goals = [ ElementGoal (Fire, 2); DestructibleGoal 3 ] in
   let nb_moves = 8 in
-  let enemy1 = init_enemy "miaou" Boss Leaf None 30 in
+  let enemy1 = Models.Enemy.init "miaou" Boss Leaf None 30 in
   let game_content = init_game_content board [ enemy1 ] goals nb_moves in
   let player = init_player "Bob" in
   let allies_profile =

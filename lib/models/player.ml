@@ -1,5 +1,4 @@
 open Collectibles
-open Enemy
 
 type stat_player = { attack : int }
 type player_profile = { name : string; stat : stat_player }
@@ -76,7 +75,7 @@ let get_damages_caused p tlst enemies =
   get_damage_player_caused p tlst
   + List.fold_left
       (fun acc e ->
-        get_damage_allies_of_player_caused p tlst e.element.element1
-          e.element.element2
+        get_damage_allies_of_player_caused p tlst (Enemy.get_element1 e)
+          (Enemy.get_possible_element2 e)
         + acc)
       0 enemies

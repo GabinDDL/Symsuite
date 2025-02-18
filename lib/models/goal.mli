@@ -1,5 +1,4 @@
 open Element
-open Enemy
 open Case
 
 (** The type goal represents the possible goals to complete a level in the game.
@@ -22,11 +21,11 @@ val pp_goal : Format.formatter -> goal -> unit
 val pp_goals : Format.formatter -> goal list -> unit
 (* Goal functions *)
 
-val progress_goal : goal -> case list -> enemy list -> goal
+val progress_goal : goal -> case list -> Enemy.t list -> goal
 (** [progress_goal clst elst] returns with the goal with its counter possibly
     reduced according to [clst] and [elst] *)
 
-val progress_goals : goal list -> case list -> enemy list -> goal list
+val progress_goals : goal list -> case list -> Enemy.t list -> goal list
 (** [progress_goals glst clst elst] returns [glst] with its counters possibly
     reduced according to [clst] and [elst] *)
 

@@ -1,4 +1,3 @@
-open Enemy
 open Board
 open Goal
 open Stack
@@ -10,7 +9,7 @@ type state = Lost | Won | Ingame
 
 type game_content = {
   board : board;
-  enemies : enemy list;
+  enemies : Enemy.t list;
   goals : goal list;
   nb_moves : int;
 }
@@ -29,7 +28,7 @@ let pp_game_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
-        pp_board board pp_enemies enemies pp_goals goals nb_moves
+        pp_board board Enemy.pp_list enemies pp_goals goals nb_moves
 
 let pp_game_profile formatter = function
   | { id; name; content } ->
@@ -91,14 +90,6 @@ let update_coordinate_stack coordinate game =
     }
   else game
 
-let update_enemies enemies dmg =
-  match enemies with
-  | [] -> (None, [])
-  | enemy :: t ->
-      let new_enemy = attack_enemy enemy dmg in
-      if is_enemy_dead new_enemy then (None, t)
-      else (Some new_enemy, new_enemy :: t)
-
 let update_game game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])
@@ -127,7 +118,7 @@ let update_game game =
         new_board boosts
     in
     let damages = get_damages_caused game.player tiles game.content.enemies in
-    let new_enemy, new_enemies = update_enemies game.content.enemies damages in
+    let new_enemy, new_enemies = Enemy.update_list game.content.enemies damages in
     let new_enemy =
       match new_enemy with Some enemy -> [ enemy ] | None -> []
     in
