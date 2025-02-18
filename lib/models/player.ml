@@ -1,12 +1,10 @@
-open Collectibles
-
 type stat_player = { attack : int }
 type player_profile = { name : string; stat : stat_player }
 
 type player = {
   profile : player_profile;
   allies : Ally.profile list;
-  collectibles : collectibles;
+  collectibles : Collectibles.t;
 }
 
 type player_ingame = {
@@ -24,8 +22,8 @@ let pp_player_profile fmt p =
 
 let pp_player fmt (p : player) =
   Format.fprintf fmt "Player : %a\nAllies profile :\n%a\nCollectibles : %a"
-    pp_player_profile p.profile Ally.pp_profile_list p.allies pp_collectibles
-    p.collectibles
+    pp_player_profile p.profile Ally.pp_profile_list p.allies
+    Collectibles.pretty_print p.collectibles
 
 let pp_player_ingame fmt p =
   Format.fprintf fmt "Player : %a\nAllies :\n%a" pp_player_profile p.profile
@@ -40,7 +38,7 @@ let init_player name =
   {
     profile = init_player_profile name;
     allies = [];
-    collectibles = init_collectibles ();
+    collectibles = Collectibles.init ();
   }
 
 let init_player_ingame (p : player) =

@@ -1,6 +1,5 @@
 open Element
 open Booster
-open Collectibles
 open Tile
 
 type category = Brute | Multiple
@@ -90,12 +89,14 @@ let get_copper_coins_needed_to_level_up level = 5 * level
 let get_silver_coins_needed_to_level_up level = level
 
 let can_increase_level profile collectibles =
-  match (profile, collectibles) with
-  | { level; _ }, { copper_coins; silver_coins } ->
+  match profile with
+  | { level; _ } ->
       if level > max_ally_level then false
       else
-        copper_coins >= get_copper_coins_needed_to_level_up level
-        && silver_coins >= get_silver_coins_needed_to_level_up level
+        Collectibles.get_copper_coins_number collectibles
+        >= get_copper_coins_needed_to_level_up level
+        && Collectibles.get_silver_coins_number collectibles
+           >= get_silver_coins_needed_to_level_up level
 
 let can_increase_level_of profiles id collectibles =
   if id < 0 then Result.error "Invalid argument"
@@ -111,14 +112,10 @@ let can_increase_level_of profiles id collectibles =
 let increase_level profile collectibles =
   if can_increase_level profile collectibles then
     ( { profile with level = profile.level + 1 },
-      {
-        copper_coins =
-          collectibles.copper_coins
-          - get_copper_coins_needed_to_level_up profile.level;
-        silver_coins =
-          collectibles.silver_coins
-          - get_silver_coins_needed_to_level_up profile.level;
-      } )
+      Collectibles.decrease_copper_coins
+        (Collectibles.decrease_silver_coins collectibles
+           (get_copper_coins_needed_to_level_up profile.level))
+        profile.level )
   else (profile, collectibles)
 
 let increase_level_of profiles id collectibles =

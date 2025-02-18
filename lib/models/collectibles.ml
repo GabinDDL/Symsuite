@@ -1,10 +1,22 @@
-type collectibles = { copper_coins : int; silver_coins : int }
+type t = { copper_coins : int; silver_coins : int }
 
-let pp_collectibles fmt c =
+(* Pretty printers *)
+
+let pretty_print fmt c =
   Format.fprintf fmt "Copper coins : %d\nSilver coins : %d" c.copper_coins
     c.silver_coins
 
-let init_collectibles () = { copper_coins = 0; silver_coins = 0 }
+(* Init functions *)
+
+let init () = { copper_coins = 0; silver_coins = 0 }
+
+(* Getter functions *)
+
+let get_copper_coins_number c = c.copper_coins
+let get_silver_coins_number c = c.silver_coins
+
+(* Collectibles functions *)
+
 let increase_copper_coins c n = { c with copper_coins = c.copper_coins + n }
 let increase_silver_coins c n = { c with silver_coins = c.silver_coins + n }
 

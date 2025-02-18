@@ -1,6 +1,5 @@
 open Element
 open Tile
-open Collectibles
 open Booster
 
 type stat_player = { attack : int }
@@ -13,7 +12,7 @@ type player_profile = { name : string; stat : stat_player }
 type player = {
   profile : player_profile;
   allies : Ally.profile list;
-  collectibles : collectibles;
+  collectibles : Collectibles.t;
 }
 (** Type used to represents player outside a game with its [profile] and
     [allies] *)
