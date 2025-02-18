@@ -5,7 +5,6 @@ open Stack
 open Coordinate
 open Player
 open Case
-open Ally
 
 type state = Lost | Won | Ingame
 
@@ -100,10 +99,6 @@ let update_enemies enemies dmg =
       if is_enemy_dead new_enemy then (None, t)
       else (Some new_enemy, new_enemy :: t)
 
-let update_player p tiles =
-  let new_allies, boosts = update_allies p.allies tiles in
-  ({ p with allies = new_allies }, boosts)
-
 let update_game game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])
@@ -131,7 +126,7 @@ let update_game game =
         (fun acc (element, boost) -> add_booster acc element boost)
         new_board boosts
     in
-    let damages = get_damage_player_caused game.player tiles in
+    let damages = get_damages_caused game.player tiles game.content.enemies in
     let new_enemy, new_enemies = update_enemies game.content.enemies damages in
     let new_enemy =
       match new_enemy with Some enemy -> [ enemy ] | None -> []

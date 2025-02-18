@@ -3,36 +3,36 @@ open Booster
 open Collectibles
 open Tile
 
-type type_ally = Brute | Multiple
-type stat_ally = { attack : int }
+type category = Brute | Multiple
 
-type ally_profile = {
+type stat = { attack : int }
+(** Type used to represents stat of an ally like [attack] *)
+
+type profile = {
   name : string;
-  type_ally : type_ally;
+  category : category;
   level : int;
   element : element;
-  stat : stat_ally;
+  stat : stat;
   booster : booster;
   can_use_limit : int;
 }
 
-type ally_ingame = { profile : ally_profile; use_counter : int }
-type allies_profile = ally_profile list
-type allies_ingame = ally_ingame list
+type ingame_content = { profile : profile; use_counter : int }
 
 (* Pretty printers *)
 
 let max_ally_level = 10
 
-let pp_type_ally fmt = function
+let pp_category fmt = function
   | Brute -> Format.fprintf fmt "Brute"
   | Multiple -> Format.fprintf fmt "Multiple"
 
-let pp_stat_ally fmt = function
+let pp_stat fmt = function
   | { attack } -> Format.fprintf fmt "- Attack : %d" attack
 
-let pp_ally_profile fmt = function
-  | { name; type_ally; level; element; stat; booster; can_use_limit } ->
+let pp_profile fmt = function
+  | { name; category; level; element; stat; booster; can_use_limit } ->
       Format.fprintf fmt
         "Ally profile :\n\
          - Name : %s\n\
@@ -41,126 +41,142 @@ let pp_ally_profile fmt = function
          - Stat : %a\n\
          - Booster : %a\n\
          - Limit : %d\n"
-        name pp_type_ally type_ally level pp_element element pp_stat_ally stat
+        name pp_category category level pp_element element pp_stat stat
         pp_booster booster can_use_limit
 
-let pp_ally_ingame fmt = function
+let pp_ingame_content fmt = function
   | { profile; use_counter } ->
-      Format.fprintf fmt "Ally ingame :\n- Profile : %a\nUse counter : %d\n"
-        pp_ally_profile profile use_counter
+      Format.fprintf fmt
+        "Ally ingame content :\n- Profile : %a\nUse counter : %d\n" pp_profile
+        profile use_counter
 
-let pp_allies_profile fmt lst = List.iter (pp_ally_profile fmt) lst
-let pp_allies_ingame fmt lst = List.iter (pp_ally_ingame fmt) lst
+let pp_profile_list fmt lst = List.iter (pp_profile fmt) lst
+let pp_ingame_content_list fmt lst = List.iter (pp_ingame_content fmt) lst
 
 (* Init functions *)
 
 let init_stat = function Brute -> { attack = 2 } | Multiple -> { attack = 1 }
 
-let init_ally name type_ally element booster can_use_limit =
+let init_profile name category element booster can_use_limit =
   {
     name;
-    type_ally;
+    category;
     level = 1;
     element;
-    stat = init_stat type_ally;
+    stat = init_stat category;
     booster;
     can_use_limit;
   }
 
-let init_allies_ingame allies_profile =
+let init_ingame_contents profiles =
   List.map
     (fun profile -> { profile; use_counter = profile.can_use_limit })
-    allies_profile
+    profiles
+
+(* Getter functions *)
+
+let get_name p = p.name
+let get_category p = p.category
+let get_level p = p.level
+let get_element p = p.element
+let get_booster p = p.booster
+let get_can_use_limit p = p.can_use_limit
+let get_profile c = c.profile
+let get_use_counter c = c.use_counter
 
 (* Ally functions *)
 
 let get_copper_coins_needed_to_level_up level = 5 * level
 let get_silver_coins_needed_to_level_up level = level
 
-let can_increase_ally_level ally collectibles =
-  match (ally, collectibles) with
+let can_increase_level profile collectibles =
+  match (profile, collectibles) with
   | { level; _ }, { copper_coins; silver_coins } ->
       if level > max_ally_level then false
       else
         copper_coins >= get_copper_coins_needed_to_level_up level
         && silver_coins >= get_silver_coins_needed_to_level_up level
 
-let can_increase_ally_level_of allies id collectibles =
+let can_increase_level_of profiles id collectibles =
   if id < 0 then Result.error "Invalid argument"
   else
     let rec aux i = function
       | [] -> Result.error "List too short"
       | hd :: tl ->
-          if i = 0 then Result.ok (can_increase_ally_level hd collectibles)
+          if i = 0 then Result.ok (can_increase_level hd collectibles)
           else aux (i - 1) tl
     in
-    aux id allies
+    aux id profiles
 
-let increase_ally_level ally collectibles =
-  if can_increase_ally_level ally collectibles then
-    ( { ally with level = ally.level + 1 },
+let increase_level profile collectibles =
+  if can_increase_level profile collectibles then
+    ( { profile with level = profile.level + 1 },
       {
         copper_coins =
           collectibles.copper_coins
-          - get_copper_coins_needed_to_level_up ally.level;
+          - get_copper_coins_needed_to_level_up profile.level;
         silver_coins =
           collectibles.silver_coins
-          - get_silver_coins_needed_to_level_up ally.level;
+          - get_silver_coins_needed_to_level_up profile.level;
       } )
-  else (ally, collectibles)
+  else (profile, collectibles)
 
-let increase_ally_level_of allies id collectibles =
+let increase_level_of profiles id collectibles =
   if id < 0 then Result.error "Invalid argument"
   else
     let rec aux i = function
       | [] -> Result.error "List too short"
       | hd :: tl ->
           if i = 0 then
-            let hd, collectibles = increase_ally_level hd collectibles in
+            let hd, collectibles = increase_level hd collectibles in
             Result.ok (hd :: tl, collectibles)
           else
             Result.bind
               (aux (i - 1) tl)
               (fun (tl, collectibles) -> Result.ok (hd :: tl, collectibles))
     in
-    aux id allies
+    aux id profiles
 
-let update_ally ally tlst =
+let update_content content tlst =
   List.fold_left
     (fun ( { profile = { element = element_ally; booster; _ }; use_counter },
            tile ) { element = element_tile; boost = _ } ->
       if (not (Option.is_some tile)) && element_ally = element_tile then
-        let new_ally = { ally with use_counter = max (use_counter - 1) 0 } in
-        if new_ally.use_counter = 0 then
-          ( { ally with use_counter = ally.profile.can_use_limit },
+        let new_content =
+          { content with use_counter = max (use_counter - 1) 0 }
+        in
+        if new_content.use_counter = 0 then
+          ( { content with use_counter = content.profile.can_use_limit },
             Some (element_ally, booster) )
-        else (new_ally, None)
-      else (ally, tile))
-    (ally, None) tlst
+        else (new_content, None)
+      else (content, tile))
+    (content, None) tlst
 
-let update_allies allies tlst =
+let update_content_list contents tlst =
   let als, tls =
     List.fold_left
       (fun (als, bls) al ->
-        let al, b_opt = update_ally al tlst in
+        let al, b_opt = update_content al tlst in
         match b_opt with
         | None -> (al :: als, bls)
         | Some b -> (al :: als, b :: bls))
-      ([], []) allies
+      ([], []) contents
   in
   (List.rev als, tls)
 
-let get_damage_ally_caused ally tlst el el_opt =
+let get_damages_caused content tlst el el_opt =
   let c =
     List.fold_left
       (fun acc { element; boost = _ } ->
-        if ally.profile.element = element then acc + 1 else acc)
+        if content.profile.element = element then acc + 1 else acc)
       0 tlst
   in
-  let a, b = get_effectiveness_multiplicator ally.profile.element el el_opt in
-  a * c / b * ally.profile.stat.attack
+  let a, b =
+    get_effectiveness_multiplicator content.profile.element el el_opt
+  in
+  a * c / b * content.profile.stat.attack
 
-let get_damage_allies_caused allies tlst el el_opt =
+let get_damages_caused_of_list contents tlst el el_opt =
   List.fold_left
-    (fun acc a -> get_damage_ally_caused a tlst el el_opt + acc)
-    0 allies
+    (fun acc a -> get_damages_caused a tlst el el_opt + acc)
+    0 contents

@@ -1,8 +1,8 @@
 open Element
 open Tile
-open Ally
 open Collectibles
 open Booster
+open Enemy
 
 type stat_player = { attack : int }
 (** Type used to characterized base stat of player like [attack] *)
@@ -13,13 +13,16 @@ type player_profile = { name : string; stat : stat_player }
 
 type player = {
   profile : player_profile;
-  allies : allies_profile;
+  allies : Ally.profile list;
   collectibles : collectibles;
 }
 (** Type used to represents player outside a game with its [profile] and
     [allies] *)
 
-type player_ingame = { profile : player_profile; allies : allies_ingame }
+type player_ingame = {
+  profile : player_profile;
+  allies : Ally.ingame_content list;
+}
 (** Type used to represents player inside a game with its [profile] and [allies]
     in the game *)
 
@@ -49,19 +52,15 @@ val increase_level_of_ally : player -> int -> (player, string) result
     [collectibles] decreased and the level of its [id] [ally] increased if its
     collectibles are sufficient *)
 
-val add_ally : player -> ally_profile -> (player, string) result
+val add_ally : player -> Ally.profile -> (player, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
     ensuring that the player has only one ally per element *)
 
-val update_allies_of_player :
+val update_player :
   player_ingame -> tile list -> player_ingame * (element * booster) list
-(** [use_ally player id] returns [player] with the ally [i] of [player] used *)
+(** [update_player p tlst] returns the player with its allies counter updated
+    with [tlst] and returns boosters with their element invoked by them *)
 
-val get_damage_allies_of_player_caused :
-  player_ingame -> tile list -> element -> element option -> int
-(** [get_damage_ally_of_player_caused player id element] returns the total
-    damage that the ally [i] of [player] do on [element] enemy *)
-
-val get_damage_player_caused : player_ingame -> tile list -> int
-(** [get_damage_player_caused player tlst element] returns the total damage that
-    [player] do on [element] enemy having destroyed [tlst] tiles *)
+val get_damages_caused : player_ingame -> tile list -> enemy list -> int
+(** [get_damages_caused p tlst enemies] returns the total damages that [player]
+    and its [allies] do on enemies considering their elements *)

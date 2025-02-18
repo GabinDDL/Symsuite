@@ -5,7 +5,6 @@ open Models.Game
 open Models.Board
 open Models.Player
 open Models.Enemy
-open Models.Ally
 open Views
 
 type gamecontroller = { game : game; view : Gameview.gameview }
@@ -105,10 +104,11 @@ let run =
   let player = init_player "Bob" in
   let allies_profile =
     [
-      init_ally "Iris" Brute Water (Explosion Horizontal) 20;
-      init_ally "Amazone" Multiple Fire (Explosion Horizontal) 20;
-      init_ally "Aries" Multiple Leaf (Explosion Horizontal) 20;
-      init_ally "Apollon" Multiple Light (Explosion Horizontal) 20;
+      Models.Ally.init_profile "Iris" Brute Water (Explosion Horizontal) 20;
+      Models.Ally.init_profile "Amazone" Multiple Fire (Explosion Horizontal) 20;
+      Models.Ally.init_profile "Aries" Multiple Leaf (Explosion Horizontal) 20;
+      Models.Ally.init_profile "Apollon" Multiple Light (Explosion Horizontal)
+        20;
     ]
   in
   let player = { player with allies = allies_profile } in

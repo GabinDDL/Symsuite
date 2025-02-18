@@ -3,96 +3,101 @@ open Tile
 open Booster
 open Collectibles
 
-(** Type used to represents different type of ally :
+(** Type used to represents different category of ally :
     - [Brut] which attack a single enemy but with a more powerful attack
     - [Multiple] witch attack multiple enemies at once, but with less damage *)
-type type_ally = Brute | Multiple
+type category = Brute | Multiple
 
-type stat_ally = { attack : int }
-(** Type used to represents stat of an ally like [attack] *)
+type stat
 
-type ally_profile = {
-  name : string;
-  type_ally : type_ally;
-  level : int;
-  element : element;
-  stat : stat_ally;
-  booster : booster;
-  can_use_limit : int;
-}
-(** Type used to represents ally profile with its [name], its [type], its
-    [level], its [element], its base [stat], its booster it can invoked and its
-    limit of when it can invoked it *)
+type profile
+(** Type used to represents ally profile with its [name], its [category], its
+    [level], its [element], its base [stat], its [booster] it can invoked and
+    its limit of when it can invoked it *)
 
-type ally_ingame = { profile : ally_profile; use_counter : int }
+type ingame_content
 (** Type used to represents ally in a game with its profile and the
     [use_counter] to know when it can be used *)
 
-type allies_profile = ally_profile list
-type allies_ingame = ally_ingame list
-
 (* Pretty printers *)
 
-val pp_ally_profile : Format.formatter -> ally_profile -> unit
-val pp_ally_ingame : Format.formatter -> ally_ingame -> unit
-val pp_allies_profile : Format.formatter -> allies_profile -> unit
-val pp_allies_ingame : Format.formatter -> allies_ingame -> unit
+val pp_profile : Format.formatter -> profile -> unit
+val pp_ingame_content : Format.formatter -> ingame_content -> unit
+val pp_profile_list : Format.formatter -> profile list -> unit
+val pp_ingame_content_list : Format.formatter -> ingame_content list -> unit
 
 (* Init functions *)
 
-val init_ally : string -> type_ally -> element -> booster -> int -> ally_profile
-(** [init_ally name type element booster can_use_limit] returns a level 1 ally
-    named [name] with a [type] and an [element] *)
+val init_profile : string -> category -> element -> booster -> int -> profile
+(** [init_profile name type element booster can_use_limit] returns a level 1
+    ally named [name] with a [type] and an [element] with booster [booster] it
+    could invoke, and its [can_use_limit] *)
 
-val init_allies_ingame : allies_profile -> allies_ingame
-(** [init_allies_ingame profiles] returns the allies_ingame associated to
-    profiles *)
+val init_ingame_contents : profile list -> ingame_content list
+(** [init_ingame_contents profiles] returns the ingame_contents initialized and
+    associated to profiles *)
+
+(* Getter functions *)
+
+val get_name : profile -> string
+val get_category : profile -> category
+val get_level : profile -> int
+val get_element : profile -> element
+val get_booster : profile -> booster
+val get_can_use_limit : profile -> int
+val get_profile : ingame_content -> profile
+val get_use_counter : ingame_content -> int
 
 (* Ally functions *)
 
-val can_increase_ally_level : ally_profile -> collectibles -> bool
-(** [can_increase_ally_level ally collectibles] returns true if the number
-    [collectibles] is sufficient to increase the [ally] level *)
+val can_increase_level : profile -> collectibles -> bool
+(** [can_increase_level profile collectibles] returns true if the number
+    [collectibles] is sufficient to increase the [profile] level *)
 
-val can_increase_ally_level_of :
-  allies_profile -> int -> collectibles -> (bool, string) result
-(** [can_increase_ally_level_of allies id collectibles] returns true if the
-    number [collectibles] is sufficient to increase the [id] [ally] level of
-    [allies] *)
+val can_increase_level_of :
+  profile list -> int -> collectibles -> (bool, string) result
+(** [can_increase_level_of profiles id collectibles] returns true if the number
+    [collectibles] is sufficient to increase the [id] [profile] level of
+    [profiles] *)
 
-val increase_ally_level :
-  ally_profile -> collectibles -> ally_profile * collectibles
-(** [increase_ally_level ally collectibles] returns [ally] with its level
+val increase_level : profile -> collectibles -> profile * collectibles
+(** [increase_level profile collectibles] returns [profile] with its level
     increased by 1, and [collectibles] with its decreased elements if the number
     of collectibles is sufficient *)
 
-val increase_ally_level_of :
-  allies_profile ->
+val increase_level_of :
+  profile list ->
   int ->
   collectibles ->
-  (allies_profile * collectibles, string) result
-(** [increase_ally_level_of allies id collectibles] returns [allies] with [id]
+  (profile list * collectibles, string) result
+(** [increase_level_of profiles id collectibles] returns [allies] with [id]
     [ally] level increased by 1, and [collectibles] with its decreased elements
     if the number of collectibles is sufficient *)
 
-val update_ally : ally_ingame -> tile list -> ally_ingame * (element * booster) option
-(** [update_ally ally tlst] returns [ally] with its use counter depending on the
-    tile list, the possibly tile with booster invoked. If a tile is returned,
-    the counter of [ally] is reset to 0 *)
+val update_content :
+  ingame_content -> tile list -> ingame_content * (element * booster) option
+(** [update_content ingame_content tlst] returns [ingame_content] with its use
+    counter decrement depending on the tile list, the possibly tile with booster
+    invoked. If a tile is returned, the counter of [ally] is reset to
+    [can_use_limit] *)
 
-val update_allies : allies_ingame -> tile list -> allies_ingame * (element * booster) list
-(** [update_ally_of allies id tlst] returns [allies] with the [id] ally with its
-    counter increment depending on [tlst], and the possibly tile with booster
-    invoked. If a tile is returned, the counter of the ally is reset to 0 *)
+val update_content_list :
+  ingame_content list ->
+  tile list ->
+  ingame_content list * (element * booster) list
+(** [update_content_list ingame_contents id tlst] returns [ingame_contents] with
+    every counter decrement depending on [tlst], and the possibly tile with
+    booster invoked. If a tile is returned, the counter of the ally is reset to
+    0 *)
 
-val get_damage_ally_caused :
-  ally_ingame -> tile list -> element -> element option -> int
-(** [get_damage_ally_caused ally tlst element_opt] returns the total damage the
-    ally can do on the possibly element [element_opt] of the enemy attacked,
-    with destroyed tiles [tlst] *)
+val get_damages_caused :
+  ingame_content -> tile list -> element -> element option -> int
+(** [get_damages_caused ingame_content tlst element element_opt] returns the
+    total damage the ally can do on the possibly elements [element] and
+    [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
 
-val get_damage_allies_caused :
-  allies_ingame -> tile list -> element -> element option -> int
-(** [get_damage_ally_caused_of allies id tlst element_opt] returns the total
-    damage the ally [id] of [allies] on the possibly element [element_opt] of
-    the enemy attacked, with destroyed tiles [tlst] *)
+val get_damages_caused_of_list :
+  ingame_content list -> tile list -> element -> element option -> int
+(** [get_damages_caused_of_list ingame_contents id tlst element element_opt]
+    returns the total damage all allies do on the possibly elements [element]
+    and [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
