@@ -1,5 +1,4 @@
 open Board
-open Goal
 open Stack
 open Coordinate
 open Player
@@ -10,7 +9,7 @@ type state = Lost | Won | Ingame
 type game_content = {
   board : board;
   enemies : Enemy.t list;
-  goals : goal list;
+  goals : Goals.t;
   nb_moves : int;
 }
 
@@ -28,7 +27,7 @@ let pp_game_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
-        pp_board board Enemy.pp_list enemies pp_goals goals nb_moves
+        pp_board board Enemy.pp_list enemies Goals.pretty_print goals nb_moves
 
 let pp_game_profile formatter = function
   | { id; name; content } ->
@@ -67,7 +66,7 @@ let decrease_nb_moves game =
   }
 
 let has_lost game = game.content.nb_moves <= 0
-let has_won game = is_every_goals_finished game.content.goals
+let has_won game = Goals.is_all_finished game.content.goals
 
 let get_game_state game =
   if has_won game then Won else if has_lost game then Lost else Ingame
@@ -118,11 +117,13 @@ let update_game game =
         new_board boosts
     in
     let damages = get_damages_caused game.player tiles game.content.enemies in
-    let new_enemy, new_enemies = Enemy.update_list game.content.enemies damages in
+    let new_enemy, new_enemies =
+      Enemy.update_list game.content.enemies damages
+    in
     let new_enemy =
       match new_enemy with Some enemy -> [ enemy ] | None -> []
     in
-    let new_goals = progress_goals game.content.goals cases new_enemy in
+    let new_goals = Goals.progress game.content.goals cases new_enemy in
     let new_content =
       {
         board = new_board;

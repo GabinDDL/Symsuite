@@ -1,6 +1,5 @@
 open Raylib
 open Models.Element
-open Models.Goal
 open Models.Game
 open Models.Board
 open Models.Player
@@ -96,7 +95,9 @@ let run =
 
   (* aleatoire pour le teste *)
   let board = init_board 1 (init_dimension grid_size grid_size) in
-  let goals = [ ElementGoal (Fire, 2); DestructibleGoal 3 ] in
+  let goals =
+    Models.Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
+  in
   let nb_moves = 8 in
   let enemy1 = Models.Enemy.init "miaou" Boss Leaf None 30 in
   let game_content = init_game_content board [ enemy1 ] goals nb_moves in
