@@ -8,8 +8,6 @@ open Collectibles
     - [Multiple] witch attack multiple enemies at once, but with less damage *)
 type category = Brute | Multiple
 
-type stat
-
 type profile
 (** Type used to represents ally profile with its [name], its [category], its
     [level], its [element], its base [stat], its [booster] it can invoked and
