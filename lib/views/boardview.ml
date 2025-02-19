@@ -53,9 +53,7 @@ let draw (bv : boardview) board lst_coord textures =
       let is_highlight = List.mem { x = row; y = col } lst_coord in
       (*draw the case*)
       try
-        let case =
-          Result.get_ok (get_case_of_board board { x = row; y = col })
-        in
+        let case = Result.get_ok (get_case board { x = row; y = col }) in
         Caseview.draw case x_pos y_pos cell_width cell_height is_highlight
           textures
       with _ -> ()

@@ -6,6 +6,26 @@ open Booster
 
 type dimension = { width : int; height : int }
 
+type t = {
+  contents : case array array;
+  dim : dimension;
+  barriers : ((coordinate * coordinate) * obstacle) list;
+}
+
+(* Pretty printers *)
+
+let pp_dim fmt dim = Format.fprintf fmt "Dim : %d / %d\n" dim.width dim.height
+
+let pretty_print fmt b =
+  (* TODO barriers *)
+  let pp_line fmt a =
+    Array.iter (fun e -> Format.fprintf fmt "%a " pp_case e) a
+  in
+  Format.fprintf fmt "Board :\n%aContents :\n" pp_dim b.dim;
+  Array.iter (fun e -> Format.fprintf fmt "%a\n" pp_line e) b.contents
+
+(* Init functions *)
+
 let min_width = 5
 let min_height = 5
 let max_width = 30
@@ -17,13 +37,7 @@ let init_dimension w h =
     height = max (min h max_height) min_height;
   }
 
-type board = {
-  contents : case array array;
-  dim : dimension;
-  barriers : ((coordinate * coordinate) * obstacle) list;
-}
-
-let init_board _ dim =
+let init _ dim =
   let a =
     Array.init dim.height (fun i ->
         if i = dim.height / 2 then
@@ -35,28 +49,28 @@ let init_board _ dim =
   in
   { contents = a; dim; barriers = [] }
 
-let is_not_in_board b coord =
+(* Getters functions *)
+
+let is_not_inside b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
   || coord.y >= b.dim.height
 
 let get_barriers b = b.barriers
+let get_dimension board = board.dim
 
-let get_case_of_board b coord =
-  if is_not_in_board b coord then
+let get_case b coord =
+  if is_not_inside b coord then
     Result.error "The given coordinates are not in the board"
   else Result.ok b.contents.(coord.y).(coord.x)
 
-let get_cases_of_board b coords =
+let get_cases b coords =
   List.fold_left
     (fun acc coord ->
       Result.fold
         ~ok:(fun e -> (e, coord) :: acc)
         ~error:(fun _ -> acc)
-        (get_case_of_board b coord))
+        (get_case b coord))
     [] coords
-
-let is_neighbors_coord coord1 coord2 =
-  abs (coord2.y - coord1.y) <= 1 && abs (coord2.x - coord1.x) <= 1
 
 let get_neighbours_coords coord =
   [
@@ -78,6 +92,11 @@ let get_strict_neighbours_coord coord =
     { coord with y = coord.y + 1 };
   ]
 
+(* Board functions *)
+
+let is_neighbors_coord coord1 coord2 =
+  abs (coord2.y - coord1.y) <= 1 && abs (coord2.x - coord1.x) <= 1
+
 let has_no_duplicates lst =
   let rec aux seen = function
     | [] -> true
@@ -86,7 +105,7 @@ let has_no_duplicates lst =
   aux [] lst
 
 let is_correct_move b coords =
-  let cases = get_cases_of_board b coords in
+  let cases = get_cases b coords in
   if List.length cases <> List.length coords || not (has_no_duplicates coords)
   then false
   else
@@ -107,22 +126,20 @@ let is_correct_move b coords =
     aux cases
 
 let get_possible_moves b coord =
-  if is_not_in_board b coord then
+  if is_not_inside b coord then
     Result.error "Then given coordinates are not in the board"
   else
     let error_case_result =
       Result.error "The case selected is an invalid move"
     in
-    match get_case_of_board b coord with
+    match get_case b coord with
     | Error _ as res -> res
     | Ok case ->
         let t = get_tile case in
         if Result.is_error t then error_case_result
         else
           let element = (Result.get_ok t).element in
-          let possibles_cases =
-            get_cases_of_board b (get_neighbours_coords coord)
-          in
+          let possibles_cases = get_cases b (get_neighbours_coords coord) in
           Result.ok
             (List.filter_map
                (fun (case, coord) ->
@@ -138,7 +155,7 @@ let update_square_zone f b coord =
   let rec aux acc = function
     | [] -> acc
     | c :: tl -> (
-        if is_not_in_board b c then aux acc tl
+        if is_not_inside b c then aux acc tl
         else
           match f b c with
           | None -> aux acc tl
@@ -225,11 +242,11 @@ let update_zone f b coord = function
   | Cross -> update_cross_zone f b coord
   | Square -> update_square_zone f b coord
 
-let update_board_with_booster b coord = function
+let update_with_booster b coord = function
   | Explosion z -> update_zone update_explosion b coord z
   | Transform (z, e) -> update_zone (update_transform e) b coord z
 
-let update_board_with_coord b coord =
+let update_with_coord b coord =
   match b.contents.(coord.y).(coord.x) with
   | Tile { element = _; boost = None } as t ->
       b.contents.(coord.y).(coord.x) <- Empty;
@@ -237,7 +254,7 @@ let update_board_with_coord b coord =
       let obstacles =
         List.fold_left
           (fun acc e ->
-            if is_not_in_board b e then acc
+            if is_not_inside b e then acc
             else
               match update_obstacle_after_hit b e b.contents.(e.y).(e.x) with
               | None -> acc
@@ -246,44 +263,44 @@ let update_board_with_coord b coord =
       in
       (t, coord) :: obstacles
   | Tile { element = _; boost = Some boost } ->
-      update_board_with_booster b coord boost
+      update_with_booster b coord boost
   | _ -> []
 
-let update_board b coords =
-  (b, List.fold_left (fun acc c -> update_board_with_coord b c @ acc) [] coords)
+let update b coords =
+  (b, List.fold_left (fun acc c -> update_with_coord b c @ acc) [] coords)
 
-let rec fill_up_board b c =
+let rec fill_up b c =
   if c.y = 0 then b.contents.(c.y).(c.x) <- generate_random_element_case ()
   else
     let try_to_fill_with cf =
       match b.contents.(cf.y).(cf.x) with
       | Tile _ as t ->
           b.contents.(c.y).(c.x) <- t;
-          fill_up_board b { x = cf.x; y = cf.y };
+          fill_up b { x = cf.x; y = cf.y };
           true
       | Empty ->
           b.contents.(c.y).(c.x) <- generate_random_element_case ();
-          fill_up_board b { x = cf.x; y = cf.y };
+          fill_up b { x = cf.x; y = cf.y };
           true
       | _ -> false
     in
     if not (try_to_fill_with { x = c.x; y = c.y - 1 }) then
       let cf = { x = c.x - 1; y = c.y - 1 } in
-      if is_not_in_board b cf || not (try_to_fill_with cf) then
+      if is_not_inside b cf || not (try_to_fill_with cf) then
         let cf = { x = c.x + 1; y = c.y - 1 } in
-        if is_not_in_board b cf || not (try_to_fill_with cf) then
+        if is_not_inside b cf || not (try_to_fill_with cf) then
           b.contents.(c.y).(c.x) <- generate_random_element_case ()
 
 let contain_empty_upside b c =
   if c.y = 0 then false else b.contents.(c.y - 1).(c.x) = Empty
 
-let fill_board_by_step b clst =
+let fill_by_step b clst =
   let rec aux acc = function
     | [] -> (b, List.rev acc)
     | hd :: tl ->
         if contain_empty_upside b hd then aux (hd :: acc) tl
         else (
-          fill_up_board b hd;
+          fill_up b hd;
           aux acc tl)
   in
   aux [] clst
@@ -303,15 +320,3 @@ let add_booster b e boost =
       | _ -> aux (x + 1) y
   in
   aux 0 0
-
-let pp_dim fmt dim = Format.fprintf fmt "Dim : %d / %d\n" dim.width dim.height
-
-let pp_board fmt b =
-  (* TODO barriers *)
-  let pp_line fmt a =
-    Array.iter (fun e -> Format.fprintf fmt "%a " pp_case e) a
-  in
-  Format.fprintf fmt "Board :\n%aContents :\n" pp_dim b.dim;
-  Array.iter (fun e -> Format.fprintf fmt "%a\n" pp_line e) b.contents
-
-let get_dimension board = board.dim

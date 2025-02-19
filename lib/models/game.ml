@@ -1,4 +1,3 @@
-open Board
 open Stack
 open Coordinate
 open Case
@@ -6,7 +5,7 @@ open Case
 type state = Lost | Won | Ingame
 
 type game_content = {
-  board : board;
+  board : Board.t;
   enemies : Enemy.t list;
   goals : Goals.t;
   nb_moves : int;
@@ -26,7 +25,8 @@ let pp_game_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
-        pp_board board Enemy.pp_list enemies Goals.pretty_print goals nb_moves
+        Board.pretty_print board Enemy.pp_list enemies Goals.pretty_print goals
+        nb_moves
 
 let pp_game_profile formatter = function
   | { id; name; content } ->
@@ -80,7 +80,7 @@ let update_coordinate_stack coordinate game =
           Stack.truncate coordinate game.coordinate_stack
         else Stack.push coordinate game.coordinate_stack
   in
-  if is_correct_move game.content.board new_coodinate_stack then
+  if Board.is_correct_move game.content.board new_coodinate_stack then
     {
       content = game.content;
       player = game.player;
@@ -93,7 +93,7 @@ let update_game game =
     ({ game with coordinate_stack = [] }, [])
   else
     let new_board, cases_and_coords =
-      update_board game.content.board game.coordinate_stack
+      Board.update game.content.board game.coordinate_stack
     in
     let cases, coords =
       List.fold_left
@@ -112,10 +112,12 @@ let update_game game =
     let new_player, boosts = Player.update_content game.player tiles in
     let new_board =
       List.fold_left
-        (fun acc (element, boost) -> add_booster acc element boost)
+        (fun acc (element, boost) -> Board.add_booster acc element boost)
         new_board boosts
     in
-    let damages = Player.get_damages_caused game.player tiles game.content.enemies in
+    let damages =
+      Player.get_damages_caused game.player tiles game.content.enemies
+    in
     let new_enemy, new_enemies =
       Enemy.update_list game.content.enemies damages
     in
@@ -135,7 +137,7 @@ let update_game game =
       coords )
 
 let fill_game_board game coords =
-  let b, coords = fill_board_by_step game.content.board coords in
+  let b, coords = Board.fill_by_step game.content.board coords in
   ({ game with content = { game.content with board = b } }, coords)
 
 let get_goals g = g.content.goals

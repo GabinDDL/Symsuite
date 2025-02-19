@@ -1,7 +1,6 @@
 open Raylib
 open Models.Element
 open Models.Game
-open Models.Board
 open Views
 
 type gamecontroller = { game : game; view : Gameview.gameview }
@@ -93,7 +92,9 @@ let run =
   in
 
   (* aleatoire pour le teste *)
-  let board = init_board 1 (init_dimension grid_size grid_size) in
+  let board =
+    Models.Board.init 1 (Models.Board.init_dimension grid_size grid_size)
+  in
   let goals =
     Models.Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
   in

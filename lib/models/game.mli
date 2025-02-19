@@ -1,11 +1,10 @@
-open Board
 open Stack
 open Coordinate
 
 type state = Lost | Won | Ingame
 
 type game_content = {
-  board : board;
+  board : Board.t;
   enemies : Enemy.t list;
   goals : Goals.t;
   nb_moves : int;
@@ -33,7 +32,8 @@ val pp_game : Format.formatter -> game -> unit
 
 (* Init functions *)
 
-val init_game_content : board -> Enemy.t list -> Goals.t -> int -> game_content
+val init_game_content :
+  Board.t -> Enemy.t list -> Goals.t -> int -> game_content
 
 val init_game_profile : int -> string -> game_content -> game_profile
 (**[init_game_profile id name content] return a new game_profile initialized
@@ -72,7 +72,7 @@ val fill_game_board : game -> coordinate list -> game * coordinate list
 val get_goals : game -> Goals.t
 (** [get_goals game] return the goals list of the [game] *)
 
-val get_board : game -> board
+val get_board : game -> Board.t
 (** [get_board game ] return the board of the [game] *)
 
 val get_nb_moves : game -> int
