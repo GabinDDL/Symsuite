@@ -2,6 +2,10 @@ open Raylib
 open Models.Obstacle
 open Models.Durability
 
+type t = unit
+
+(* Obstacleview functions *)
+
 let draw obs x_pos y_pos cell_width cell_height textures =
   let durability, texture =
     match obs with

@@ -3,7 +3,7 @@ open Models.Element
 open Models.Game
 open Views
 
-type gamecontroller = { game : game; view : Gameview.gameview }
+type gamecontroller = { game : game; view : Gameview.t }
 
 let init_gamecontroller game gameview = { game; view = gameview }
 
@@ -119,25 +119,22 @@ let run =
   let player_ingame = Models.Player.init_ingame_content player in
   let game = init_game game_content player_ingame in
   let boardview =
-    Boardview.init_boardview grid_pos_x grid_pos_y grid_width grid_height
-      grid_size Color.black
+    Boardview.init grid_pos_x grid_pos_y grid_width grid_height grid_size
+      Color.black
   in
-  let goalsview = Goalsview.init_goalsview 0 30 15 in
-  let nbmovesview = Nbmovesview.init_nbmovesview (screen_width - 200) 100 in
-  let enemiesview = Enemiesview.init_enemiesview 120 150 20 in
-  let alliesview = Alliesview.init_alliesview 30 390 15 in
+  let goalsview = Goalsview.init 0 30 15 in
+  let nbmovesview = Nbmovesview.init (screen_width - 200) 100 in
+  let enemiesview = Enemiesview.init 120 150 20 in
+  let alliesview = Alliesview.init 30 390 15 in
   let button1 =
-    Button.init_button (screen_width - 100) 20 100 60 "#40#Test button"
-      Gameview.Menu
+    Button.init (screen_width - 100) 20 100 60 "#40#Test button" Gameview.Menu
   in
   let button2 =
-    Button.init_button (screen_width - 210) 20 100 60 "#23#Test button2"
-      Gameview.None
+    Button.init (screen_width - 210) 20 100 60 "#23#Test button2" Gameview.None
   in
   let buttons = [ button1; button2 ] in
   let gameview =
-    Gameview.init_gameview screen_width screen_width boardview goalsview
-      nbmovesview enemiesview alliesview buttons
+    Gameview.init boardview goalsview nbmovesview enemiesview alliesview buttons
   in
   let gamecontroller = init_gamecontroller game gameview in
 

@@ -1,7 +1,16 @@
-type nbmovesview = { pos_x : int; pos_y : int }
+type t
 
-val init_nbmovesview : int -> int -> nbmovesview
-(** [init_nbmovesview pos_x pos_y nb_moves] initialized a new nb_movesview  *)
+(* Init functions *)
 
-val draw : nbmovesview -> int -> unit
+val init : int -> int -> t
+(** [init pos_x pos_y] initialized a new nb_movesview *)
+
+(* Getter functions *)
+
+val get_pos_x : t -> int
+val get_pos_y : t -> int
+
+(* Nbmovesview functions *)
+
+val draw : t -> int -> unit
 (** [draw nbmovesview] draw the nbmoves component*)

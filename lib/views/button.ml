@@ -1,33 +1,36 @@
 open Raylib
 open Raygui
 
-type 'a button = {
-  rect : Rectangle.t;
-  text : string;
-  action : 'a;
-  color : Color.t;
-}
+type 'a t = { rect : Rectangle.t; text : string; action : 'a }
 
-let init_button pos_x pos_y width height text action =
+(* Init functions *)
+
+let init pos_x pos_y width height text action =
   {
     rect =
       Rectangle.create (float pos_x) (float pos_y) (float width) (float height);
     text;
     action;
-    color = Color.gray;
   }
 
-let contain (point : Vector2.t) (bv : 'a button) =
+(* Getter functions *)
+
+let get_rect b = b.rect
+let get_text b = b.text
+let get_action b = b.action
+
+(* Button functions *)
+
+let contain (point : Vector2.t) (bv : 'a t) =
   check_collision_point_rec point bv.rect
 
-let draw _ (bv : 'a button) =
+let draw _ (bv : 'a t) =
   if button bv.rect bv.text then
     trace_log (TraceLogLevel.to_int TraceLogLevel.Info) "test raygui "
   else ()
 
-let draw_buttons (bvlst : 'a button list) textures =
-  List.iter (draw textures) bvlst
+let draw_list (bvlst : 'a t list) textures = List.iter (draw textures) bvlst
 
-let trigger_buttons (bvlst : 'a button list) (point : Vector2.t) =
+let trigger_list (bvlst : 'a t list) (point : Vector2.t) =
   let button = List.find (contain point) bvlst in
   button.action

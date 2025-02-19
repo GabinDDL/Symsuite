@@ -1,6 +1,10 @@
 open Raylib
 open Models.Tile
 
+type t = unit
+
+(* Tileview functions *)
+
 let draw { element; _ } x_pos y_pos cell_width cell_height is_highlight textures
     =
   let texture =
