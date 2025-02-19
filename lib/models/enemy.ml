@@ -106,5 +106,4 @@ let update_list enemies dmg =
   | [] -> (None, [])
   | enemy :: t ->
       let new_enemy = get_hurt enemy dmg in
-      if is_dead new_enemy then (None, t)
-      else (Some new_enemy, new_enemy :: t)
+      if is_dead new_enemy then (None, t) else (Some new_enemy, new_enemy :: t)

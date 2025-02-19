@@ -43,5 +43,5 @@ val is_dead : t -> bool
     null *)
 
 val update_list : t list -> int -> t option * t list
-(** [update_list enemies damage] inflict [damage] to the first enemy and
-    return an updated [enemies] *)
+(** [update_list enemies damage] inflict [damage] to the first enemy and return
+    an updated [enemies] *)
