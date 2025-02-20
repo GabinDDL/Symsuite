@@ -8,5 +8,6 @@
   test_element
   test_durability
   test_obstacle
-  test_stack)
+  test_stack
+  test_ally)
  (libraries symsuite alcotest))
