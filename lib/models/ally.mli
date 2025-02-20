@@ -16,6 +16,8 @@ type ingame_content
 (** Type used to represents ally in a game with its profile and the
     [use_counter] to know when it can be used *)
 
+val min_can_use_limit : int
+
 (* Pretty printers *)
 
 val pp_profile : Format.formatter -> profile -> unit
@@ -28,7 +30,7 @@ val pp_ingame_content_list : Format.formatter -> ingame_content list -> unit
 val init_profile : string -> category -> element -> booster -> int -> profile
 (** [init_profile name type element booster can_use_limit] returns a level 1
     ally named [name] with a [type] and an [element] with booster [booster] it
-    could invoke, and its [can_use_limit] *)
+    could invoke, and its [can_use_limit] upper to min_can_use_limit *)
 
 val init_ingame_contents : profile list -> ingame_content list
 (** [init_ingame_contents profiles] returns the ingame_contents initialized and

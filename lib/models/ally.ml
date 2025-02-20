@@ -19,9 +19,10 @@ type profile = {
 
 type ingame_content = { profile : profile; use_counter : int }
 
-(* Pretty printers *)
-
 let max_ally_level = 10
+let min_can_use_limit = 1
+
+(* Pretty printers *)
 
 let pp_category fmt = function
   | Brute -> Format.fprintf fmt "Brute"
@@ -64,7 +65,7 @@ let init_profile name category element booster can_use_limit =
     element;
     stat = init_stat category;
     booster;
-    can_use_limit;
+    can_use_limit = max min_can_use_limit can_use_limit;
   }
 
 let init_ingame_contents profiles =
@@ -157,7 +158,7 @@ let update_content content tlst =
       (* Update the content until the end or the generation of a booster *)
       match tile with
       | None when ally.profile.element = element_tile -> update_counter ally
-      | _ -> (content, tile))
+      | _ -> (ally, tile))
     (content, None) tlst
 
 let update_content_list contents tlst =
