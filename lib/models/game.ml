@@ -1,51 +1,51 @@
 type state = Lost | Won | Ingame
 
-type game_content = {
+type content = {
   board : Board.t;
   enemies : Enemy.t list;
   goals : Goals.t;
   nb_moves : int;
 }
 
-type game_profile = { id : int; name : string; content : game_content }
+type profile = { id : int; name : string; content : content }
 
-type game = {
-  content : game_content;
+type t = {
+  content : content;
   player : Player.ingame_content;
   coordinate_stack : Coordinate.t Stack.t;
 }
 
 (* Pretty printers *)
 
-let pp_game_content fmt = function
+let pp_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
         Board.pretty_print board Enemy.pp_list enemies Goals.pretty_print goals
         nb_moves
 
-let pp_game_profile formatter = function
+let pp_profile formatter = function
   | { id; name; content } ->
       Format.fprintf formatter
         "@[<v>{ id = %d;@ name = \"%s\";@ content = @[%a@] }@]" id name
-        pp_game_content content
+        pp_content content
 
-let pp_game formatter = function
+let pp formatter = function
   | { content; player; coordinate_stack } ->
       Format.fprintf formatter
         "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
          }@]"
-        pp_game_content content Player.pp_ingame_content player
+        pp_content content Player.pp_ingame_content player
         (Stack.pp Coordinate.pp)
         coordinate_stack
 
 (* Init functions *)
-let init_game_content board enemies goals nb_moves =
+let init_content board enemies goals nb_moves =
   { board; enemies; goals; nb_moves }
 
-let init_game_profile id name content = { id; name; content }
+let init_profile id name content = { id; name; content }
 
-let init_game content player_ig =
+let init content player_ig =
   { content; player = player_ig; coordinate_stack = Stack.empty }
 
 (* Game functions *)
@@ -53,7 +53,7 @@ let init_game content player_ig =
 let decrease_nb_moves game =
   {
     content =
-      init_game_content game.content.board game.content.enemies
+      init_content game.content.board game.content.enemies
         game.content.goals
         (game.content.nb_moves - 1);
     player = game.player;
@@ -84,7 +84,7 @@ let update_coordinate_stack coordinate game =
     }
   else game
 
-let update_game game =
+let update game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])
   else
@@ -136,6 +136,9 @@ let update_game game =
 let fill_game_board game coords =
   let b, coords = Board.fill_by_step game.content.board coords in
   ({ game with content = { game.content with board = b } }, coords)
+
+let clear_coordinate_stack game = { game with coordinate_stack = [] }
+
 
 let get_goals g = g.content.goals
 let get_board g = g.content.board

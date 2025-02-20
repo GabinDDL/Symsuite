@@ -1,5 +1,4 @@
 open Raylib
-open Models.Game
 
 type action =
   | UpdateGame
@@ -33,7 +32,7 @@ val init :
 
 (* Gameview functions *)
 
-val draw : t -> game -> Texture.t array -> unit
+val draw : t -> Models.Game.t -> Texture.t array -> unit
 (** [draw game gameview] draw the view of the game *)
 
 val handle_event : t -> action
