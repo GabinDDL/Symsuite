@@ -1,19 +1,15 @@
 open Alcotest
+open Utils.Util_durability
 open Symsuite.Models.Durability
 
-(* Exemples de durabilité pour les tests *)
-let durability_full = init 10 10
-let durability_partial = init 10 5
-let durability_zero = init 10 0
-
-(* Test de `init_durability` *)
+(* Test of `init_durability` *)
 let test_init_durability () =
   let dura = init 15 10 in
   Alcotest.(check int) "Max durability initialized" 15 (get_max_durability dura);
   Alcotest.(check int)
     "Active durability initialized" 10 (get_act_durability dura)
 
-(* Test de `decrease_durability` *)
+(* Test of `decrease_durability` *)
 let test_decrease_durability () =
   let decreased = decrease durability_full in
   Alcotest.(check int)
@@ -27,7 +23,7 @@ let test_decrease_durability () =
     "Active durability stays at zero" 0
     (get_act_durability decreased_zero)
 
-(* Test de `increase_durability` *)
+(* Test of `increase_durability` *)
 let test_increase_durability () =
   let increased = increase durability_partial in
   Alcotest.(check int)
@@ -41,7 +37,7 @@ let test_increase_durability () =
     "Active durability capped at max" 10
     (get_act_durability increased_max)
 
-(* Test de `is_depleted` *)
+(* Test of `is_depleted` *)
 let test_is_depleted () =
   Alcotest.(check bool)
     "Full durability is not depleted" false
@@ -53,7 +49,7 @@ let test_is_depleted () =
     "Zero durability is depleted" true
     (is_depleted durability_zero)
 
-(* Test de `get_max_durability` et `get_act_durability` *)
+(* Test of `get_max_durability` and `get_act_durability` *)
 let test_get_durability () =
   Alcotest.(check int)
     "Max durability retrieved" 10
@@ -68,7 +64,7 @@ let test_get_durability () =
     "Active durability retrieved for partial" 5
     (get_act_durability durability_partial)
 
-(* Suite des tests *)
+(* Tests cases *)
 let () =
   Alcotest.run "Durability Tests"
     [

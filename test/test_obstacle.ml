@@ -1,15 +1,8 @@
 open Alcotest
+open Utils.Util_obstacle
 open Symsuite.Models
 
-(* Exemples d'obstacles pour les tests *)
-let durability_full = Durability.init 10 10
-let durability_partial = Durability.init 10 5
-let durability_zero = Durability.init 10 0
-let breakable_obstacle = Obstacle.Breakable durability_full
-let breakable_obstacle_partial = Obstacle.Breakable durability_partial
-let unbreakable_obstacle = Obstacle.Unbreakable
-
-(* Test de `init_breakable_obstacle` *)
+(* Test of `init_breakable_obstacle` *)
 let test_init_breakable_obstacle () =
   let obs = Obstacle.init_breakable 15 in
   Alcotest.(check int)
@@ -21,7 +14,7 @@ let test_init_breakable_obstacle () =
     (Durability.get_act_durability
        (match obs with Breakable d -> d | _ -> assert false))
 
-(* Test de `decrease_obstacle_durability` *)
+(* Test of `decrease_obstacle_durability` *)
 let test_decrease_obstacle_durability () =
   let decreased = Obstacle.decrease_durability breakable_obstacle in
   Alcotest.(check int)
@@ -40,7 +33,7 @@ let test_decrease_obstacle_durability () =
     (Durability.get_act_durability
        (match decreased_zero with Breakable d -> d | _ -> assert false))
 
-(* Test de `increase_obstacle_durability` *)
+(* Test of `increase_obstacle_durability` *)
 let test_increase_obstacle_durability () =
   let increased = Obstacle.increase_durability breakable_obstacle_partial in
   Alcotest.(check int)
@@ -57,7 +50,7 @@ let test_increase_obstacle_durability () =
     (Durability.get_act_durability
        (match increased_max with Breakable d -> d | _ -> assert false))
 
-(* Test de `is_broken` *)
+(* Test of `is_broken` *)
 let test_is_broken () =
   Alcotest.(check bool)
     "Breakable not broken" false
@@ -69,7 +62,7 @@ let test_is_broken () =
     "Breakable broken" true
     (Obstacle.is_broken (Breakable durability_zero))
 
-(* Test de `is_breakable` *)
+(* Test of `is_breakable` *)
 let test_is_breakable () =
   Alcotest.(check bool)
     "Breakable obstacle" true
@@ -78,7 +71,7 @@ let test_is_breakable () =
     "Unbreakable obstacle" false
     (Obstacle.is_breakable unbreakable_obstacle)
 
-(* Test de `trigger_obstacle` *)
+(* Test of `trigger_obstacle` *)
 let test_trigger_obstacle () =
   let boosted_breakable =
     Obstacle.trigger breakable_obstacle (Explosion Horizontal)
@@ -101,7 +94,7 @@ let test_trigger_obstacle () =
     "Trigger explosion on unbreakable" (Some unbreakable_obstacle)
     boosted_unbreakable
 
-(* Test de `get_durability` *)
+(* Test of `get_durability` *)
 let test_get_durability () =
   Alcotest.(check (option int))
     "Durability of breakable" (Some 10)
@@ -110,7 +103,7 @@ let test_get_durability () =
     "Durability of unbreakable" None
     (Obstacle.get_durability unbreakable_obstacle)
 
-(* Suite des tests *)
+(* Tests cases *)
 let () =
   Alcotest.run "Obstacle Tests"
     [

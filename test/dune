@@ -1,6 +1,7 @@
+(include_subdirs qualified)
+
 (tests
  (names
-  test
   test_case
   test_tile
   test_booster

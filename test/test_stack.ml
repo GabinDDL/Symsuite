@@ -1,15 +1,8 @@
 open Alcotest
+open Utils.Util_stack
 open Symsuite.Models
 
-(* Cas de test : exemples fictifs *)
-let example_coord_stack =
-  let st = Stack.empty in
-  let st = Stack.push Coordinate.{ x = 1; y = 2 } st in
-  let st = Stack.push Coordinate.{ x = 2; y = 1 } st in
-  Stack.push Coordinate.{ x = 10; y = 20 } st
-
-let example_empty_stack = Stack.empty
-
+(* Test of `is_empty` *)
 let test_is_empty () =
   Alcotest.(check bool)
     "Stack.is_empty" true
@@ -18,6 +11,7 @@ let test_is_empty () =
     "Stack.is_empty" false
     (Stack.is_empty example_coord_stack)
 
+(* Test of `is_in` *)
 let test_is_in () =
   Alcotest.(check bool)
     "Stack.is_in" true
@@ -26,6 +20,7 @@ let test_is_in () =
     "Stack.is_in" false
     (Stack.is_in Coordinate.{ x = 27; y = 2 } example_coord_stack)
 
+(* Test of `truncate` *)
 let test_truncate () =
   Alcotest.(check (of_pp (Stack.pp Coordinate.pp)))
     "Stack.truncate" Stack.empty
@@ -38,7 +33,7 @@ let test_truncate () =
     (snd (Stack.pop (snd (Stack.pop example_coord_stack))))
     (Stack.truncate Coordinate.{ x = 2; y = 1 } example_coord_stack)
 
-(* Suite des tests *)
+(* Tests cases *)
 let () =
   Alcotest.run "Stack Tests"
     [
