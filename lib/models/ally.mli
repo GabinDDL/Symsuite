@@ -1,7 +1,3 @@
-open Element
-open Tile
-open Booster
-
 (** Type used to represents different category of ally :
     - [Brut] which attack a single enemy but with a more powerful attack
     - [Multiple] witch attack multiple enemies at once, but with less damage *)
@@ -27,7 +23,8 @@ val pp_ingame_content_list : Format.formatter -> ingame_content list -> unit
 
 (* Init functions *)
 
-val init_profile : string -> category -> element -> booster -> int -> profile
+val init_profile :
+  string -> category -> Element.t -> Booster.t -> int -> profile
 (** [init_profile name type element booster can_use_limit] returns a level 1
     ally named [name] with a [type] and an [element] with booster [booster] it
     could invoke, and its [can_use_limit] upper to min_can_use_limit *)
@@ -41,8 +38,8 @@ val init_ingame_contents : profile list -> ingame_content list
 val get_name : profile -> string
 val get_category : profile -> category
 val get_level : profile -> int
-val get_element : profile -> element
-val get_booster : profile -> booster
+val get_element : profile -> Element.t
+val get_booster : profile -> Booster.t
 val get_can_use_limit : profile -> int
 val get_profile : ingame_content -> profile
 val get_use_counter : ingame_content -> int
@@ -74,7 +71,9 @@ val increase_level_of :
     if the number of collectibles is sufficient *)
 
 val update_content :
-  ingame_content -> tile list -> ingame_content * (element * booster) option
+  ingame_content ->
+  Tile.t list ->
+  ingame_content * (Element.t * Booster.t) option
 (** [update_content ingame_content tlst] returns [ingame_content] with its use
     counter decrement depending on the tile list, the possibly tile with booster
     invoked. If a tile is returned, the counter of [ally] is reset to
@@ -82,21 +81,21 @@ val update_content :
 
 val update_content_list :
   ingame_content list ->
-  tile list ->
-  ingame_content list * (element * booster) list
+  Tile.t list ->
+  ingame_content list * (Element.t * Booster.t) list
 (** [update_content_list ingame_contents id tlst] returns [ingame_contents] with
     every counter decrement depending on [tlst], and the possibly tile with
     booster invoked. If a tile is returned, the counter of the ally is reset to
     0 *)
 
 val get_damages_caused :
-  ingame_content -> tile list -> element -> element option -> int
+  ingame_content -> Tile.t list -> Element.t -> Element.t option -> int
 (** [get_damages_caused ingame_content tlst element element_opt] returns the
     total damage the ally can do on the possibly elements [element] and
     [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
 
 val get_damages_caused_of_list :
-  ingame_content list -> tile list -> element -> element option -> int
+  ingame_content list -> Tile.t list -> Element.t -> Element.t option -> int
 (** [get_damages_caused_of_list ingame_contents id tlst element element_opt]
     returns the total damage all allies do on the possibly elements [element]
     and [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)

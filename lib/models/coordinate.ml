@@ -1,17 +1,16 @@
-type coordinate = { x : int; y : int }
+type t = { x : int; y : int }
 
 (* To string *)
 
-let to_string_coordinate = function { x; y } -> Printf.sprintf "(%d,%d)" x y
+let to_string = function { x; y } -> Printf.sprintf "(%d,%d)" x y
 
 (* Pretty printer *)
 
-let pp_coordinate fmt coord =
-  Format.fprintf fmt "%s" (to_string_coordinate coord)
+let pp fmt coord = Format.fprintf fmt "%s" (to_string coord)
 
 (* Init function *)
 
-let init_coordinate x y = { x; y }
+let init x y = { x; y }
 
 (* Coordinate functions *)
 

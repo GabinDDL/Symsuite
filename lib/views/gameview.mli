@@ -1,10 +1,9 @@
 open Raylib
-open Models.Coordinate
 open Models.Game
 
 type action =
   | UpdateGame
-  | UpdateCoordinateStack of coordinate
+  | UpdateCoordinateStack of Models.Coordinate.t
   | Menu
   | None
       (** type used to connect the view and the controller

@@ -1,30 +1,30 @@
-type durability = { max_durability : int; act_durability : int }
+type t = { max_durability : int; act_durability : int }
 
 (* To string *)
 
-let to_string_durability = function
+let to_string = function
   | { max_durability; act_durability } ->
       Printf.sprintf "%d/%d" max_durability act_durability
 
 (* Pretty printer *)
 
-let pp_durability fmt dura = Format.fprintf fmt "%s" (to_string_durability dura)
+let pp fmt dura = Format.fprintf fmt "%s" (to_string dura)
 
 (* Durability functions *)
 
-let init_durability max_dura act_dura =
+let init max_dura act_dura =
   let max_dura = max max_dura 1 in
   let act_dura = max 0 act_dura in
   let act_dura = min max_dura act_dura in
   { max_durability = max_dura; act_durability = act_dura }
 
-let decrease_durability durability =
+let decrease durability =
   {
     max_durability = durability.max_durability;
     act_durability = max 0 (durability.act_durability - 1);
   }
 
-let increase_durability durability =
+let increase durability =
   {
     max_durability = durability.max_durability;
     act_durability =

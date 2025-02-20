@@ -1,5 +1,4 @@
 open Raylib
-open Models.Coordinate
 
 type t = {
   pos_x : int;
@@ -65,11 +64,11 @@ let draw (bv : t) board lst_coord textures =
     for row = 0 to bv.grid_size - 1 do
       let x_pos = (row * cell_width) + bv.pos_x in
       let y_pos = (col * cell_height) + bv.pos_y in
-      let is_highlight = List.mem { x = row; y = col } lst_coord in
+      let is_highlight = List.mem Models.Coordinate.{ x = row; y = col } lst_coord in
       (*draw the case*)
       try
         let case =
-          Result.get_ok (Models.Board.get_case board { x = row; y = col })
+          Result.get_ok (Models.Board.get_case board Models.Coordinate.{ x = row; y = col })
         in
         Caseview.draw case x_pos y_pos cell_width cell_height is_highlight
           textures

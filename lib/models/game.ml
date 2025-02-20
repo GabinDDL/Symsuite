@@ -1,7 +1,3 @@
-open Stack
-open Coordinate
-open Case
-
 type state = Lost | Won | Ingame
 
 type game_content = {
@@ -16,7 +12,7 @@ type game_profile = { id : int; name : string; content : game_content }
 type game = {
   content : game_content;
   player : Player.ingame_content;
-  coordinate_stack : coordinate Stack.t;
+  coordinate_stack : Coordinate.t Stack.t;
 }
 
 (* Pretty printers *)
@@ -40,7 +36,7 @@ let pp_game formatter = function
         "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
          }@]"
         pp_game_content content Player.pp_ingame_content player
-        (Stack.pp_stack pp_coordinate)
+        (Stack.pp Coordinate.pp)
         coordinate_stack
 
 (* Init functions *)
@@ -74,7 +70,7 @@ let update_coordinate_stack coordinate game =
   let new_coodinate_stack =
     let hd = Stack.peek game.coordinate_stack in
     match hd with
-    | Some el when equal el coordinate -> game.coordinate_stack
+    | Some el when Coordinate.equal el coordinate -> game.coordinate_stack
     | _ ->
         if Stack.is_in coordinate game.coordinate_stack then
           Stack.truncate coordinate game.coordinate_stack
@@ -103,12 +99,12 @@ let update_game game =
     let coords =
       List.sort
         (fun c1 c2 ->
-          if c1.y < c2.y then 1
-          else if c1.y > c2.y then -1
-          else Int.compare c1.x c2.x)
+          if c1.Coordinate.y < c2.Coordinate.y then 1
+          else if c1.Coordinate.y > c2.Coordinate.y then -1
+          else Int.compare c1.Coordinate.x c2.Coordinate.x)
         coords
     in
-    let tiles, _ = split_cases cases in
+    let tiles, _ = Case.split_cases cases in
     let new_player, boosts = Player.update_content game.player tiles in
 
     let new_board =

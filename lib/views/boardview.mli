@@ -1,5 +1,4 @@
 open Raylib
-open Models.Coordinate
 
 type t
 (** Type with
@@ -26,7 +25,7 @@ val get_color_grid : t -> Color.t
 
 (* Boardview functions *)
 
-val draw : t -> Models.Board.t -> coordinate list -> Texture.t array -> unit
+val draw : t -> Models.Board.t -> Models.Coordinate.t list -> Texture.t array -> unit
 (** [draw boardview textures] draw the board , with [textures] an array of
     Texture.t *)
 

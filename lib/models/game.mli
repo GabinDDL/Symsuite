@@ -1,6 +1,3 @@
-open Stack
-open Coordinate
-
 type state = Lost | Won | Ingame
 
 type game_content = {
@@ -18,7 +15,7 @@ type game_profile = { id : int; name : string; content : game_content }
 type game = {
   content : game_content;
   player : Player.ingame_content;
-  coordinate_stack : coordinate Stack.t;
+  coordinate_stack : Coordinate.t Stack.t;
 }
 (** Type used to represente the game , it contain [content] the content of the
     game, [player], [coordinate_stack] the stack of coordinate the player wants
@@ -57,15 +54,15 @@ val has_won : game -> bool
 val get_game_state : game -> state
 (** [get_game_state game ] return the [state] of the game *)
 
-val update_coordinate_stack : coordinate -> game -> game
+val update_coordinate_stack : Coordinate.t -> game -> game
 (** [update_coordinate_stack coord game ] return a new game where the
     coordinate_stack is updated according to [coord] *)
 
-val update_game : game -> game * coordinate list
+val update_game : game -> game * Coordinate.t list
 (** [update_game game coords] return a updated [game] and the list of destructed
     cases coordinate sorted by y axe *)
 
-val fill_game_board : game -> coordinate list -> game * coordinate list
+val fill_game_board : game -> Coordinate.t list -> game * Coordinate.t list
 (** [fill_game_board g coords] fill the first line of coordinate of the game
     board, and returns the game with the rest of coordinates *)
 
@@ -78,7 +75,7 @@ val get_board : game -> Board.t
 val get_nb_moves : game -> int
 (** [get_nb_moves game] return the number of moves left of the [game] *)
 
-val get_coordinate_stack : game -> coordinate Stack.t
+val get_coordinate_stack : game -> Coordinate.t Stack.t
 (** [get_coordinate_stack game] return the coordiante_stack of the [game] *)
 
 val get_enemies : game -> Enemy.t list

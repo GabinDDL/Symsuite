@@ -1,5 +1,4 @@
 open Raylib
-open Models.Element
 open Models.Game
 open Views
 

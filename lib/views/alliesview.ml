@@ -1,4 +1,3 @@
-open Models.Element
 open Raylib
 
 type t = { pos_x : int; pos_y : int; scale : int }
@@ -20,7 +19,7 @@ let draw_ally ally_ingame x_pos y_pos scale =
   draw_text
     (Format.asprintf "name: %s \ntype: %a\nCounter: %d"
        (Models.Ally.get_name profile)
-       pp_element
+       Models.Element.pp
        (Models.Ally.get_element profile)
        (Models.Ally.get_use_counter ally_ingame))
     x_pos y_pos scale Color.white

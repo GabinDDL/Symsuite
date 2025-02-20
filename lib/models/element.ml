@@ -1,8 +1,8 @@
-type element = Neutral | Water | Fire | Leaf | Light | Dark
+type t = Neutral | Water | Fire | Leaf | Light | Dark
 
 (* To string *)
 
-let to_string_element = function
+let to_string = function
   | Neutral -> "Neutral"
   | Water -> "Water"
   | Fire -> "Fire"
@@ -12,7 +12,7 @@ let to_string_element = function
 
 (* Pretty printer *)
 
-let pp_element fmt elt = Format.fprintf fmt "%s" (to_string_element elt)
+let pp fmt elt = Format.fprintf fmt "%s" (to_string elt)
 
 (* Element functions *)
 
