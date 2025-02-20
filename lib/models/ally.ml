@@ -88,29 +88,29 @@ let get_use_counter c = c.use_counter
 let get_copper_coins_needed_to_level_up level = 5 * level
 let get_silver_coins_needed_to_level_up level = level
 
-let can_increase_level profile collectibles =
-  match profile with
-  | { level; _ } ->
-      if level > max_ally_level then false
-      else
-        Collectibles.get_copper_coins_number collectibles
-        >= get_copper_coins_needed_to_level_up level
-        && Collectibles.get_silver_coins_number collectibles
-           >= get_silver_coins_needed_to_level_up level
-
-let can_increase_level_of profiles id collectibles =
-  if id < 0 then Result.error "Invalid argument"
+let can_increase_level collectibles profile =
+  if profile.level > max_ally_level then false
   else
-    let rec aux i = function
-      | [] -> Result.error "List too short"
-      | hd :: tl ->
-          if i = 0 then Result.ok (can_increase_level hd collectibles)
-          else aux (i - 1) tl
-    in
-    aux id profiles
+    (* Check if collectibles contains the good amount of coins *)
+    Collectibles.get_copper_coins_number collectibles
+    >= get_copper_coins_needed_to_level_up profile.level
+    && Collectibles.get_silver_coins_number collectibles
+       >= get_silver_coins_needed_to_level_up profile.level
 
-let increase_level profile collectibles =
-  if can_increase_level profile collectibles then
+let get_applied_ith i f lst =
+  let rec aux i = function
+    | [] -> Result.error "List too short"
+    | hd :: tl -> if i = 0 then Result.ok (f hd) else aux (i - 1) tl
+  in
+  if i < 0 then Result.error "Invalid argument" else aux i lst
+
+let can_increase_level_of id collectibles profiles =
+  get_applied_ith id (can_increase_level collectibles) profiles
+
+let increase_level collectibles profile =
+  if can_increase_level collectibles profile then
+    (* Returns the profile with level incremented and collectibles
+       with coins used *)
     ( { profile with level = profile.level + 1 },
       Collectibles.decrease_copper_coins
         (Collectibles.decrease_silver_coins collectibles
@@ -118,35 +118,46 @@ let increase_level profile collectibles =
         profile.level )
   else (profile, collectibles)
 
-let increase_level_of profiles id collectibles =
-  if id < 0 then Result.error "Invalid argument"
-  else
-    let rec aux i = function
-      | [] -> Result.error "List too short"
-      | hd :: tl ->
-          if i = 0 then
-            let hd, collectibles = increase_level hd collectibles in
-            Result.ok (hd :: tl, collectibles)
-          else
-            Result.bind
-              (aux (i - 1) tl)
-              (fun (tl, collectibles) -> Result.ok (hd :: tl, collectibles))
-    in
-    aux id profiles
+let apply_ith_and_get_result i f lst =
+  (* Search the ith element and return the list with the new ith element and result of function *)
+  let rec aux i = function
+    | [] -> Result.error "List too short"
+    | hd :: tl ->
+        if i = 0 then
+          let hd, res = f hd in
+          Result.ok (hd :: tl, res)
+        else
+          Result.bind
+            (aux (i - 1) tl)
+            (fun (tl, res) -> Result.ok (hd :: tl, res))
+  in
+  if i < 0 then Result.error "Invalid argument" else aux i lst
+
+let increase_level_of id collectibles profiles =
+  apply_ith_and_get_result id (increase_level collectibles) profiles
+
+let is_use_counter_null content = content.use_counter = 0
+
+let reinitialize_use_counter content =
+  { content with use_counter = content.profile.can_use_limit }
+
+let decrement_use_counter content =
+  { content with use_counter = max (content.use_counter - 1) 0 }
+
+let update_counter content =
+  let new_content = decrement_use_counter content in
+  if is_use_counter_null new_content then
+    ( reinitialize_use_counter new_content,
+      Some (content.profile.element, content.profile.booster) )
+  else (new_content, None)
 
 let update_content content tlst =
   List.fold_left
-    (fun ( { profile = { element = element_ally; booster; _ }; use_counter },
-           tile ) { element = element_tile; boost = _ } ->
-      if (not (Option.is_some tile)) && element_ally = element_tile then
-        let new_content =
-          { content with use_counter = max (use_counter - 1) 0 }
-        in
-        if new_content.use_counter = 0 then
-          ( { content with use_counter = content.profile.can_use_limit },
-            Some (element_ally, booster) )
-        else (new_content, None)
-      else (content, tile))
+    (fun (ally, tile) { element = element_tile; boost = _ } ->
+      (* Update the content until the end or the generation of a booster *)
+      match tile with
+      | None when ally.profile.element = element_tile -> update_counter ally
+      | _ -> (content, tile))
     (content, None) tlst
 
 let update_content_list contents tlst =
@@ -154,20 +165,23 @@ let update_content_list contents tlst =
     List.fold_left
       (fun (als, bls) al ->
         let al, b_opt = update_content al tlst in
-        match b_opt with
-        | None -> (al :: als, bls)
-        | Some b -> (al :: als, b :: bls))
+        (* Get allies updated and every boosts possibly generated *)
+        Option.fold
+          ~none:(al :: als, bls)
+          ~some:(fun b -> (al :: als, b :: bls))
+          b_opt)
       ([], []) contents
   in
   (List.rev als, tls)
 
+let count_same_element_of_tiles element tlst =
+  List.fold_left
+    (fun acc { element = element_tile; boost = _ } ->
+      if element = element_tile then acc + 1 else acc)
+    0 tlst
+
 let get_damages_caused content tlst el el_opt =
-  let c =
-    List.fold_left
-      (fun acc { element; boost = _ } ->
-        if content.profile.element = element then acc + 1 else acc)
-      0 tlst
-  in
+  let c = count_same_element_of_tiles content.profile.element tlst in
   let a, b =
     get_effectiveness_multiplicator content.profile.element el el_opt
   in

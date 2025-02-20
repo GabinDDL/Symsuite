@@ -38,6 +38,7 @@ let init_dimension w h =
   }
 
 let init _ dim =
+  (* TODO Parser for level *)
   let a =
     Array.init dim.height (fun i ->
         if i = dim.height / 2 then
@@ -104,51 +105,56 @@ let has_no_duplicates lst =
   in
   aux [] lst
 
+let is_good_coords_of_move cases coords =
+  not (List.length cases <> List.length coords || not (has_no_duplicates coords))
+
 let is_correct_move b coords =
+  let rec check_cases_sequence = function
+    | [] -> true
+    | (hd_case, _) :: [] ->
+        is_tile hd_case (* If there is juste a case, check if its a tile *)
+    | (hd1_case, hd1_coord) :: (hd2_case, hd2_coord) :: tl2 ->
+        if
+          (* Check if there are tiles *)
+          (not (is_tile hd2_case))
+          || (not (is_tile hd1_case))
+          (* Check there are neighbors *)
+          || not (is_neighbors_coord hd1_coord hd2_coord)
+        then false
+        else (* Get tiles *)
+          let element1 = (Result.get_ok (get_tile hd1_case)).element in
+          let element2 = (Result.get_ok (get_tile hd2_case)).element in
+          (* Check if they have the same element *)
+          element1 = element2
+          (* Continue to check the sequence *)
+          && check_cases_sequence ((hd2_case, hd2_coord) :: tl2)
+  in
   let cases = get_cases b coords in
-  if List.length cases <> List.length coords || not (has_no_duplicates coords)
-  then false
-  else
-    let rec aux = function
-      | [] -> true
-      | (hd_case, _) :: [] -> is_tile hd_case
-      | (hd_case, hd_coord) :: (tl1_case, tl1_coord) :: tl2 ->
-          if
-            (not (is_tile tl1_case))
-            || (not (is_tile hd_case))
-            || not (is_neighbors_coord hd_coord tl1_coord)
-          then false
-          else
-            let element1 = (Result.get_ok (get_tile hd_case)).element in
-            let element2 = (Result.get_ok (get_tile tl1_case)).element in
-            element1 = element2 && aux ((tl1_case, tl1_coord) :: tl2)
-    in
-    aux cases
+  if is_good_coords_of_move cases coords then check_cases_sequence cases
+  else false
+
+let filter_move_tile element possibles_cases =
+  (* Return list of cases that fit for the move *)
+  List.filter_map
+    (fun (case, coord) ->
+      let c = get_tile case in
+      if Result.is_error c then None
+      else
+        let e = (Result.get_ok c).element in
+        if element <> e then None else Some coord)
+    possibles_cases
 
 let get_possible_moves b coord =
-  if is_not_inside b coord then
-    Result.error "Then given coordinates are not in the board"
-  else
-    let error_case_result =
-      Result.error "The case selected is an invalid move"
-    in
-    match get_case b coord with
-    | Error _ as res -> res
-    | Ok case ->
-        let t = get_tile case in
-        if Result.is_error t then error_case_result
-        else
-          let element = (Result.get_ok t).element in
-          let possibles_cases = get_cases b (get_neighbours_coords coord) in
-          Result.ok
-            (List.filter_map
-               (fun (case, coord) ->
-                 let c = get_tile case in
-                 if Result.is_error c then None
-                 else
-                   let e = (Result.get_ok c).element in
-                   if element <> e then None else Some coord)
-               possibles_cases)
+  let error_case_result = Result.error "The case selected is an invalid move" in
+  match get_case b coord with
+  | Error _ as res -> res
+  | Ok case ->
+      let t = get_tile case in
+      if Result.is_error t then error_case_result
+      else
+        let element = (Result.get_ok t).element in
+        let possibles_cases = get_cases b (get_neighbours_coords coord) in
+        Result.ok (filter_move_tile element possibles_cases)
 
 let update_square_zone f b coord =
   let coords = get_neighbours_coords coord in
@@ -164,29 +170,42 @@ let update_square_zone f b coord =
   aux [] coords
 
 let update_cross_zone f b coord =
-  let rec aux_left x y acc =
-    if x >= b.dim.width || y >= b.dim.height then acc
+  let rec update_diagonal_cases condition update_x x y acc =
+    (* Update diagonal zone considering the condition and the update for x *)
+    if condition b x || y >= b.dim.height then acc
     else
       let c = { x; y = coord.y } in
       match f b c with
-      | None -> aux_left (x + 1) (y + 1) acc
-      | Some case -> aux_left (x + 1) (y + 1) ((case, c) :: acc)
+      | None ->
+          update_diagonal_cases condition update_x (update_x x) (y + 1) acc
+      | Some case ->
+          update_diagonal_cases condition update_x (update_x x) (y + 1)
+            ((case, c) :: acc)
   in
-  let rec aux_right x y acc =
-    if x < 0 || y >= b.dim.height then acc
-    else
-      let c = { x; y = coord.y } in
-      match f b c with
-      | None -> aux_right (x - 1) (y + 1) acc
-      | Some case -> aux_right (x - 1) (y + 1) ((case, c) :: acc)
-  in
+  let condition_x_left b x = x >= b.dim.width in
+  let condition_x_right _ x = x < 0 in
+
+  let update_x_left x = x + 1 in
+  let update_x_right x = x - 1 in
+
   let acc =
-    if coord.x < coord.y then aux_left 0 (coord.y - coord.x) []
-    else aux_left (coord.x - coord.y) 0 []
+    (* Update left diagonal *)
+    if coord.x < coord.y then
+      update_diagonal_cases condition_x_left update_x_left 0 (coord.y - coord.x)
+        []
+    else
+      update_diagonal_cases condition_x_left update_x_left (coord.x - coord.y) 0
+        []
   in
+  (* Update right diagonal *)
   if b.dim.width - coord.x - 1 < coord.y then
-    aux_right (b.dim.width - 1) (coord.y - (b.dim.width - coord.x - 1)) acc
-  else aux_right (b.dim.width - 1 - coord.y) 0 acc
+    update_diagonal_cases condition_x_right update_x_right (b.dim.width - 1)
+      (coord.y - (b.dim.width - coord.x - 1))
+      acc
+  else
+    update_diagonal_cases condition_x_right update_x_right
+      (b.dim.width - 1 - coord.y)
+      0 acc
 
 let update_horizontal_zone f b coord =
   let rec aux x acc =
@@ -246,21 +265,22 @@ let update_with_booster b coord = function
   | Explosion z -> update_zone update_explosion b coord z
   | Transform (z, e) -> update_zone (update_transform e) b coord z
 
+let update_neighbors_obstacles b coord =
+  let neighbours = get_strict_neighbours_coord coord in
+  List.fold_left
+    (fun acc e ->
+      if is_not_inside b e then acc
+      else
+        match update_obstacle_after_hit b e b.contents.(e.y).(e.x) with
+        | None -> acc
+        | Some d -> (d, e) :: acc)
+    [] neighbours
+
 let update_with_coord b coord =
   match b.contents.(coord.y).(coord.x) with
   | Tile { element = _; boost = None } as t ->
       b.contents.(coord.y).(coord.x) <- Empty;
-      let neighbours = get_strict_neighbours_coord coord in
-      let obstacles =
-        List.fold_left
-          (fun acc e ->
-            if is_not_inside b e then acc
-            else
-              match update_obstacle_after_hit b e b.contents.(e.y).(e.x) with
-              | None -> acc
-              | Some d -> (d, e) :: acc)
-          [] neighbours
-      in
+      let obstacles = update_neighbors_obstacles b coord in
       (t, coord) :: obstacles
   | Tile { element = _; boost = Some boost } ->
       update_with_booster b coord boost
@@ -269,27 +289,30 @@ let update_with_coord b coord =
 let update b coords =
   (b, List.fold_left (fun acc c -> update_with_coord b c @ acc) [] coords)
 
-let rec fill_up b c =
+let rec try_to_fill_with b c cf =
+  match b.contents.(cf.y).(cf.x) with
+  | Tile _ as t ->
+      b.contents.(c.y).(c.x) <- t;
+      fill_case b { x = cf.x; y = cf.y };
+      true
+  | Empty ->
+      b.contents.(c.y).(c.x) <- generate_random_element_case ();
+      fill_case b { x = cf.x; y = cf.y };
+      true
+  | _ -> false
+
+and fill_case b c =
+  (* If the case has no upper neighbor *)
   if c.y = 0 then b.contents.(c.y).(c.x) <- generate_random_element_case ()
-  else
-    let try_to_fill_with cf =
-      match b.contents.(cf.y).(cf.x) with
-      | Tile _ as t ->
-          b.contents.(c.y).(c.x) <- t;
-          fill_up b { x = cf.x; y = cf.y };
-          true
-      | Empty ->
-          b.contents.(c.y).(c.x) <- generate_random_element_case ();
-          fill_up b { x = cf.x; y = cf.y };
-          true
-      | _ -> false
-    in
-    if not (try_to_fill_with { x = c.x; y = c.y - 1 }) then
-      let cf = { x = c.x - 1; y = c.y - 1 } in
-      if is_not_inside b cf || not (try_to_fill_with cf) then
-        let cf = { x = c.x + 1; y = c.y - 1 } in
-        if is_not_inside b cf || not (try_to_fill_with cf) then
-          b.contents.(c.y).(c.x) <- generate_random_element_case ()
+    (* If it's impossible to fill with the upper neighbor *)
+  else if not (try_to_fill_with b c { x = c.x; y = c.y - 1 }) then
+    let cf = { x = c.x - 1; y = c.y - 1 } in
+    (* If it's impossible to fill with the upper left neighbor *)
+    if is_not_inside b cf || not (try_to_fill_with b c cf) then
+      let cf = { x = c.x + 1; y = c.y - 1 } in
+      (* If it's impossible to fill with the upper right neighbor *)
+      if is_not_inside b cf || not (try_to_fill_with b c cf) then
+        b.contents.(c.y).(c.x) <- generate_random_element_case ()
 
 let contain_empty_upside b c =
   if c.y = 0 then false else b.contents.(c.y - 1).(c.x) = Empty
@@ -300,23 +323,23 @@ let fill_by_step b clst =
     | hd :: tl ->
         if contain_empty_upside b hd then aux (hd :: acc) tl
         else (
-          fill_up b hd;
+          fill_case b hd;
           aux acc tl)
   in
   aux [] clst
 
 let add_booster b e boost =
   let case = Tile { element = e; boost = Some boost } in
-  let rec aux x y =
-    if x >= b.dim.width then aux 0 (y + 1)
+  let rec update_first_element_tile x y =
+    if x >= b.dim.width then update_first_element_tile 0 (y + 1)
     else if y >= b.dim.height then (
-      b.contents.(y).(x) <- case;
+      b.contents.(0).(0) <- case;
       b)
     else
       match b.contents.(y).(x) with
       | Tile { element = et; boost = None } when et = e ->
           b.contents.(y).(x) <- case;
           b
-      | _ -> aux (x + 1) y
+      | _ -> update_first_element_tile (x + 1) y
   in
-  aux 0 0
+  update_first_element_tile 0 0

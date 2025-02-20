@@ -83,27 +83,23 @@ let get_shield_remaining e = e.shield_remaining
 
 (* Enemy functions *)
 
-let get_hurt e d =
-  if e.shield_remaining = 0 then
-    { e with pv_remaining = max 0 (e.pv_remaining - d) }
-  else
-    let new_shield_remaining = max 0 (e.shield_remaining - d) in
-    let new_pv_remaining =
-      if new_shield_remaining = 0 then
-        max 0 (e.pv_remaining - (d - e.shield_remaining))
-      else e.pv_remaining
-    in
-    {
-      e with
-      pv_remaining = new_pv_remaining;
-      shield_remaining = new_shield_remaining;
-    }
-
+let has_shield e = e.shield_remaining > 0
 let is_dead e = e.pv_remaining = 0
+
+let decrease_shield e n =
+  { e with shield_remaining = max 0 e.shield_remaining - n }
+
+let decrease_pv e n = { e with pv_remaining = max 0 e.pv_remaining - n }
+
+let get_hurt e d =
+  if has_shield e then
+    let new_e = decrease_shield e d in
+    if has_shield new_e then new_e else decrease_pv e (d - e.shield_remaining)
+  else decrease_pv e d
 
 let update_list enemies dmg =
   match enemies with
   | [] -> (None, [])
-  | enemy :: t ->
+  | enemy :: tl ->
       let new_enemy = get_hurt enemy dmg in
-      if is_dead new_enemy then (None, t) else (Some new_enemy, new_enemy :: t)
+      if is_dead new_enemy then (Some new_enemy, tl) else (None, new_enemy :: tl)

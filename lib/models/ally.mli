@@ -47,27 +47,27 @@ val get_use_counter : ingame_content -> int
 
 (* Ally functions *)
 
-val can_increase_level : profile -> Collectibles.t -> bool
-(** [can_increase_level profile collectibles] returns true if the number
+val can_increase_level : Collectibles.t -> profile -> bool
+(** [can_increase_level collectibles profile] returns true if the number
     [collectibles] is sufficient to increase the [profile] level *)
 
 val can_increase_level_of :
-  profile list -> int -> Collectibles.t -> (bool, string) result
-(** [can_increase_level_of profiles id collectibles] returns true if the number
+  int -> Collectibles.t -> profile list -> (bool, string) result
+(** [can_increase_level_of id collectibles profiles] returns true if the number
     [collectibles] is sufficient to increase the [id] [profile] level of
     [profiles] *)
 
-val increase_level : profile -> Collectibles.t -> profile * Collectibles.t
-(** [increase_level profile collectibles] returns [profile] with its level
+val increase_level : Collectibles.t -> profile -> profile * Collectibles.t
+(** [increase_level collectibles profile] returns [profile] with its level
     increased by 1, and [collectibles] with its decreased elements if the number
     of collectibles is sufficient *)
 
 val increase_level_of :
-  profile list ->
   int ->
   Collectibles.t ->
+  profile list ->
   (profile list * Collectibles.t, string) result
-(** [increase_level_of profiles id collectibles] returns [allies] with [id]
+(** [increase_level_of id collectibles profiles] returns [allies] with [id]
     [ally] level increased by 1, and [collectibles] with its decreased elements
     if the number of collectibles is sufficient *)
 

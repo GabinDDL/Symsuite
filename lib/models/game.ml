@@ -110,6 +110,7 @@ let update_game game =
     in
     let tiles, _ = split_cases cases in
     let new_player, boosts = Player.update_content game.player tiles in
+
     let new_board =
       List.fold_left
         (fun acc (element, boost) -> Board.add_booster acc element boost)
