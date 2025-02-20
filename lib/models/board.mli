@@ -12,6 +12,13 @@ type t
     of the board and the list of obstacle, represented by the coordinates of cases between
     which the barrier is *)
 
+(* Constants *)
+
+val min_height : int
+val min_width : int
+val max_height : int
+val max_width : int
+
 (* Pretty printers *)
 
 val pp_dim : Format.formatter -> dimension -> unit
@@ -19,9 +26,9 @@ val pretty_print : Format.formatter -> t -> unit
 
 (* Init functions *)
 
-val init_dimension : int -> int -> dimension
+val init_dimension : ?height:int -> ?width:int -> unit -> dimension
 (** [init_dimension witdh height] returns a dimension with its [width] and
-    [height] *)
+    [height] initialized with min_height and min_width *)
 
 val init : int -> dimension -> t
 (** [init level dim] returns a board generated considering [level] of it and
@@ -33,6 +40,8 @@ val is_not_inside : t -> coordinate -> bool
 
 (* Getters functions *)
 
+val get_dimension_height : dimension -> int
+val get_dimension_width : dimension -> int
 val get_dimension : t -> dimension
 
 val get_barriers : t -> ((coordinate * coordinate) * obstacle) list

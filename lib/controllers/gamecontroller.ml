@@ -93,7 +93,8 @@ let run =
 
   (* aleatoire pour le teste *)
   let board =
-    Models.Board.init 1 (Models.Board.init_dimension grid_size grid_size)
+    Models.Board.init 1
+      (Models.Board.init_dimension ~height:grid_size ~width:grid_size ())
   in
   let goals =
     Models.Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()

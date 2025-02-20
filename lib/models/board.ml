@@ -31,10 +31,10 @@ let min_height = 5
 let max_width = 30
 let max_height = 30
 
-let init_dimension w h =
+let init_dimension ?(height = min_height) ?(width = min_width) () =
   {
-    width = max (min w max_width) min_width;
-    height = max (min h max_height) min_height;
+    width = max (min width max_width) min_width;
+    height = max (min height max_height) min_height;
   }
 
 let init _ dim =
@@ -56,8 +56,10 @@ let is_not_inside b coord =
   coord.x < 0 || coord.y < 0 || coord.x >= b.dim.width
   || coord.y >= b.dim.height
 
-let get_barriers b = b.barriers
+let get_dimension_height d = d.height
+let get_dimension_width d = d.width
 let get_dimension board = board.dim
+let get_barriers b = b.barriers
 
 let get_case b coord =
   if is_not_inside b coord then
