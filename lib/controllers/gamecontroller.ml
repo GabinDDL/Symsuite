@@ -1,8 +1,7 @@
 open Raylib
 open Views
 
-
-type t = { game : Models.Game.t ; view : Gameview.t }
+type t = { game : Models.Game.t; view : Gameview.t }
 
 let init game gameview = { game; view = gameview }
 
@@ -30,7 +29,7 @@ and handle_action action gc textures =
         Gameview.draw gv g textures;
         let rec fill_loop g = function
           (* Loop to refill progressively the board *)
-          | [] ->  Models.Game.clear_coordinate_stack g  
+          | [] -> Models.Game.clear_coordinate_stack g
           | coords ->
               Unix.sleepf 0.1;
               let g, coords = Models.Game.fill_game_board g coords in

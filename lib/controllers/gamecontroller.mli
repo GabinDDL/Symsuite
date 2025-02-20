@@ -1,7 +1,6 @@
 open Raylib
 
-
-type t 
+type t
 
 val init : Models.Game.t -> Views.Gameview.t -> t
 (** [init_gamecontroller game gameview] initialized a new gamecontroller *)

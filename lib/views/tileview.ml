@@ -4,8 +4,8 @@ type t = unit
 
 (* Tileview functions *)
 
-let draw Models.Tile.{ element; _ } x_pos y_pos cell_width cell_height is_highlight textures
-    =
+let draw Models.Tile.{ element; _ } x_pos y_pos cell_width cell_height
+    is_highlight textures =
   let texture =
     match element with
     | Leaf -> textures.(0)

@@ -36,8 +36,7 @@ let pp formatter = function
         "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
          }@]"
         pp_content content Player.pp_ingame_content player
-        (Stack.pp Coordinate.pp)
-        coordinate_stack
+        (Stack.pp Coordinate.pp) coordinate_stack
 
 (* Init functions *)
 let init_content board enemies goals nb_moves =
@@ -53,8 +52,7 @@ let init content player_ig =
 let decrease_nb_moves game =
   {
     content =
-      init_content game.content.board game.content.enemies
-        game.content.goals
+      init_content game.content.board game.content.enemies game.content.goals
         (game.content.nb_moves - 1);
     player = game.player;
     coordinate_stack = game.coordinate_stack;
@@ -138,8 +136,6 @@ let fill_game_board game coords =
   ({ game with content = { game.content with board = b } }, coords)
 
 let clear_coordinate_stack game = { game with coordinate_stack = [] }
-
-
 let get_goals g = g.content.goals
 let get_board g = g.content.board
 let get_nb_moves g = g.content.nb_moves

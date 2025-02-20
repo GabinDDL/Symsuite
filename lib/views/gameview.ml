@@ -1,7 +1,11 @@
 open Raylib
 open Models.Game
 
-type action = UpdateGame | UpdateCoordinateStack of Models.Coordinate.t | Menu | None
+type action =
+  | UpdateGame
+  | UpdateCoordinateStack of Models.Coordinate.t
+  | Menu
+  | None
 
 type t = {
   buttons : action Button.t list;

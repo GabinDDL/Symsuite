@@ -41,7 +41,7 @@ let init _ dim =
           Array.init dim.width (fun _ ->
               let n = Random.int 3 in
               if n <= 1 then Case.Obstacle (Obstacle.init_breakable 2)
-              else Case.Obstacle (Obstacle.init_unbreakable))
+              else Case.Obstacle Obstacle.init_unbreakable)
         else Array.init dim.width (fun _ -> Case.generate_random_element ()))
   in
   { contents = a; dim; barriers = [] }
@@ -72,7 +72,7 @@ let get_cases b coords =
     [] coords
 
 let get_neighbours_coords coord =
-  let open Coordinate in 
+  let open Coordinate in
   [
     { x = coord.x - 1; y = coord.y - 1 };
     { x = coord.x; y = coord.y - 1 };
@@ -85,7 +85,7 @@ let get_neighbours_coords coord =
   ]
 
 let get_strict_neighbours_coord coord =
-  let open Coordinate in 
+  let open Coordinate in
   [
     { coord with x = coord.x - 1 };
     { coord with x = coord.x + 1 };
@@ -121,7 +121,8 @@ let is_correct_move b coords =
           (* Check there are neighbors *)
           || not (is_neighbors_coord hd1_coord hd2_coord)
         then false
-        else (* Get tiles *)
+        else
+          (* Get tiles *)
           let element1 = (Result.get_ok (Case.get_tile hd1_case)).element in
           let element2 = (Result.get_ok (Case.get_tile hd2_case)).element in
           (* Check if they have the same element *)
@@ -191,11 +192,11 @@ let update_cross_zone f b coord =
   let acc =
     (* Update left diagonal *)
     if coord.C.x < coord.y then
-      update_diagonal_cases condition_x_left update_x_left 0 (coord.y - coord.C.x)
-        []
+      update_diagonal_cases condition_x_left update_x_left 0
+        (coord.y - coord.C.x) []
     else
-      update_diagonal_cases condition_x_left update_x_left (coord.C.x - coord.y) 0
-        []
+      update_diagonal_cases condition_x_left update_x_left (coord.C.x - coord.y)
+        0 []
   in
   (* Update right diagonal *)
   if b.dim.width - coord.C.x - 1 < coord.y then
@@ -238,7 +239,9 @@ let update_transform e b c =
 
 let update_obstacle_after_hit b c = function
   | Case.Obstacle o ->
-      let o = if Obstacle.is_breakable o then Obstacle.decrease_durability o else o in
+      let o =
+        if Obstacle.is_breakable o then Obstacle.decrease_durability o else o
+      in
       if Obstacle.is_broken o then (
         b.contents.(c.C.y).(c.C.x) <- Empty;
         Some (Case.Obstacle o))

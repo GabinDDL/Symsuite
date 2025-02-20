@@ -8,7 +8,8 @@ let draw obs x_pos y_pos cell_width cell_height textures =
   let durability, texture =
     match obs with
     | Models.Obstacle.Breakable dura ->
-        ( Printf.sprintf "%d/%d" (Models.Durability.get_act_durability dura)
+        ( Printf.sprintf "%d/%d"
+            (Models.Durability.get_act_durability dura)
             (Models.Durability.get_max_durability dura),
           textures.(8) )
         (*TODO*)

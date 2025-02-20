@@ -1,5 +1,3 @@
-
-
 type t = unit
 
 let draw case x_pos y_pos cell_width cell_height is_highlight textures =

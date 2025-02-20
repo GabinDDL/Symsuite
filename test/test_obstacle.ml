@@ -14,10 +14,12 @@ let test_init_breakable_obstacle () =
   let obs = Obstacle.init_breakable 15 in
   Alcotest.(check int)
     "Max durability for breakable obstacle" 15
-    (Durability.get_max_durability (match obs with Breakable d -> d | _ -> assert false));
+    (Durability.get_max_durability
+       (match obs with Breakable d -> d | _ -> assert false));
   Alcotest.(check int)
     "Active durability for breakable obstacle" 15
-    (Durability.get_act_durability (match obs with Breakable d -> d | _ -> assert false))
+    (Durability.get_act_durability
+       (match obs with Breakable d -> d | _ -> assert false))
 
 (* Test de `decrease_obstacle_durability` *)
 let test_decrease_obstacle_durability () =
