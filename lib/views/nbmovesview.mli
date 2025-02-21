@@ -13,4 +13,4 @@ val get_pos_y : t -> int
 (* Nbmovesview functions *)
 
 val draw : t -> int -> unit
-(** [draw nbmovesview] draw the nbmoves component*)
+(** [draw nbmovesview value] draw the nbmoves component with walue *)

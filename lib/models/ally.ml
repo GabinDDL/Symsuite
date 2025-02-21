@@ -150,10 +150,11 @@ let update_counter content =
 
 let update_content content tlst =
   List.fold_left
-    (fun (ally, tile) Tile.{ element = element_tile; boost = _ } ->
+    (fun (ally, tile) tile' ->
       (* Update the content until the end or the generation of a booster *)
       match tile with
-      | None when ally.profile.element = element_tile -> update_counter ally
+      | None when ally.profile.element = Tile.get_element tile' ->
+          update_counter ally
       | _ -> (ally, tile))
     (content, None) tlst
 
@@ -173,8 +174,7 @@ let update_content_list contents tlst =
 
 let count_same_element_of_tiles element tlst =
   List.fold_left
-    (fun acc Tile.{ element = element_tile; boost = _ } ->
-      if element = element_tile then acc + 1 else acc)
+    (fun acc tile -> if element = Tile.get_element tile then acc + 1 else acc)
     0 tlst
 
 let get_damages_caused content tlst el el_opt =

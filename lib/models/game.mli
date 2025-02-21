@@ -27,17 +27,17 @@ val pp : Format.formatter -> t -> unit
 val init_content : Board.t -> Enemy.t list -> Goals.t -> int -> content
 
 val init_profile : int -> string -> content -> profile
-(**[init_game_profile id name content] return a new game_profile initialized
+(**[init_profile id name content] return a new game_profile initialized
    with [id], [name] and [content] *)
 
 val init : content -> Player.ingame_content -> t
-(** [init_game content player] return a new game associated to [content],
+(** [init content player] return a new game associated to [content],
     [player] and an empty coordinate_stack *)
 
 (* Game functions *)
 
 val decrease_nb_moves : t -> t
-(** [decrease_nb_move game] return [game] with it nb_moves decrease by one *)
+(** [decrease_nb_moves game] return [game] with it nb_moves decrease by one *)
 
 val has_lost : t -> bool
 (** [has_lost game] return false if nb_moves > 0 *)
@@ -53,7 +53,7 @@ val update_coordinate_stack : Coordinate.t -> t -> t
     coordinate_stack is updated according to [coord] *)
 
 val update : t -> t * Coordinate.t list
-(** [update_game game coords] return a updated [game] and the list of destructed
+(** [update game coords] return a updated [game] and the list of destructed
     cases coordinate sorted by y axe *)
 
 val fill_game_board : t -> Coordinate.t list -> t * Coordinate.t list

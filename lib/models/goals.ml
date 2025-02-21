@@ -53,7 +53,7 @@ let progress_element_goal clst (e, i) =
     else
       match lst with
       | [] -> (e, acc)
-      | Case.Tile { element; _ } :: tl when element = e -> aux (acc - 1) tl
+      | Case.Tile t :: tl when Tile.get_element t = e -> aux (acc - 1) tl
       | _ :: tl -> aux acc tl
   in
   aux i clst

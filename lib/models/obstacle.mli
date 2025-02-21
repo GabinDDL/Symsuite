@@ -19,18 +19,18 @@ val init_breakable : int -> t
     max_durability and act_durability to durability*)
 
 val init_unbreakable : t
-(** [init_unbreakable_obstacle] return a unbreakable obstacle *)
+(** [init_unbreakable] return a unbreakable obstacle *)
 
 val trigger : t -> Booster.t -> t option
 (** [trigger obstacle booster] return the new obstacle option after the
     [booster] is applied, None if the obstacle is destroyed *)
 
 val decrease_durability : t -> t
-(** [decreaseDurability obstacle] return an obstacle with the durability
+(** [decrease_durability obstacle] return an obstacle with the durability
     decreased by 1 if it's breakable *)
 
 val increase_durability : t -> t
-(** [increaseDurability obstacle] return an obstacle with the durability
+(** [increase_durability obstacle] return an obstacle with the durability
     increased by 1 if it's breakable *)
 
 val is_breakable : t -> bool

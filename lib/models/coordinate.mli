@@ -10,7 +10,7 @@ val pp : Format.formatter -> t -> unit
 (* Init functions*)
 
 val init : int -> int -> t
-(** [init_coordinate x y] return a coordinate init with [x] and [y] *)
+(** [init x y] return a coordinate init with [x] and [y] *)
 
 (* Coordinate Function *)
 

@@ -52,7 +52,7 @@ and handle_action action gc textures =
   | None -> gc
 
 (* Fonction principale *)
-let run =
+let run () =
   Random.self_init ();
   let screen_width = 500 in
   let screen_height = 800 in

@@ -9,7 +9,7 @@ type t
 (* Init functions *)
 
 val init : int -> int -> int -> t
-(** [init_enemiesview pos_x pos_y scale] *)
+(** [init pos_x pos_y scale] *)
 
 (* Getter functions *)
 

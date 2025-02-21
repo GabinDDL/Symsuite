@@ -123,8 +123,12 @@ let is_correct_move b coords =
         then false
         else
           (* Get tiles *)
-          let element1 = (Result.get_ok (Case.get_tile hd1_case)).element in
-          let element2 = (Result.get_ok (Case.get_tile hd2_case)).element in
+          let element1 =
+            Tile.get_element (Result.get_ok (Case.get_tile hd1_case))
+          in
+          let element2 =
+            Tile.get_element (Result.get_ok (Case.get_tile hd2_case))
+          in
           (* Check if they have the same element *)
           element1 = element2
           (* Continue to check the sequence *)
@@ -141,7 +145,7 @@ let filter_move_tile element possibles_cases =
       let c = Case.get_tile case in
       if Result.is_error c then None
       else
-        let e = (Result.get_ok c).element in
+        let e = Tile.get_element (Result.get_ok c) in
         if element <> e then None else Some coord)
     possibles_cases
 
@@ -153,7 +157,7 @@ let get_possible_moves b coord =
       let t = Case.get_tile case in
       if Result.is_error t then error_case_result
       else
-        let element = (Result.get_ok t).element in
+        let element = Tile.get_element (Result.get_ok t) in
         let possibles_cases = get_cases b (get_neighbours_coords coord) in
         Result.ok (filter_move_tile element possibles_cases)
 
@@ -233,7 +237,7 @@ let update_vertical_zone f b coord =
 let update_transform e b c =
   match b.contents.(c.C.y).(c.C.x) with
   | Case.Tile t ->
-      b.contents.(c.C.y).(c.C.x) <- Tile { t with element = e };
+      b.contents.(c.C.y).(c.C.x) <- Case.Tile (Tile.init e (Tile.get_boost t));
       None
   | _ -> None
 
@@ -281,12 +285,13 @@ let update_neighbors_obstacles b coord =
 
 let update_with_coord b coord =
   match b.contents.(coord.C.y).(coord.C.x) with
-  | Tile { element = _; boost = None } as t ->
-      b.contents.(coord.C.y).(coord.C.x) <- Empty;
-      let obstacles = update_neighbors_obstacles b coord in
-      (t, coord) :: obstacles
-  | Tile { element = _; boost = Some boost } ->
-      update_with_booster b coord boost
+  | Tile t' as t -> (
+      match Tile.get_boost t' with
+      | None ->
+          b.contents.(coord.C.y).(coord.C.x) <- Empty;
+          let obstacles = update_neighbors_obstacles b coord in
+          (t, coord) :: obstacles
+      | Some boost -> update_with_booster b coord boost)
   | _ -> []
 
 let update b coords =
@@ -332,7 +337,7 @@ let fill_by_step b clst =
   aux [] clst
 
 let add_booster b e boost =
-  let case = Case.Tile { element = e; boost = Some boost } in
+  let case = Case.Tile (Tile.init e (Some boost)) in
   let rec update_first_element_tile x y =
     if x >= b.dim.width then update_first_element_tile 0 (y + 1)
     else if y >= b.dim.height then (
@@ -340,7 +345,7 @@ let add_booster b e boost =
       b)
     else
       match b.contents.(y).(x) with
-      | Tile { element = et; boost = None } when et = e ->
+      | Tile t when Tile.get_element t = e && Tile.get_boost t = None ->
           b.contents.(y).(x) <- case;
           b
       | _ -> update_first_element_tile (x + 1) y

@@ -1,5 +1,4 @@
 open Raylib
-open Models.Game
 
 type action =
   | UpdateGame
@@ -34,13 +33,14 @@ let draw (gv : t) game textures =
   begin_drawing ();
   clear_background Color.raywhite;
   draw_background gv textures;
-  Boardview.draw gv.board_view (get_board game)
-    (get_coordinate_stack game)
+  Boardview.draw gv.board_view
+    (Models.Game.get_board game)
+    (Models.Game.get_coordinate_stack game)
     textures;
-  Goalsview.draw gv.goals_view (get_goals game) textures;
-  Nbmovesview.draw gv.nb_moves_view (get_nb_moves game);
-  Enemiesview.draw gv.enemies_view (get_enemies game) textures;
-  Alliesview.draw gv.allies_view (get_allies game) textures;
+  Goalsview.draw gv.goals_view (Models.Game.get_goals game) textures;
+  Nbmovesview.draw gv.nb_moves_view (Models.Game.get_nb_moves game);
+  Enemiesview.draw gv.enemies_view (Models.Game.get_enemies game) textures;
+  Alliesview.draw gv.allies_view (Models.Game.get_allies game) textures;
   Button.draw_list gv.buttons textures;
 
   end_drawing ()
