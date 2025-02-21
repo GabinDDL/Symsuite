@@ -24,6 +24,13 @@ val init :
   unit ->
   t
 
+(* Getters functions *)
+
+val get_element_goals : t -> (element * int) list
+val get_destructible_goal : t -> int option
+val get_basic_enemy_goal : t -> int option
+val get_boss_enemy_goal : t -> int option
+
 (* Goals functions *)
 
 val progress : t -> case list -> Enemy.t list -> t

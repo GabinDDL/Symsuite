@@ -34,7 +34,8 @@ let get_good_element_goal glst =
   let rec aux acc = function
     | [] -> List.rev acc
     | (e, i) :: tl ->
-        if List.exists (fun (element, _) -> e = element) acc then aux acc tl
+        if List.exists (fun (element, _) -> e = element) acc || i <= 0 then
+          aux acc tl
         else aux ((e, i) :: acc) tl
   in
   aux [] glst
@@ -47,6 +48,13 @@ let init ?(element = []) ?(destructible = -1) ?(basic_enemy = -1)
     basic_enemy = get_good_init_int_goal basic_enemy;
     boss_enemy = get_good_init_int_goal boss_enemy;
   }
+
+(* Getters functions *)
+
+let get_element_goals g = g.element
+let get_destructible_goal g = g.destructible
+let get_basic_enemy_goal g = g.basic_enemy
+let get_boss_enemy_goal g = g.boss_enemy
 
 (* Goals functions *)
 
