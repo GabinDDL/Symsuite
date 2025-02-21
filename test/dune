@@ -10,5 +10,6 @@
   test_obstacle
   test_stack
   test_ally
-  test_collectibles)
+  test_collectibles
+  test_enemy)
  (libraries symsuite alcotest))
