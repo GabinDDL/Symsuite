@@ -9,5 +9,6 @@
   test_durability
   test_obstacle
   test_stack
-  test_ally)
+  test_ally
+  test_collectibles)
  (libraries symsuite alcotest))
