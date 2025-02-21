@@ -11,5 +11,6 @@
   test_stack
   test_ally
   test_collectibles
-  test_enemy)
+  test_enemy
+  test_goals)
  (libraries symsuite alcotest))
