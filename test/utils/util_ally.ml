@@ -71,7 +71,6 @@ let ally_to_modify_few =
   in
   get_content profile
 
-
 let ally_to_modify_and_reinitialize =
   let profile =
     Ally.init_profile "Ally to modify and reinitialize" Ally.Brute Element.Dark
