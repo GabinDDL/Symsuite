@@ -99,9 +99,7 @@ let test_progress_not_good_element () =
     Goals.progress goals_not_good_element
       [
         Tile (Tile.init Element.Dark None);
-        Tile
-          (Tile.init Element.Leaf
-             (Some (Booster.Explosion Zone.Horizontal)));
+        Tile (Tile.init Element.Leaf (Some (Booster.Explosion Zone.Horizontal)));
         Tile (Tile.init Element.Leaf None);
         Tile (Tile.init Element.Dark None);
         Case.Obstacle Obstacle.Unbreakable;
@@ -116,9 +114,7 @@ let test_progress_not_good_element () =
 
 let test_progress_one_element () =
   let new_goals =
-    Goals.progress goals_one_element
-      [ Tile (Tile.init Element.Water None) ]
-      []
+    Goals.progress goals_one_element [ Tile (Tile.init Element.Water None) ] []
   in
   Alcotest.(check bool)
     "Test one element" true
@@ -196,8 +192,7 @@ let test_is_all_finished () =
   let new_goals =
     Goals.progress goals_for_all_finished
       [
-        Tile (Tile.init Element.Fire None);
-        Obstacle (Obstacle.init_breakable 1);
+        Tile (Tile.init Element.Fire None); Obstacle (Obstacle.init_breakable 1);
       ]
       []
   in

@@ -33,7 +33,6 @@ let test_trigger_tile () =
     "No booster does nothing" None
     (Tile.trigger example_tile_none explosion_booster)
 
-
 (* Tests Cases *)
 let () =
   Alcotest.run "Tile Tests"

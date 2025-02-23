@@ -1,6 +1,5 @@
 open Symsuite.Models
 
-
 (* Obstacle example tests *)
 let durability_full = Durability.init 10 10
 let durability_partial = Durability.init 10 5
