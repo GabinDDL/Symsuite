@@ -1,16 +1,19 @@
 open Raylib
-open Models.Obstacle
-open Models.Durability
+
+type t = unit
+
+(* Obstacleview functions *)
 
 let draw obs x_pos y_pos cell_width cell_height textures =
   let durability, texture =
     match obs with
-    | Breakable dura ->
-        ( Printf.sprintf "%d/%d" (get_act_durability dura)
-            (get_max_durability dura),
+    | Models.Obstacle.Breakable dura ->
+        ( Printf.sprintf "%d/%d"
+            (Models.Durability.get_act_durability dura)
+            (Models.Durability.get_max_durability dura),
           textures.(8) )
         (*TODO*)
-    | Unbreakable -> ("I N F ", textures.(8))
+    | Models.Obstacle.Unbreakable -> ("I N F ", textures.(8))
     (*TODO*)
   in
   let scale_x =

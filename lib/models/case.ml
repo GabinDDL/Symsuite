@@ -1,18 +1,15 @@
-open Obstacle
-open Tile
-
-type case = Obstacle of obstacle | Tile of tile | Empty | Void
+type t = Obstacle of Obstacle.t | Tile of Tile.t | Empty | Void
 
 (* To string *)
 
-let to_string_case = function
-  | Obstacle o -> to_string_obstacle o
-  | Tile t -> to_string_tile t
+let to_string = function
+  | Obstacle o -> Obstacle.to_string o
+  | Tile t -> Tile.to_string t
   | Empty -> "Empty"
   | Void -> "Void"
 
 (* Pretty printer *)
-let pp_case fmt case = Format.fprintf fmt "%s" (to_string_case case)
+let pp fmt case = Format.fprintf fmt "%s" (to_string case)
 
 (* Case functions *)
 
@@ -26,15 +23,15 @@ let get_tile = function Tile t -> Ok t | _ -> Error "NotATile"
 let trigger_case case booster =
   match case with
   | Obstacle o -> (
-      let newo = trigger_obstacle o booster in
+      let newo = Obstacle.trigger o booster in
       match newo with Some o -> Obstacle o | None -> Empty)
   | Tile t -> (
-      let newt = trigger_tile t booster in
+      let newt = Tile.trigger t booster in
       match newt with Some t -> Tile t | None -> Empty)
   | Empty -> Empty
   | Void -> Void
 
-let generate_random_element_case () = Tile (generate_random_element_tile ())
+let generate_random_element () = Tile (Tile.generate_random_element ())
 
 let split_cases cases =
   List.fold_right

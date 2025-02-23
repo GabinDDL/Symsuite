@@ -1,27 +1,16 @@
-open Element
+type t = Explosion of Zone.t | Transform of Zone.t * Element.t
 
-type zone = Horizontal | Vertical | Cross | Square
-type booster = Explosion of zone | Transform of zone * element
-
-(* To string *)
-let to_string_zone = function
-  | Horizontal -> "Horizontal"
-  | Vertical -> "Vertical"
-  | Cross -> "Cross"
-  | Square -> "Square"
-
-let to_string_booster = function
-  | Explosion zone -> Printf.sprintf "Explosion(%s)" (to_string_zone zone)
+let to_string = function
+  | Explosion zone -> Printf.sprintf "Explosion(%s)" (Zone.to_string zone)
   | Transform (zone, elt) ->
-      Printf.sprintf "Transform(%s, %s)" (to_string_zone zone)
-        (to_string_element elt)
+      Printf.sprintf "Transform(%s, %s)" (Zone.to_string zone)
+        (Element.to_string elt)
 
 (* Pretty printers *)
 
-let pp_zone fmt zone = Format.fprintf fmt "%s" (to_string_zone zone)
-let pp_booster fmt booster = Format.fprintf fmt "%s" (to_string_booster booster)
+let pp fmt booster = Format.fprintf fmt "%s" (to_string booster)
 
 (* Booster functions *)
 
-let init_booster_explosion zone = Explosion zone
-let init_booster_transform zone elt = Transform (zone, elt)
+let init_explosion zone = Explosion zone
+let init_transform zone elt = Transform (zone, elt)

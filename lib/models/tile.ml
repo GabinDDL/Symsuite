@@ -1,33 +1,30 @@
-open Element
-open Booster
-
-type tile = { element : element; boost : booster option }
+type t = { element : Element.t; boost : Booster.t option }
 
 (* To string *)
 
-let to_string_tile = function
+let to_string = function
   | { element; boost = Some b } ->
       Printf.sprintf "[element: %s; boost: %s]"
-        (to_string_element element)
-        (to_string_booster b)
+        (Element.to_string element)
+        (Booster.to_string b)
   | { element; boost = None } ->
-      Printf.sprintf " [element: %s; boost: None]" (to_string_element element)
+      Printf.sprintf " [element: %s; boost: None]" (Element.to_string element)
 
 (* Pretty Printer *)
 
-let pp_tile fmt tile = Format.fprintf fmt "%s" (to_string_tile tile)
+let pp fmt tile = Format.fprintf fmt "%s" (to_string tile)
 (* Init functions *)
 
-let init_tile elt boost_opt = { element = elt; boost = boost_opt }
+let init elt boost_opt = { element = elt; boost = boost_opt }
 
 (* Tile function *)
 
-let get_tile_element tile = tile.element
-let get_tile_boost tile = tile.boost
+let get_element tile = tile.element
+let get_boost tile = tile.boost
 
-let trigger_tile _ = function
-  | Explosion _ -> None
-  | Transform (_, elt) -> Some (init_tile elt None)
+let trigger _ = function
+  | Booster.Explosion _ -> None
+  | Booster.Transform (_, elt) -> Some (init elt None)
 
-let generate_random_element_tile () =
-  { element = generate_random_element (); boost = None }
+let generate_random_element () =
+  { element = Element.generate_random_element (); boost = None }

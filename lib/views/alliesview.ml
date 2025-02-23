@@ -1,18 +1,30 @@
-open Models.Ally
-open Models.Element
 open Raylib
 
-type alliesview = { pos_x : int; pos_y : int; scale : int }
+type t = { pos_x : int; pos_y : int; scale : int }
 
-let init_alliesview pos_x pos_y scale = { pos_x; pos_y; scale }
+(* Init functions *)
+
+let init pos_x pos_y scale = { pos_x; pos_y; scale }
+
+(* Getter functions *)
+
+let get_pos_x v = v.pos_x
+let get_pos_y v = v.pos_y
+let get_scale v = v.scale
+
+(* Alliesview functions *)
 
 let draw_ally ally_ingame x_pos y_pos scale =
+  let profile = Models.Ally.get_profile ally_ingame in
   draw_text
-    (Format.asprintf "name: %s \ntype: %a\nCounter: %d" ally_ingame.profile.name pp_element
-       ally_ingame.profile.element ally_ingame.use_counter)
+    (Format.asprintf "name: %s \ntype: %a\nCounter: %d"
+       (Models.Ally.get_name profile)
+       Models.Element.pp
+       (Models.Ally.get_element profile)
+       (Models.Ally.get_use_counter ally_ingame))
     x_pos y_pos scale Color.white
 
-let draw (av : alliesview) allies _ =
+let draw (av : t) allies _ =
   let rec aux allies pos_x pos_y =
     match allies with
     | [] -> ()

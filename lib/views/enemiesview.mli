@@ -1,17 +1,26 @@
-open Models.Enemy
 open Raylib
 
-type enemiesview = { pos_x : int; pos_y : int; scale : int }
-(** [pos_x] : x coordinate at the top-left corner of the component
-    [pos_y] : y coordinate at the top-left corner of the component
-    [scale] : scale of the component 
-    *)
+type t
+(** Type with
+    - [pos_x] : x coordinate at the top-left corner of the component
+    - [pos_y] : y coordinate at the top-left corner of the component
+    - [scale] : scale of the component *)
 
-val init_enemiesview : int -> int -> int -> enemiesview
-(** [init_enemiesview pos_x pos_y scale] *)
+(* Init functions *)
 
-val draw_enemy : enemy -> int -> int -> int -> unit
+val init : int -> int -> int -> t
+(** [init pos_x pos_y scale] *)
+
+(* Getter functions *)
+
+val get_pos_x : t -> int
+val get_pos_y : t -> int
+val get_scale : t -> int
+
+(* Enemiesview functions *)
+
+val draw_enemy : Models.Enemy.t -> int -> int -> int -> unit
 (** [draw_enemy enemy pos_x pos_y scale] *)
 
-val draw : enemiesview -> enemy list -> Texture.t array -> unit
+val draw : t -> Models.Enemy.t list -> Texture.t array -> unit
 (** [draw enemies enemies textures]*)

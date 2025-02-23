@@ -1,23 +1,29 @@
 open Raylib
 
-type 'a button = {
-  rect : Rectangle.t;
-  text : string;
-  action : 'a;
-  color : Color.t;
-}
+type 'a t
 
-val init_button : int -> int -> int -> int -> string -> 'a -> 'a button
-(** [init_button pos_x pos_y width height action] return a new button *)
+(* Init functions *)
 
-val draw : Texture.t array -> 'a button -> unit
+val init : int -> int -> int -> int -> string -> 'a -> 'a t
+(** [init pos_x pos_y width height action] return a new button *)
+
+(* Getter functions *)
+
+val get_rect : 'a t -> Rectangle.t
+val get_text : 'a t -> string
+val get_action : 'a t -> 'a
+
+(* Button function *)
+
+val draw : Texture.t array -> 'a t -> unit
 (** [draw textures button] draw [button] *)
 
-val draw_buttons : 'a button list -> Texture.t array -> unit
-(** [draw_buttons buttons textures] draw all the button in [buttons]*)
+val draw_list : 'a t list -> Texture.t array -> unit
+(** [draw_list buttons textures] draw all the button in [buttons]*)
 
-val contain : Vector2.t -> 'a button -> bool
-(** [button_contain point button] return true if [point] is contained in [button]*)
+val contain : Vector2.t -> 'a t -> bool
+(** [contain point button] return true if [point] is contained in [button]*)
 
-val trigger_buttons : 'a button list -> Vector2.t -> 'a
-(** [trigger_buttons buttons point] return the first button'action that contain the [point] , raise Not_found if no buttonview contain [point]*)
+val trigger_list : 'a t list -> Vector2.t -> 'a
+(** [trigger_list buttons point] return the first button's action that contain
+    the [point], raise Not_found if no button contain [point]*)

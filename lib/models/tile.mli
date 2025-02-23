@@ -1,29 +1,27 @@
-open Booster
-open Element
-
-type tile = { element : element; boost : booster option }
+type t
 (** Type used to represented a tile with an [element] and an optional [booster]*)
 
 (* To string*)
 
-val to_string_tile : tile -> string
+val to_string : t -> string
 
 (* Pretty Priner *)
 
-val pp_tile : Format.formatter -> tile -> unit
+val pp : Format.formatter -> t -> unit
 
 (* Init functions *)
 
-val init_tile : element -> booster option -> tile
+val init : Element.t -> Booster.t option -> t
+(** [init element booster_opt] create a new tile with [element] and [booster] *)
 
 (* Tile function *)
 
-val get_tile_element : tile -> element
-val get_tile_boost : tile -> booster option
+val get_element : t -> Element.t
+val get_boost : t -> Booster.t option
 
-val trigger_tile : tile -> booster -> tile option
-(** [trigger_tile tile booster] return a new tile after applying the booster *)
+val trigger : t -> Booster.t -> t option
+(** [trigger tile booster] return a new tile after applying the booster *)
 
-val generate_random_element_tile : unit -> tile
-(** [generate_random_element_tile ()] returns a random element tile without
+val generate_random_element : unit -> t
+(** [generate_random_element ()] returns a random element tile without
     boost *)

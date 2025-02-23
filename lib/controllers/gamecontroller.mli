@@ -1,14 +1,12 @@
 open Raylib
-open Views.Gameview
-open Models.Game
 
-type gamecontroller = { game : game; view : gameview }
+type t
 
-val init_gamecontroller : game -> gameview -> gamecontroller
-(** [init_gamecontroller game gameview] initialized a new gamecontroller *)
+val init : Models.Game.t -> Views.Gameview.t -> t
+(** [init game gameview] initialized a new gamecontroller *)
 
-val loop : gamecontroller -> Texture.t array -> unit
+val loop : t -> Texture.t array -> unit
 (** [loop gamecontroller textures] the main loop of the game *)
 
-val run : unit
+val run : unit -> unit
 (** [run] initialized the window of the game *)

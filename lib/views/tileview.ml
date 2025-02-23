@@ -1,8 +1,11 @@
 open Raylib
-open Models.Tile
 
-let draw { element; _ } x_pos y_pos cell_width cell_height is_highlight textures
-    =
+type t = unit
+
+(* Tileview functions *)
+
+let draw tile x_pos y_pos cell_width cell_height is_highlight textures =
+  let element = Models.Tile.get_element tile in
   let texture =
     match element with
     | Leaf -> textures.(0)

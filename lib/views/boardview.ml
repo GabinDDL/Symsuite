@@ -1,8 +1,6 @@
 open Raylib
-open Models.Coordinate
-open Models.Board
 
-type boardview = {
+type t = {
   pos_x : int;
   pos_y : int;
   width : int;
@@ -11,7 +9,23 @@ type boardview = {
   color_grid : Color.t;
 }
 
-let draw_grid (bv : boardview) =
+(* Init functions *)
+
+let init pos_x pos_y width height grid_size color_grid =
+  { pos_x; pos_y; width; height; grid_size; color_grid }
+
+(* Getter functions *)
+
+let get_pos_x v = v.pos_x
+let get_pos_y v = v.pos_y
+let get_width v = v.width
+let get_height v = v.height
+let get_grid_size v = v.grid_size
+let get_color_grid v = v.color_grid
+
+(* Boardview functions *)
+
+let draw_grid (bv : t) =
   let cell_width = bv.width / bv.grid_size in
   let cell_height = bv.height / bv.grid_size in
   for row = 0 to bv.grid_size do
@@ -25,7 +39,7 @@ let draw_grid (bv : boardview) =
       (bv.height + bv.pos_y) bv.color_grid
   done
 
-let draw_background_board (bv : boardview) _ =
+let draw_background_board (bv : t) _ =
   let cell_width = bv.width / bv.grid_size in
   let cell_height = bv.height / bv.grid_size in
   for col = 0 to bv.grid_size - 1 do
@@ -40,7 +54,7 @@ let draw_background_board (bv : boardview) _ =
     done
   done
 
-let draw (bv : boardview) board lst_coord textures =
+let draw (bv : t) board lst_coord textures =
   (*draw the background of the board*)
   draw_background_board bv textures;
   draw_grid bv;
@@ -50,20 +64,20 @@ let draw (bv : boardview) board lst_coord textures =
     for row = 0 to bv.grid_size - 1 do
       let x_pos = (row * cell_width) + bv.pos_x in
       let y_pos = (col * cell_height) + bv.pos_y in
-      let is_highlight = List.mem { x = row; y = col } lst_coord in
+      let is_highlight =
+        List.mem Models.Coordinate.{ x = row; y = col } lst_coord
+      in
       (*draw the case*)
       try
         let case =
-          Result.get_ok (get_case_of_board board { x = row; y = col })
+          Result.get_ok
+            (Models.Board.get_case board Models.Coordinate.{ x = row; y = col })
         in
         Caseview.draw case x_pos y_pos cell_width cell_height is_highlight
           textures
       with _ -> ()
     done
   done
-
-let init_boardview pos_x pos_y width height grid_size color_grid =
-  { pos_x; pos_y; width; height; grid_size; color_grid }
 
 let contain pt bv =
   check_collision_point_rec pt
