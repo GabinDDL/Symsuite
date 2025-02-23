@@ -1,6 +1,3 @@
-open Element
-open Case
-
 type t
 (** The type goal represents the possible goals to complete a level in the game.
     The different goals are :
@@ -17,7 +14,7 @@ val pretty_print : Format.formatter -> t -> unit
 (* Init functions *)
 
 val init :
-  ?element:(element * int) list ->
+  ?element:(Element.t * int) list ->
   ?destructible:int ->
   ?basic_enemy:int ->
   ?boss_enemy:int ->
@@ -33,7 +30,7 @@ val get_boss_enemy_goal : t -> int option
 
 (* Goals functions *)
 
-val progress : t -> case list -> Enemy.t list -> t
+val progress : t -> Case.t list -> Enemy.t list -> t
 (** [progress goals clst elst] returns [goals] with its counters possibly
     reduced according to [clst] and [elst] *)
 

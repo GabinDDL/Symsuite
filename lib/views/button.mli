@@ -5,7 +5,7 @@ type 'a t
 (* Init functions *)
 
 val init : int -> int -> int -> int -> string -> 'a -> 'a t
-(** [init_button pos_x pos_y width height action] return a new button *)
+(** [init pos_x pos_y width height action] return a new button *)
 
 (* Getter functions *)
 

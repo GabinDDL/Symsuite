@@ -1,8 +1,6 @@
-open Element
-
 type category = Boss | Basic
 type stat = { pv : int; shield : int }
-type elements = { element1 : element; element2 : element option }
+type elements = { element1 : Element.t; element2 : Element.t option }
 
 type t = {
   name : string;
@@ -22,8 +20,8 @@ let pp_category fmt t =
 let pp_stat fmt s = Format.fprintf fmt "PV : %d; Shield : %d" s.pv s.shield
 
 let pp_elements fmt el =
-  Format.fprintf fmt "Element 1 : %a" pp_element el.element1;
-  Option.iter (Format.fprintf fmt ";Element 2 : %a" pp_element) el.element2
+  Format.fprintf fmt "Element 1 : %a" Element.pp el.element1;
+  Option.iter (Format.fprintf fmt ";Element 2 : %a" Element.pp) el.element2
 
 let pretty_print fmt e =
   Format.fprintf fmt
@@ -33,9 +31,8 @@ let pretty_print fmt e =
      Stat : %a\n\
      Elements : %a\n\
      Pv remaining : %d\n\
-     Shield remaning : %d"
-    e.name pp_category e.category pp_stat e.stat pp_elements e.elements
-    e.pv_remaining e.shield_remaining
+     Shield remaning : %d" e.name pp_category e.category pp_stat e.stat
+    pp_elements e.elements e.pv_remaining e.shield_remaining
 
 let pp_list fmt enemies =
   List.iter (fun e -> Format.fprintf fmt "%a;" pretty_print e) enemies

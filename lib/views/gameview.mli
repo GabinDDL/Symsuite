@@ -1,10 +1,8 @@
 open Raylib
-open Models.Coordinate
-open Models.Game
 
 type action =
   | UpdateGame
-  | UpdateCoordinateStack of coordinate
+  | UpdateCoordinateStack of Models.Coordinate.t
   | Menu
   | None
       (** type used to connect the view and the controller
@@ -34,7 +32,7 @@ val init :
 
 (* Gameview functions *)
 
-val draw : t -> game -> Texture.t array -> unit
+val draw : t -> Models.Game.t -> Texture.t array -> unit
 (** [draw game gameview] draw the view of the game *)
 
 val handle_event : t -> action

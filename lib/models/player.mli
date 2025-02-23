@@ -1,7 +1,3 @@
-open Element
-open Tile
-open Booster
-
 type profile
 (** Type used to characterized player profile like its [name], [level] and base
     [stat] *)
@@ -53,11 +49,11 @@ val add_ally : t -> Ally.profile -> (t, string) result
     ensuring that the player has only one ally per element *)
 
 val update_content :
-  ingame_content -> tile list -> ingame_content * (element * booster) list
+  ingame_content -> Tile.t list -> ingame_content * (Element.t * Booster.t) list
 (** [update_content p tlst] returns the player content with its allies counter
     updated with [tlst] and returns boosters with their element invoked by them
 *)
 
-val get_damages_caused : ingame_content -> tile list -> Enemy.t list -> int
+val get_damages_caused : ingame_content -> Tile.t list -> Enemy.t list -> int
 (** [get_damages_caused p tlst enemies] returns the total damages that [player]
     and its [allies] do on enemies considering their elements *)

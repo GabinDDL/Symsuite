@@ -1,43 +1,40 @@
-open Durability
-open Booster
-
-type obstacle = Breakable of durability | Unbreakable
+type t = Breakable of Durability.t | Unbreakable
 
 (* To string *)
 
-let to_string_obstacle = function
+let to_string = function
   | Breakable durability ->
-      Printf.sprintf "breakable(%s)" (to_string_durability durability)
+      Printf.sprintf "breakable(%s)" (Durability.to_string durability)
   | Unbreakable -> "unbreakable"
 
 (* Pretty printer*)
 
-let pp_obstacle fmt obs = Format.fprintf fmt "%s" (to_string_obstacle obs)
+let pp fmt obs = Format.fprintf fmt "%s" (to_string obs)
 
 (* Obstacle functions*)
-let init_breakable_obstacle value = Breakable (init_durability value value)
-let init_unbreakable_obstacle = Unbreakable
+let init_breakable value = Breakable (Durability.init value value)
+let init_unbreakable = Unbreakable
 
-let decrease_obstacle_durability = function
-  | Breakable dura -> Breakable (decrease_durability dura)
+let decrease_durability = function
+  | Breakable dura -> Breakable (Durability.decrease dura)
   | Unbreakable -> Unbreakable
 
-let increase_obstacle_durability = function
-  | Breakable dura -> Breakable (increase_durability dura)
+let increase_durability = function
+  | Breakable dura -> Breakable (Durability.increase dura)
   | Unbreakable -> Unbreakable
 
 let is_broken = function
-  | Breakable dura -> is_depleted dura
+  | Breakable dura -> Durability.is_depleted dura
   | Unbreakable -> false
 
 let is_breakable = function Breakable _ -> true | Unbreakable -> false
 
-let trigger_obstacle obs = function
-  | Explosion _ ->
-      let nobs = decrease_obstacle_durability obs in
+let trigger obs = function
+  | Booster.Explosion _ ->
+      let nobs = decrease_durability obs in
       if is_broken nobs then None else Some nobs
-  | Transform _ -> Some obs
+  | Booster.Transform _ -> Some obs
 
 let get_durability = function
-  | Breakable dura -> Some (get_act_durability dura)
+  | Breakable dura -> Some (Durability.get_act_durability dura)
   | Unbreakable -> None

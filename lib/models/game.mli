@@ -1,88 +1,82 @@
-open Stack
-open Coordinate
+type state =
+  | Lost
+  | Won
+  | Ingame
+      (** Type  used to represent a game's state , it has three state [Lost] , [Won] or [Ingame] *)
 
-type state = Lost | Won | Ingame
+type content
+(** Type used to represent game's content with its [board], [enemies], [goals] and [nb_moves]*)
 
-type game_content = {
-  board : Board.t;
-  enemies : Enemy.t list;
-  goals : Goals.t;
-  nb_moves : int;
-}
-
-type game_profile = { id : int; name : string; content : game_content }
-
+type profile
 (** Type used to represent a game's profile with its [id], [name], [board],
     [ennemies], [goals], [nb_moves] *)
 
-type game = {
-  content : game_content;
-  player : Player.ingame_content;
-  coordinate_stack : coordinate Stack.t;
-}
+type t
 (** Type used to represente the game , it contain [content] the content of the
     game, [player], [coordinate_stack] the stack of coordinate the player wants
     to trigger *)
 
 (* Pretty printers *)
 
-val pp_game_content : Format.formatter -> game_content -> unit
-val pp_game_profile : Format.formatter -> game_profile -> unit
-val pp_game : Format.formatter -> game -> unit
+val pp_content : Format.formatter -> content -> unit
+val pp_profile : Format.formatter -> profile -> unit
+val pp : Format.formatter -> t -> unit
 
 (* Init functions *)
 
-val init_game_content :
-  Board.t -> Enemy.t list -> Goals.t -> int -> game_content
+val init_content : Board.t -> Enemy.t list -> Goals.t -> int -> content
 
-val init_game_profile : int -> string -> game_content -> game_profile
-(**[init_game_profile id name content] return a new game_profile initialized
+val init_profile : int -> string -> content -> profile
+(**[init_profile id name content] return a new game_profile initialized
    with [id], [name] and [content] *)
 
-val init_game : game_content -> Player.ingame_content -> game
-(** [init_game content player] return a new game associated to [content],
+val init : content -> Player.ingame_content -> t
+(** [init content player] return a new game associated to [content],
     [player] and an empty coordinate_stack *)
 
 (* Game functions *)
 
-val decrease_nb_moves : game -> game
-(** [decrease_nb_move game] return [game] with it nb_moves decrease by one *)
+val decrease_nb_moves : t -> t
+(** [decrease_nb_moves game] return [game] with it nb_moves decrease by one *)
 
-val has_lost : game -> bool
+val has_lost : t -> bool
 (** [has_lost game] return false if nb_moves > 0 *)
 
-val has_won : game -> bool
+val has_won : t -> bool
 (** [has_won game] return true if goals are completed *)
 
-val get_game_state : game -> state
+val get_game_state : t -> state
 (** [get_game_state game ] return the [state] of the game *)
 
-val update_coordinate_stack : coordinate -> game -> game
+val update_coordinate_stack : Coordinate.t -> t -> t
 (** [update_coordinate_stack coord game ] return a new game where the
     coordinate_stack is updated according to [coord] *)
 
-val update_game : game -> game * coordinate list
-(** [update_game game coords] return a updated [game] and the list of destructed
+val update : t -> t * Coordinate.t list
+(** [update game coords] return a updated [game] and the list of destructed
     cases coordinate sorted by y axe *)
 
-val fill_game_board : game -> coordinate list -> game * coordinate list
+val fill_game_board : t -> Coordinate.t list -> t * Coordinate.t list
 (** [fill_game_board g coords] fill the first line of coordinate of the game
     board, and returns the game with the rest of coordinates *)
 
-val get_goals : game -> Goals.t
+val get_goals : t -> Goals.t
 (** [get_goals game] return the goals list of the [game] *)
 
-val get_board : game -> Board.t
+val get_board : t -> Board.t
 (** [get_board game ] return the board of the [game] *)
 
-val get_nb_moves : game -> int
+val get_nb_moves : t -> int
 (** [get_nb_moves game] return the number of moves left of the [game] *)
 
-val get_coordinate_stack : game -> coordinate Stack.t
+val get_coordinate_stack : t -> Coordinate.t Stack.t
 (** [get_coordinate_stack game] return the coordiante_stack of the [game] *)
 
-val get_enemies : game -> Enemy.t list
+val get_enemies : t -> Enemy.t list
 (** [get_enemies game] return the enemies of the [game]*)
 
-val get_allies : game -> Ally.ingame_content list
+val get_allies : t -> Ally.ingame_content list
 (** [get_allis game] return the allies of the [game]*)
+
+val clear_coordinate_stack : t -> t
+(** [clear_coordinate_stack game ] return [game] with its coordinate_stack cleared *)

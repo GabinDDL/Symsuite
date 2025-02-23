@@ -1,14 +1,4 @@
-open Element
-
-type zone = Horizontal | Vertical | Cross | Square
-
-(** Type used to represent the zone that a booster take effect :
-    - [Horizontal] : a horizontal line
-    - [Vertical] : a vertical line
-    - [Cross] : a cross with the booster in the center
-    - [Square] : a square of 3x3 with the booster in the center*)
-
-type booster = Explosion of zone | Transform of zone * element
+type t = Explosion of Zone.t | Transform of Zone.t * Element.t
 
 (** type used to represent different type of booster:
     - [Explosion] : destroy/reduce the durability of tile/obstacle
@@ -16,15 +6,16 @@ type booster = Explosion of zone | Transform of zone * element
 
 (* To string *)
 
-val to_string_zone : zone -> string
-val to_string_booster : booster -> string
+val to_string : t -> string
 
 (* Pretty printer *)
 
-val pp_zone : Format.formatter -> zone -> unit
-val pp_booster : Format.formatter -> booster -> unit
+val pp : Format.formatter -> t -> unit
 
 (* Booster's function*)
 
-val init_booster_explosion : zone -> booster
-val init_booster_transform : zone -> element -> booster
+val init_explosion : Zone.t -> t
+(** [init_explosion zone] return a booster of type Explosion with a zone [zone]*)
+
+val init_transform : Zone.t -> Element.t -> t
+(** [init_transform zone] return a booster of type Transform with a zone [zone] *)

@@ -1,8 +1,5 @@
-open Element
-open Case
-
 type t = {
-  element : (element * int) list;
+  element : (Element.t * int) list;
   destructible : int option;
   basic_enemy : int option;
   boss_enemy : int option;
@@ -12,7 +9,7 @@ type t = {
 
 let pp_element_goals fmt lst =
   if List.is_empty lst then () else Format.fprintf fmt "Element :\n";
-  List.iter (fun (e, i) -> Format.fprintf fmt "- (%a, %d)\n" pp_element e i) lst
+  List.iter (fun (e, i) -> Format.fprintf fmt "- (%a, %d)\n" Element.pp e i) lst
 
 let pp_int_goal str fmt = function
   | None -> ()
@@ -64,7 +61,7 @@ let progress_element_goal clst (e, i) =
     else
       match lst with
       | [] -> (e, acc)
-      | Tile { element; _ } :: tl when element = e -> aux (acc - 1) tl
+      | Case.Tile t :: tl when Tile.get_element t = e -> aux (acc - 1) tl
       | _ :: tl -> aux acc tl
   in
   aux i clst
@@ -75,7 +72,7 @@ let progress_destructible_goal clst i =
     else
       match lst with
       | [] -> acc
-      | Obstacle _ :: tl -> aux (acc - 1) tl
+      | Case.Obstacle _ :: tl -> aux (acc - 1) tl
       | _ :: tl -> aux acc tl
   in
   aux i clst

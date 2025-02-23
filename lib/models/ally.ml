@@ -1,7 +1,3 @@
-open Element
-open Booster
-open Tile
-
 type category = Brute | Multiple
 
 type stat = { attack : int }
@@ -11,9 +7,9 @@ type profile = {
   name : string;
   category : category;
   level : int;
-  element : element;
+  element : Element.t;
   stat : stat;
-  booster : booster;
+  booster : Booster.t;
   can_use_limit : int;
 }
 
@@ -41,8 +37,8 @@ let pp_profile fmt = function
          - Stat : %a\n\
          - Booster : %a\n\
          - Limit : %d\n"
-        name pp_category category level pp_element element pp_stat stat
-        pp_booster booster can_use_limit
+        name pp_category category level Element.pp element pp_stat stat
+        Booster.pp booster can_use_limit
 
 let pp_ingame_content fmt = function
   | { profile; use_counter } ->
@@ -154,10 +150,11 @@ let update_counter content =
 
 let update_content content tlst =
   List.fold_left
-    (fun (ally, tile) { element = element_tile; boost = _ } ->
+    (fun (ally, tile) tile' ->
       (* Update the content until the end or the generation of a booster *)
       match tile with
-      | None when ally.profile.element = element_tile -> update_counter ally
+      | None when ally.profile.element = Tile.get_element tile' ->
+          update_counter ally
       | _ -> (ally, tile))
     (content, None) tlst
 
@@ -177,14 +174,13 @@ let update_content_list contents tlst =
 
 let count_same_element_of_tiles element tlst =
   List.fold_left
-    (fun acc { element = element_tile; boost = _ } ->
-      if element = element_tile then acc + 1 else acc)
+    (fun acc tile -> if element = Tile.get_element tile then acc + 1 else acc)
     0 tlst
 
 let get_damages_caused content tlst el el_opt =
   let c = count_same_element_of_tiles content.profile.element tlst in
   let a, b =
-    get_effectiveness_multiplicator content.profile.element el el_opt
+    Element.get_effectiveness_multiplicator content.profile.element el el_opt
   in
   a * c / b * content.profile.stat.attack
 

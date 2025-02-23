@@ -1,55 +1,50 @@
-open Stack
-open Coordinate
-open Case
-
 type state = Lost | Won | Ingame
 
-type game_content = {
+type content = {
   board : Board.t;
   enemies : Enemy.t list;
   goals : Goals.t;
   nb_moves : int;
 }
 
-type game_profile = { id : int; name : string; content : game_content }
+type profile = { id : int; name : string; content : content }
 
-type game = {
-  content : game_content;
+type t = {
+  content : content;
   player : Player.ingame_content;
-  coordinate_stack : coordinate Stack.t;
+  coordinate_stack : Coordinate.t Stack.t;
 }
 
 (* Pretty printers *)
 
-let pp_game_content fmt = function
+let pp_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
         Board.pretty_print board Enemy.pp_list enemies Goals.pretty_print goals
         nb_moves
 
-let pp_game_profile formatter = function
+let pp_profile formatter = function
   | { id; name; content } ->
       Format.fprintf formatter
         "@[<v>{ id = %d;@ name = \"%s\";@ content = @[%a@] }@]" id name
-        pp_game_content content
+        pp_content content
 
-let pp_game formatter = function
+let pp formatter = function
   | { content; player; coordinate_stack } ->
       Format.fprintf formatter
         "@[<v>{ content = @[%a@];@ player = @[%a@];@ coordinate_stack = @[%a@] \
          }@]"
-        pp_game_content content Player.pp_ingame_content player
-        (Stack.pp_stack pp_coordinate)
-        coordinate_stack
+        pp_content content Player.pp_ingame_content player
+        (Stack.pp Coordinate.pp) coordinate_stack
 
 (* Init functions *)
-let init_game_content board enemies goals nb_moves =
+let init_content board enemies goals nb_moves =
   { board; enemies; goals; nb_moves }
 
-let init_game_profile id name content = { id; name; content }
+let init_profile id name content = { id; name; content }
 
-let init_game content player_ig =
+let init content player_ig =
   { content; player = player_ig; coordinate_stack = Stack.empty }
 
 (* Game functions *)
@@ -57,8 +52,7 @@ let init_game content player_ig =
 let decrease_nb_moves game =
   {
     content =
-      init_game_content game.content.board game.content.enemies
-        game.content.goals
+      init_content game.content.board game.content.enemies game.content.goals
         (game.content.nb_moves - 1);
     player = game.player;
     coordinate_stack = game.coordinate_stack;
@@ -74,7 +68,7 @@ let update_coordinate_stack coordinate game =
   let new_coodinate_stack =
     let hd = Stack.peek game.coordinate_stack in
     match hd with
-    | Some el when equal el coordinate -> game.coordinate_stack
+    | Some el when Coordinate.equal el coordinate -> game.coordinate_stack
     | _ ->
         if Stack.is_in coordinate game.coordinate_stack then
           Stack.truncate coordinate game.coordinate_stack
@@ -88,7 +82,7 @@ let update_coordinate_stack coordinate game =
     }
   else game
 
-let update_game game =
+let update game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])
   else
@@ -103,12 +97,12 @@ let update_game game =
     let coords =
       List.sort
         (fun c1 c2 ->
-          if c1.y < c2.y then 1
-          else if c1.y > c2.y then -1
-          else Int.compare c1.x c2.x)
+          if c1.Coordinate.y < c2.Coordinate.y then 1
+          else if c1.Coordinate.y > c2.Coordinate.y then -1
+          else Int.compare c1.Coordinate.x c2.Coordinate.x)
         coords
     in
-    let tiles, _ = split_cases cases in
+    let tiles, _ = Case.split_cases cases in
     let new_player, boosts = Player.update_content game.player tiles in
 
     let new_board =
@@ -141,6 +135,7 @@ let fill_game_board game coords =
   let b, coords = Board.fill_by_step game.content.board coords in
   ({ game with content = { game.content with board = b } }, coords)
 
+let clear_coordinate_stack game = { game with coordinate_stack = [] }
 let get_goals g = g.content.goals
 let get_board g = g.content.board
 let get_nb_moves g = g.content.nb_moves

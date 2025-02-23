@@ -1,13 +1,11 @@
 open Raylib
-open Models.Element
-open Models.Game
 open Views
 
-type gamecontroller = { game : game; view : Gameview.t }
+type t = { game : Models.Game.t; view : Gameview.t }
 
-let init_gamecontroller game gameview = { game; view = gameview }
+let init game gameview = { game; view = gameview }
 
-let rec loop (gc : gamecontroller) textures =
+let rec loop (gc : t) textures =
   if window_should_close () then ()
   else
     let gv = gc.view in
@@ -16,8 +14,8 @@ let rec loop (gc : gamecontroller) textures =
     let action = Gameview.handle_event gv in
     let new_gc = handle_action action gc textures in
     (* TODO View for win and lose *)
-    if has_won new_gc.game then Format.printf "Win !\n"
-    else if has_lost new_gc.game then Format.printf "Lost...\n"
+    if Models.Game.has_won new_gc.game then Format.printf "Win !\n"
+    else if Models.Game.has_lost new_gc.game then Format.printf "Lost...\n"
     else loop new_gc textures
 
 and handle_action action gc textures =
@@ -26,15 +24,15 @@ and handle_action action gc textures =
   | UpdateGame ->
       (* update the game with coordina stack *)
       let new_game =
-        let g, coords = update_game gc.game in
+        let g, coords = Models.Game.update gc.game in
         (* Get the new game and coordinates of destructed cases *)
         Gameview.draw gv g textures;
         let rec fill_loop g = function
           (* Loop to refill progressively the board *)
-          | [] -> { g with coordinate_stack = [] }
+          | [] -> Models.Game.clear_coordinate_stack g
           | coords ->
               Unix.sleepf 0.1;
-              let g, coords = fill_game_board g coords in
+              let g, coords = Models.Game.fill_game_board g coords in
               Gameview.draw gv g textures;
               fill_loop g coords
         in
@@ -44,7 +42,7 @@ and handle_action action gc textures =
       { view = new_gameview; game = new_game }
   | UpdateCoordinateStack coord ->
       (* update of the coordinate stack *)
-      let new_game = update_coordinate_stack coord gc.game in
+      let new_game = Models.Game.update_coordinate_stack coord gc.game in
       { gc with game = new_game }
   | Menu ->
       trace_log (TraceLogLevel.to_int TraceLogLevel.Info) "TODO MENU ";
@@ -54,7 +52,7 @@ and handle_action action gc textures =
   | None -> gc
 
 (* Fonction principale *)
-let run =
+let run () =
   Random.self_init ();
   let screen_width = 500 in
   let screen_height = 800 in
@@ -101,7 +99,7 @@ let run =
   in
   let nb_moves = 8 in
   let enemy1 = Models.Enemy.init "miaou" Boss Leaf None 30 in
-  let game_content = init_game_content board [ enemy1 ] goals nb_moves in
+  let game_content = Models.Game.init_content board [ enemy1 ] goals nb_moves in
   let player = Models.Player.init "Bob" in
   let allies_profile =
     [
@@ -118,7 +116,7 @@ let run =
       player allies_profile
   in
   let player_ingame = Models.Player.init_ingame_content player in
-  let game = init_game game_content player_ingame in
+  let game = Models.Game.init game_content player_ingame in
   let boardview =
     Boardview.init grid_pos_x grid_pos_y grid_width grid_height grid_size
       Color.black
@@ -137,7 +135,7 @@ let run =
   let gameview =
     Gameview.init boardview goalsview nbmovesview enemiesview alliesview buttons
   in
-  let gamecontroller = init_gamecontroller game gameview in
+  let gamecontroller = init game gameview in
 
   (* Lancer la boucle principale *)
   loop gamecontroller textures;
