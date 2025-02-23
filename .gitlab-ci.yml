@@ -1,0 +1,41 @@
+stages:
+  - build
+  - format
+  - test
+### Build stage
+#
+# build the project and run its tests
+
+build:
+  stage: build
+
+  image: gabinddl/projetlong:latest
+
+  script:
+
+    - dune build
+
+### Test stage
+#
+# Check all the tests of the project pass
+format:
+  stage: format
+
+  image: gabinddl/projetlong:latest
+
+  script:
+    
+    - dune test
+
+### Format stage
+#
+# Check the formatting of the project
+format:
+  stage: format
+
+  image: gabinddl/projetlong:latest
+
+  script:
+
+    - dune build @fmt --auto-promote
+
