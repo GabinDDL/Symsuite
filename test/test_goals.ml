@@ -98,15 +98,15 @@ let test_progress_not_good_element () =
   let new_goals =
     Goals.progress goals_not_good_element
       [
-        Tile (Tile.init_tile Element.Dark None);
+        Tile (Tile.init Element.Dark None);
         Tile
-          (Tile.init_tile Element.Leaf
-             (Some (Booster.Explosion Booster.Horizontal)));
-        Tile (Tile.init_tile Element.Leaf None);
-        Tile (Tile.init_tile Element.Dark None);
+          (Tile.init Element.Leaf
+             (Some (Booster.Explosion Zone.Horizontal)));
+        Tile (Tile.init Element.Leaf None);
+        Tile (Tile.init Element.Dark None);
         Case.Obstacle Obstacle.Unbreakable;
-        Tile (Tile.init_tile Element.Dark None);
-        Tile (Tile.init_tile Element.Neutral None);
+        Tile (Tile.init Element.Dark None);
+        Tile (Tile.init Element.Neutral None);
       ]
       []
   in
@@ -117,7 +117,7 @@ let test_progress_not_good_element () =
 let test_progress_one_element () =
   let new_goals =
     Goals.progress goals_one_element
-      [ Tile (Tile.init_tile Element.Water None) ]
+      [ Tile (Tile.init Element.Water None) ]
       []
   in
   Alcotest.(check bool)
@@ -125,7 +125,7 @@ let test_progress_one_element () =
     (Goals.get_element_goals new_goals
     = [ (Element.Water, 2); (Element.Leaf, 7); (Element.Light, 1) ]);
   let new_goals =
-    Goals.progress new_goals [ Tile (Tile.init_tile Element.Water None) ] []
+    Goals.progress new_goals [ Tile (Tile.init Element.Water None) ] []
   in
   Alcotest.(check bool)
     "Test one element" true
@@ -133,7 +133,7 @@ let test_progress_one_element () =
     = [ (Element.Water, 1); (Element.Leaf, 7); (Element.Light, 1) ]);
 
   let new_goals =
-    Goals.progress new_goals [ Tile (Tile.init_tile Element.Leaf None) ] []
+    Goals.progress new_goals [ Tile (Tile.init Element.Leaf None) ] []
   in
   Alcotest.(check bool)
     "Test one element" true
@@ -144,15 +144,15 @@ let test_progress_few_elements () =
   let new_goals =
     Goals.progress goals_few_element
       [
-        Tile (Tile.init_tile Element.Leaf None);
-        Tile (Tile.init_tile Element.Leaf None);
-        Tile (Tile.init_tile Element.Light None);
-        Tile (Tile.init_tile Element.Dark None);
-        Tile (Tile.init_tile Element.Light None);
-        Tile (Tile.init_tile Element.Dark None);
-        Tile (Tile.init_tile Element.Leaf None);
-        Tile (Tile.init_tile Element.Light None);
-        Tile (Tile.init_tile Element.Light None);
+        Tile (Tile.init Element.Leaf None);
+        Tile (Tile.init Element.Leaf None);
+        Tile (Tile.init Element.Light None);
+        Tile (Tile.init Element.Dark None);
+        Tile (Tile.init Element.Light None);
+        Tile (Tile.init Element.Dark None);
+        Tile (Tile.init Element.Leaf None);
+        Tile (Tile.init Element.Light None);
+        Tile (Tile.init Element.Light None);
       ]
       []
   in
@@ -165,13 +165,13 @@ let test_progress_null_not_modified () =
   let new_goals =
     Goals.progress goals_null_not_modified
       [
-        Tile (Tile.init_tile Element.Fire None);
-        Tile (Tile.init_tile Element.Light None);
-        Tile (Tile.init_tile Element.Fire None);
-        Obstacle (Obstacle.init_breakable_obstacle 3);
-        Tile (Tile.init_tile Element.Fire None);
-        Tile (Tile.init_tile Element.Light None);
-        Obstacle (Obstacle.init_breakable_obstacle 1);
+        Tile (Tile.init Element.Fire None);
+        Tile (Tile.init Element.Light None);
+        Tile (Tile.init Element.Fire None);
+        Obstacle (Obstacle.init_breakable 3);
+        Tile (Tile.init Element.Fire None);
+        Tile (Tile.init Element.Light None);
+        Obstacle (Obstacle.init_breakable 1);
       ]
       [
         Enemy.init "Test1" Enemy.Boss Element.Fire (Some Element.Water) 1;
@@ -196,8 +196,8 @@ let test_is_all_finished () =
   let new_goals =
     Goals.progress goals_for_all_finished
       [
-        Tile (Tile.init_tile Element.Fire None);
-        Obstacle (Obstacle.init_breakable_obstacle 1);
+        Tile (Tile.init Element.Fire None);
+        Obstacle (Obstacle.init_breakable 1);
       ]
       []
   in
@@ -214,7 +214,7 @@ let test_is_all_finished () =
 
   let new_goals =
     Goals.progress new_goals
-      [ Tile (Tile.init_tile Element.Fire None) ]
+      [ Tile (Tile.init Element.Fire None) ]
       [ Enemy.init "Test4" Enemy.Boss Element.Fire None 1 ]
   in
   Alcotest.(check bool) "Test finished" true (Goals.is_all_finished new_goals)

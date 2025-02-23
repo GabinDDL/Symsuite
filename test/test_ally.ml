@@ -7,12 +7,12 @@ open Symsuite.Models
 let test_init_profile () =
   let a =
     Ally.init_profile "test" Ally.Brute Element.Fire
-      (Booster.Transform (Booster.Horizontal, Element.Fire))
+      (Booster.Transform (Zone.Horizontal, Element.Fire))
       (Ally.min_can_use_limit + 10)
   in
   let a_less_min_limit =
     Ally.init_profile "test2" Ally.Multiple Element.Leaf
-      (Booster.Explosion Booster.Cross)
+      (Booster.Explosion Zone.Cross)
       (Ally.min_can_use_limit - 10)
   in
   Alcotest.(check int) "Init level 1" 1 (Ally.get_level a);
