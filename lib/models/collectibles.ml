@@ -17,11 +17,14 @@ let get_silver_coins_number c = c.silver_coins
 
 (* Collectibles functions *)
 
-let increase_copper_coins c n = { c with copper_coins = c.copper_coins + n }
-let increase_silver_coins c n = { c with silver_coins = c.silver_coins + n }
+let increase_copper_coins c n =
+  if n > 0 then { c with copper_coins = c.copper_coins + n } else c
+
+let increase_silver_coins c n =
+  if n > 0 then { c with silver_coins = c.silver_coins + n } else c
 
 let decrease_copper_coins c n =
-  { c with copper_coins = max (c.copper_coins - n) 0 }
+  if n > 0 then { c with copper_coins = max (c.copper_coins - n) 0 } else c
 
 let decrease_silver_coins c n =
-  { c with silver_coins = max (c.silver_coins - n) 0 }
+  if n > 0 then { c with silver_coins = max (c.silver_coins - n) 0 } else c
