@@ -18,4 +18,5 @@ val init_explosion : Zone.t -> t
 (** [init_explosion zone] return a booster of type Explosion with a zone [zone]*)
 
 val init_transform : Zone.t -> Element.t -> t
-(** [init_transform zone] return a booster of type Transform with a zone [zone] *)
+(** [init_transform zone] return a booster of type Transform with a zone [zone]
+*)

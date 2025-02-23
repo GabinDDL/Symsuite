@@ -2,10 +2,12 @@ type state =
   | Lost
   | Won
   | Ingame
-      (** Type  used to represent a game's state , it has three state [Lost] , [Won] or [Ingame] *)
+      (** Type used to represent a game's state , it has three state [Lost] ,
+          [Won] or [Ingame] *)
 
 type content
-(** Type used to represent game's content with its [board], [enemies], [goals] and [nb_moves]*)
+(** Type used to represent game's content with its [board], [enemies], [goals]
+    and [nb_moves]*)
 
 type profile
 (** Type used to represent a game's profile with its [id], [name], [board],
@@ -27,12 +29,12 @@ val pp : Format.formatter -> t -> unit
 val init_content : Board.t -> Enemy.t list -> Goals.t -> int -> content
 
 val init_profile : int -> string -> content -> profile
-(**[init_profile id name content] return a new game_profile initialized
-   with [id], [name] and [content] *)
+(**[init_profile id name content] return a new game_profile initialized with
+   [id], [name] and [content] *)
 
 val init : content -> Player.ingame_content -> t
-(** [init content player] return a new game associated to [content],
-    [player] and an empty coordinate_stack *)
+(** [init content player] return a new game associated to [content], [player]
+    and an empty coordinate_stack *)
 
 (* Game functions *)
 
@@ -79,4 +81,5 @@ val get_allies : t -> Ally.ingame_content list
 (** [get_allis game] return the allies of the [game]*)
 
 val clear_coordinate_stack : t -> t
-(** [clear_coordinate_stack game ] return [game] with its coordinate_stack cleared *)
+(** [clear_coordinate_stack game ] return [game] with its coordinate_stack
+    cleared *)

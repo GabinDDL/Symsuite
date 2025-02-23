@@ -23,5 +23,4 @@ val trigger : t -> Booster.t -> t option
 (** [trigger tile booster] return a new tile after applying the booster *)
 
 val generate_random_element : unit -> t
-(** [generate_random_element ()] returns a random element tile without
-    boost *)
+(** [generate_random_element ()] returns a random element tile without boost *)

@@ -12,17 +12,16 @@ val pp : Format.formatter -> t -> unit
 (* Durability functions *)
 
 val init : int -> int -> t
-(** [init max_dura act_dura] initialize a durability with
-    max_durability and act_durability ( max_dura>=1 ,1 >= act_dura <= max+dura )
-*)
+(** [init max_dura act_dura] initialize a durability with max_durability and
+    act_durability ( max_dura>=1 ,1 >= act_dura <= max+dura ) *)
 
 val decrease : t -> t
-(** [decrease d ] return a new durability where [d] is decreased by
-    one if act_durability > 0 *)
+(** [decrease d ] return a new durability where [d] is decreased by one if
+    act_durability > 0 *)
 
 val increase : t -> t
-(** [increase d ] return a new durability where [d] is increased by
-    one if act_durability < max_durability *)
+(** [increase d ] return a new durability where [d] is increased by one if
+    act_durability < max_durability *)
 
 val is_depleted : t -> bool
 (** [is_depleted dura] return true if act_durability of [dura] = 0 *)

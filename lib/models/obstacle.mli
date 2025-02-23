@@ -37,8 +37,8 @@ val is_breakable : t -> bool
 (** [is_breakable obstacle] return true if [obstacle] is breakable *)
 
 val is_broken : t -> bool
-(** [is_broken obstacle] return true if the durability of [obstacle] is (inferior
-    or) equal to 0 *)
+(** [is_broken obstacle] return true if the durability of [obstacle] is
+    (inferior or) equal to 0 *)
 
 val get_durability : t -> int option
 (** [get_durability obstacle] return the durability of [obstacle] , None if
