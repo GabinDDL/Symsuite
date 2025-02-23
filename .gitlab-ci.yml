@@ -18,8 +18,8 @@ build:
 ### Test stage
 #
 # Check all the tests of the project pass
-format:
-  stage: format
+test:
+  stage: test
 
   image: gabinddl/projetlong:latest
 
