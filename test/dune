@@ -12,5 +12,6 @@
   test_ally
   test_collectibles
   test_enemy
-  test_goals)
+  test_goals
+  test_player)
  (libraries symsuite alcotest))
