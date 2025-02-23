@@ -31,8 +31,9 @@ let pretty_print fmt e =
      Stat : %a\n\
      Elements : %a\n\
      Pv remaining : %d\n\
-     Shield remaning : %d" e.name pp_category e.category pp_stat e.stat
-    pp_elements e.elements e.pv_remaining e.shield_remaining
+     Shield remaning : %d"
+    e.name pp_category e.category pp_stat e.stat pp_elements e.elements
+    e.pv_remaining e.shield_remaining
 
 let pp_list fmt enemies =
   List.iter (fun e -> Format.fprintf fmt "%a;" pretty_print e) enemies
