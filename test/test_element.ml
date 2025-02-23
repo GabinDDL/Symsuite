@@ -1,7 +1,7 @@
 open Alcotest
 open Symsuite.Models.Element
 
-(* Test de `is_strong_against` *)
+(* Test of `is_strong_against` *)
 let test_is_strong_against () =
   Alcotest.(check bool)
     "Fire is strong against Leaf" true
@@ -28,7 +28,7 @@ let test_is_strong_against () =
     "Water is not strong Water" false
     (is_strong_against Water Water)
 
-(* Test de `is_weak_against` *)
+(* Test of `is_weak_against` *)
 let test_is_weak_against () =
   Alcotest.(check bool)
     "Leaf is weak against Fire" true
@@ -52,7 +52,7 @@ let test_is_weak_against () =
     "Water is not weak against Fire" false
     (is_weak_against Water Fire)
 
-(* Test de `is_weak_against` *)
+(* Test of `is_weak_against` *)
 let test_get_effectiveness_multiplicator () =
   Alcotest.(check (pair int int))
     "Leaf against Fire None " (1, 2)
@@ -73,7 +73,7 @@ let test_get_effectiveness_multiplicator () =
     "Water against Neutral Leaf " (1, 2)
     (get_effectiveness_multiplicator Water Leaf (Some Neutral))
 
-(* Suite des tests *)
+(* Tests cases *)
 let () =
   Alcotest.run "Element Tests"
     [

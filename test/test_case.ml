@@ -1,18 +1,8 @@
 open Alcotest
+open Utils.Util_case
 open Symsuite.Models
 
-(* Cas de test : exemples fictifs *)
-let example_obstacle = Obstacle.init_unbreakable
-
-let example_tile =
-  (* Remplacez par une valeur réelle de type tile *) Tile.init Fire None
-
-(* Exemple d'instances de `case` *)
-let case_obstacle = Case.Obstacle example_obstacle
-let case_tile = Case.Tile example_tile
-let case_empty = Case.Empty
-
-(* Test de `is_obstacle` *)
+(* Test of `is_obstacle` *)
 let test_is_obstacle () =
   Alcotest.(check bool)
     "Obstacle detected" true
@@ -24,7 +14,7 @@ let test_is_obstacle () =
     "Empty is not obstacle" false
     (Case.is_obstacle case_empty)
 
-(* Test de `is_tile` *)
+(* Test of `is_tile` *)
 let test_is_tile () =
   Alcotest.(check bool) "Tile detected" true (Case.is_tile case_tile);
   Alcotest.(check bool)
@@ -32,7 +22,7 @@ let test_is_tile () =
     (Case.is_tile case_obstacle);
   Alcotest.(check bool) "Empty is not tile" false (Case.is_tile case_empty)
 
-(* Test de `is_empty` *)
+(* Test of `is_empty` *)
 let test_is_empty () =
   Alcotest.(check bool) "Empty detected" true (Case.is_empty case_empty);
   Alcotest.(check bool)
@@ -40,7 +30,7 @@ let test_is_empty () =
     (Case.is_empty case_obstacle);
   Alcotest.(check bool) "Tile is not empty" false (Case.is_empty case_tile)
 
-(* Test de `get_obstacle` *)
+(* Test of `get_obstacle` *)
 let test_get_obstacle () =
   Alcotest.(check (result (of_pp Obstacle.pp) string))
     "Obstacle returned" (Ok example_obstacle)
@@ -52,7 +42,7 @@ let test_get_obstacle () =
     "Empty is not obstacle" (Error "NotAnObstacle")
     (Case.get_obstacle case_empty)
 
-(* Test de `get_tile` *)
+(* Test of `get_tile` *)
 let test_get_tile () =
   Alcotest.(check (result (of_pp Tile.pp) string))
     "Tile returned" (Ok example_tile) (Case.get_tile case_tile);
@@ -62,7 +52,7 @@ let test_get_tile () =
   Alcotest.(check (result (of_pp Tile.pp) string))
     "Empty is not tile" (Error "NotATile") (Case.get_tile case_empty)
 
-(* Suite des tests *)
+(* Tests cases *)
 let () =
   Alcotest.run "Case Tests"
     [

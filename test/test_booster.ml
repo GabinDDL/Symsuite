@@ -1,2 +1,2 @@
-(* Suite des tests *)
+(* Tests cases *)
 let () = Alcotest.run "Booster Tests" []

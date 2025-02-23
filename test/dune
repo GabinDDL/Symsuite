@@ -1,11 +1,17 @@
+(include_subdirs qualified)
+
 (tests
  (names
-  test
   test_case
   test_tile
   test_booster
   test_element
   test_durability
   test_obstacle
-  test_stack)
+  test_stack
+  test_ally
+  test_collectibles
+  test_enemy
+  test_goals
+  test_player)
  (libraries symsuite alcotest))
