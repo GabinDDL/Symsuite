@@ -23,7 +23,7 @@ val init :
 
 (* Getters functions *)
 
-val get_element_goals : t -> (element * int) list
+val get_element_goals : t -> (Element.t * int) list
 val get_destructible_goal : t -> int option
 val get_basic_enemy_goal : t -> int option
 val get_boss_enemy_goal : t -> int option
