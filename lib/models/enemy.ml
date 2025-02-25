@@ -92,7 +92,8 @@ let decrease_pv e n = { e with pv_remaining = max 0 (e.pv_remaining - n) }
 let get_hurt e d =
   if has_shield e then
     let new_e = decrease_shield e d in
-    if has_shield new_e then new_e else decrease_pv e (d - e.shield_remaining)
+    if has_shield new_e then new_e
+    else decrease_pv new_e (d - e.shield_remaining)
   else decrease_pv e d
 
 let update_list enemies dmg =
