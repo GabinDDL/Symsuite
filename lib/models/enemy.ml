@@ -85,9 +85,9 @@ let has_shield e = e.shield_remaining > 0
 let is_dead e = e.pv_remaining = 0
 
 let decrease_shield e n =
-  { e with shield_remaining = max 0 e.shield_remaining - n }
+  { e with shield_remaining = max 0 (e.shield_remaining - n) }
 
-let decrease_pv e n = { e with pv_remaining = max 0 e.pv_remaining - n }
+let decrease_pv e n = { e with pv_remaining = max 0 (e.pv_remaining - n) }
 
 let get_hurt e d =
   if has_shield e then
