@@ -7,7 +7,7 @@ open Symsuite.Models
 let test_init_profile () =
   let a =
     Ally.init_profile "test" Ally.Brute Element.Fire
-      (Booster.Transform (Zone.Horizontal, Element.Fire))
+      (Booster.Transform Zone.Horizontal)
       (Ally.min_can_use_limit + 10)
   in
   let a_less_min_limit =

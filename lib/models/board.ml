@@ -234,10 +234,11 @@ let update_vertical_zone f b coord =
   in
   aux 0 []
 
-let update_transform e b c =
+let update_transform b c =
   match b.contents.(c.C.y).(c.C.x) with
   | Case.Tile t ->
-      b.contents.(c.C.y).(c.C.x) <- Case.Tile (Tile.init e (Tile.get_boost t));
+      b.contents.(c.C.y).(c.C.x) <-
+        Case.Tile (Tile.init (Tile.get_element t) (Tile.get_boost t));
       None
   | _ -> None
 
@@ -270,7 +271,7 @@ let update_zone f b coord = function
 
 let update_with_booster b coord = function
   | Booster.Explosion z -> update_zone update_explosion b coord z
-  | Booster.Transform (z, e) -> update_zone (update_transform e) b coord z
+  | Booster.Transform z -> update_zone update_transform b coord z
 
 let update_neighbors_obstacles b coord =
   let neighbours = get_strict_neighbours_coord coord in

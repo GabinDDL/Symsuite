@@ -22,9 +22,9 @@ let init elt boost_opt = { element = elt; boost = boost_opt }
 let get_element tile = tile.element
 let get_boost tile = tile.boost
 
-let trigger _ = function
+let trigger t = function
   | Booster.Explosion _ -> None
-  | Booster.Transform (_, elt) -> Some (init elt None)
+  | Booster.Transform _ -> Some (init t.element None)
 
 let generate_random_element () =
   { element = Element.generate_random_element (); boost = None }

@@ -81,9 +81,7 @@ let test_trigger_obstacle () =
     (Some (Breakable (Durability.init 10 9)))
     boosted_breakable;
 
-  let unboosted =
-    Obstacle.trigger breakable_obstacle (Transform (Cross, Fire))
-  in
+  let unboosted = Obstacle.trigger breakable_obstacle (Transform Cross) in
   Alcotest.(check (option (of_pp Obstacle.pp)))
     "Trigger transform on breakable" (Some breakable_obstacle) unboosted;
 
