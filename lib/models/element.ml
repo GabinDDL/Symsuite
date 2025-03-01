@@ -35,7 +35,7 @@ let is_weak_against elt elt2 =
   | _, _ -> is_strong_against elt2 elt
 
 let generate_random_element () =
-  let n = Random.int 4 in
+  let n = Random.int 5 in
   match n with 0 -> Water | 1 -> Fire | 2 -> Leaf | 3 -> Light | _ -> Dark
 
 let get_effectiveness_multiplicator elt elt1 elt2_opt =

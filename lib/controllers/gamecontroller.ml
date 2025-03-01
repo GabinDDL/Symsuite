@@ -78,7 +78,7 @@ let run () =
       (*3*)
       load_texture "resources/ui/dark.png";
       (*4*)
-      load_texture "resources/ui/forest.jpg";
+      load_texture "resources/ui/landscape.png";
       (*5*)
       load_texture "resources/ui/wood_texture.jpg";
       (*6*)
