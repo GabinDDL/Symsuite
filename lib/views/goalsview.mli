@@ -1,13 +1,10 @@
 open Raylib
 
-type t
-(** Type with
-    - [pos_x] : x coordinate at the top-left corner of the component
-    - [pos_y] : y coordinate at the top-left corner of the component
-    - [scale] : scale of the component *)
+module type S = sig
+  include View.View
+end
 
-val init : int -> int -> int -> t
-(** [init pos_x pos_y width height goals] *)
-
-val draw : t -> Models.Goals.t -> Texture.t array -> unit
-(** [draw goals textures ] draw the goals *)
+module Goalsview :
+  S
+    with type init_params = int * int * int
+    with type draw_params = Models.Goals.t * Texture.t array

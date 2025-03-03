@@ -1,82 +1,129 @@
 open Raylib
+open Models
 
-type action =
-  | UpdateGame
-  | UpdateCoordinateStack of Models.Coordinate.t
-  | Menu
-  | None
+module type S = sig
+  type action =
+    | UpdateGame
+    | UpdateCoordinateStack of Coordinate.t
+    | Menu
+    | None
+        (** type used to connect the view and the controller
+            - [UpdateGame] : asked to the controller to update the game
+            - [UpdatecoordinateStack] : asked to the controller to update the
+              coordinate stack
+            - [Menu] : asked to the controller to go back to menu *)
 
-type t = {
-  buttons : action Button.t list;
-  board_view : Boardview.t;
-  goals_view : Goalsview.t;
-  nb_moves_view : Nbmovesview.t;
-  enemies_view : Enemiesview.t;
-  allies_view : Alliesview.t;
-}
+  include View.ControllerView with type action := action
+end
 
-let init boardview goalsview nbmovesview enemiesview alliesview buttons =
-  {
-    buttons;
-    board_view = boardview;
-    goals_view = goalsview;
-    nb_moves_view = nbmovesview;
-    enemies_view = enemiesview;
-    allies_view = alliesview;
+module Gameview :
+  S
+    with type init_params =
+      Boardview.Boardview.t
+      * Goalsview.Goalsview.t
+      * Nbmovesview.Nbmovesview.t
+      * Enemiesview.Enemiesview.t
+      * Alliesview.Alliesview.t
+    with type draw_params = Game.t * Texture.t array = struct
+  type action =
+    | UpdateGame
+    | UpdateCoordinateStack of Coordinate.t
+    | Menu
+    | None
+
+  type t = {
+    buttons : action Button.t list;
+    board_view : Boardview.Boardview.t;
+    goals_view : Goalsview.Goalsview.t;
+    nb_moves_view : Nbmovesview.Nbmovesview.t;
+    enemies_view : Enemiesview.Enemiesview.t;
+    allies_view : Alliesview.Alliesview.t;
   }
+  (** [buttons] : list of buttons [board_view] : view of the board [goals_view]
+      : view of the goals [nb_moves_view] : view of the nb_moves [enemies_view]
+      : view of the enemies [allies_view] : view of the allies *)
 
-let draw_background (_ : t) textures =
-  let texture = textures.(5) in
-  draw_texture_ex texture (Vector2.create 0. 20.) 0. 1. Color.white
+  type init_params =
+    Boardview.Boardview.t
+    * Goalsview.Goalsview.t
+    * Nbmovesview.Nbmovesview.t
+    * Enemiesview.Enemiesview.t
+    * Alliesview.Alliesview.t
 
-let draw (gv : t) game textures =
-  begin_drawing ();
-  clear_background Color.raywhite;
-  draw_background gv textures;
-  Boardview.draw gv.board_view
-    (Models.Game.get_board game)
-    (Models.Game.get_coordinate_stack game)
-    textures;
-  Goalsview.draw gv.goals_view (Models.Game.get_goals game) textures;
-  Nbmovesview.draw gv.nb_moves_view (Models.Game.get_nb_moves game);
-  Enemiesview.draw gv.enemies_view (Models.Game.get_enemies game) textures;
-  Alliesview.draw gv.allies_view (Models.Game.get_allies game) textures;
-  Button.draw_list gv.buttons textures;
+  type draw_params = Game.t * Texture.t array
 
-  end_drawing ()
+  (* Gameview functions *)
 
-let handle_event (gv : t) =
-  let mouse_x = get_mouse_x () in
-  let mouse_y = get_mouse_y () in
-  let cell_width =
-    Boardview.get_width gv.board_view / Boardview.get_grid_size gv.board_view
-  in
-  let cell_height =
-    Boardview.get_height gv.board_view / Boardview.get_grid_size gv.board_view
-  in
-  let grid_x = (mouse_x - Boardview.get_pos_x gv.board_view) / cell_width in
-  let grid_y = (mouse_y - Boardview.get_pos_y gv.board_view) / cell_height in
-  let s =
-    Printf.sprintf " mouse pos : %d %d grid_pos : %d %d " mouse_x mouse_y grid_x
-      grid_y
-  in
-  draw_text s 0 0 20 Color.red;
-  let is_in_board =
-    Boardview.contain
-      (Vector2.create (float mouse_x) (float mouse_y))
-      gv.board_view
-    && grid_x >= 0
-    && grid_x < Boardview.get_grid_size gv.board_view
-    && grid_y >= 0
-    && grid_y < Boardview.get_grid_size gv.board_view
-  in
-  if is_mouse_button_down MouseButton.Left && is_in_board then
-    UpdateCoordinateStack { x = grid_x; y = grid_y }
-  else if is_mouse_button_released MouseButton.Left then
-    if is_in_board then UpdateGame
-    else
-      try
-        Button.trigger_list gv.buttons
-          (Vector2.create (float mouse_x) (float mouse_y))
-      with _ -> None
-  else None
+  let init (boardview, goalsview, nbmovesview, enemiesview, alliesview) =
+    let button1 =
+      Button.init (Config.Globals.screen_width - 100) 0 100 60 "Menu" Menu
+    in
+    let button2 =
+      Button.init (Config.Globals.screen_width - 210) 0 100 60 "Test" None
+    in
+    let buttons = [ button1; button2 ] in
+    {
+      buttons;
+      board_view = boardview;
+      goals_view = goalsview;
+      nb_moves_view = nbmovesview;
+      enemies_view = enemiesview;
+      allies_view = alliesview;
+    }
+
+  let draw_background (_ : t) textures =
+    let texture = textures.(5) in
+    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+
+  let draw (gv : t) (game, textures) =
+    begin_drawing ();
+    clear_background Color.raywhite;
+    draw_background gv textures;
+    Boardview.Boardview.draw gv.board_view
+      (Game.get_board game, Game.get_coordinate_stack game, textures);
+    Goalsview.Goalsview.draw gv.goals_view (Game.get_goals game, textures);
+    Nbmovesview.Nbmovesview.draw gv.nb_moves_view (Game.get_nb_moves game);
+    Enemiesview.Enemiesview.draw gv.enemies_view
+      (Game.get_enemies game, textures);
+    Alliesview.Alliesview.draw gv.allies_view (Game.get_allies game, textures);
+    Button.draw_list gv.buttons textures;
+
+    end_drawing ()
+
+  let handle_event (gv : t) =
+    let mouse_x = get_mouse_x () in
+    let mouse_y = get_mouse_y () in
+    let cell_width =
+      Boardview.Boardview.get_width gv.board_view
+      / Boardview.Boardview.get_grid_size gv.board_view
+    in
+    let cell_height =
+      Boardview.Boardview.get_height gv.board_view
+      / Boardview.Boardview.get_grid_size gv.board_view
+    in
+    let grid_x =
+      (mouse_x - Boardview.Boardview.get_pos_x gv.board_view) / cell_width
+    in
+    let grid_y =
+      (mouse_y - Boardview.Boardview.get_pos_y gv.board_view) / cell_height
+    in
+    let is_in_board =
+      Boardview.Boardview.contain
+        (Vector2.create (float mouse_x) (float mouse_y))
+        gv.board_view
+      && grid_x >= 0
+      && grid_x < Boardview.Boardview.get_grid_size gv.board_view
+      && grid_y >= 0
+      && grid_y < Boardview.Boardview.get_grid_size gv.board_view
+    in
+    if is_mouse_button_down MouseButton.Left && is_in_board then
+      UpdateCoordinateStack { x = grid_x; y = grid_y }
+    else if is_mouse_button_released MouseButton.Left then
+      if is_in_board then UpdateGame
+      else
+        try
+          Button.trigger_list gv.buttons
+            (Vector2.create (float mouse_x) (float mouse_y))
+        with _ -> None
+    else None
+end
