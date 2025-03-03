@@ -17,6 +17,11 @@ type t = {
 
 (* Pretty printers *)
 
+let pp_state fmt = function
+  | Lost -> Format.fprintf fmt "Lost"
+  | Won -> Format.fprintf fmt "Win"
+  | Ingame -> Format.fprintf fmt "Ingame"
+
 let pp_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt

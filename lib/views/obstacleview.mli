@@ -1,9 +1,11 @@
 open Raylib
 
-type t
+module type S = sig
+  include View.View
+end
 
-(* Obstacleview functions *)
-
-val draw :
-  Models.Obstacle.t -> int -> int -> int -> int -> Texture.t array -> unit
-(** [draw obstacle x_pos y_pos cell_width cell_height textures] draw the tile *)
+module Obstacleview :
+  S
+    with type init_params = unit
+    with type draw_params =
+      Models.Obstacle.t * int * int * int * int * Texture.t array

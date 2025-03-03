@@ -1,3 +1,3 @@
-open Symsuite.Controllers
+open Symsuite.Controllers.Menucontroller
 
-let _ = Gamecontroller.run ()
+let _ = Menucontroller.run (Menucontroller.init ())

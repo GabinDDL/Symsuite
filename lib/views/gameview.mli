@@ -1,39 +1,26 @@
 open Raylib
 
-type action =
-  | UpdateGame
-  | UpdateCoordinateStack of Models.Coordinate.t
-  | Menu
-  | None
-      (** type used to connect the view and the controller
-          - [UpdateGame] : asked to the controller to update the game
-          - [UpdatecoordinateStack] : asked to the controller to update the
-            coordinate stack
-          - [Menu] : asked to the controller to go back to menu *)
+module type S = sig
+  type action =
+    | UpdateGame
+    | UpdateCoordinateStack of Models.Coordinate.t
+    | Menu
+    | None
+        (** type used to connect the view and the controller
+            - [UpdateGame] : asked to the controller to update the game
+            - [UpdatecoordinateStack] : asked to the controller to update the
+              coordinate stack
+            - [Menu] : asked to the controller to go back to menu *)
 
-type t
-(** [screen_width] : the size of the game's window [screen_height] : the size of
-    the game's window [buttons] : list of buttons [board_view] : view of the
-    board [goals_view] : view of the goals [nb_moves_view] : view of the
-    nb_moves *)
+  include View.ControllerView with type action := action
+end
 
-(* Init functions *)
-
-val init :
-  Boardview.t ->
-  Goalsview.t ->
-  Nbmovesview.t ->
-  Enemiesview.t ->
-  Alliesview.t ->
-  action Button.t list ->
-  t
-(** [init screen_width screen_height board_view goalsview nb_moveview
-     enemiesview alliesview buttons] initialized a new gameview *)
-
-(* Gameview functions *)
-
-val draw : t -> Models.Game.t -> Texture.t array -> unit
-(** [draw game gameview] draw the view of the game *)
-
-val handle_event : t -> action
-(** [handle_event gameview] return an [action] *)
+module Gameview :
+  S
+    with type init_params =
+      Boardview.Boardview.t
+      * Goalsview.Goalsview.t
+      * Nbmovesview.Nbmovesview.t
+      * Enemiesview.Enemiesview.t
+      * Alliesview.Alliesview.t
+    with type draw_params = Models.Game.t * Texture.t array

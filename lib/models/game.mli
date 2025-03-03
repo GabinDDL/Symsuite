@@ -19,7 +19,7 @@ type t
     to trigger *)
 
 (* Pretty printers *)
-
+val pp_state : Format.formatter -> state -> unit
 val pp_content : Format.formatter -> content -> unit
 val pp_profile : Format.formatter -> profile -> unit
 val pp : Format.formatter -> t -> unit
