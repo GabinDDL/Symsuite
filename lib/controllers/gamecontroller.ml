@@ -94,6 +94,26 @@ module Gamecontroller :
         (*7*)
         load_texture "resources/ui/obstacle.png";
         (*8*)
+        load_texture "resources/ui/leaf_basic_enemy.png";
+        (*9*)
+        load_texture "resources/ui/leaf_boss_enemy.png";
+        (*10*)
+        load_texture "resources/ui/light_basic_enemy.png";
+        (*11*)
+        load_texture "resources/ui/light_boss_enemy.png";
+        (*12*)
+        load_texture "resources/ui/water_basic_enemy.png";
+        (*13*)
+        load_texture "resources/ui/water_boss_enemy.png";
+        (*14*)
+        load_texture "resources/ui/fire_basic_enemy.png";
+        (*15*)
+        load_texture "resources/ui/fire_boss_enemy.png";
+        (*16*)
+        load_texture "resources/ui/dark_basic_enemy.png";
+        (*17*)
+        load_texture "resources/ui/dark_boss_enemy.png";
+        (*18*)
       |]
     in
 
