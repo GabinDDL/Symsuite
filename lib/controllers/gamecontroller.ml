@@ -142,6 +142,16 @@ module Gamecontroller :
         (*31*)
         load_texture "resources/ui/square_zone.png";
         (*32*)
+        load_texture "resources/ui/leaf_ally.png";
+        (*33*)
+        load_texture "resources/ui/light_ally.png";
+        (*34*)
+        load_texture "resources/ui/water_ally.png";
+        (*35*)
+        load_texture "resources/ui/fire_ally.png";
+        (*36*)
+        load_texture "resources/ui/dark_ally.png";
+        (*37*)
       |]
     in
 
