@@ -114,6 +114,34 @@ module Gamecontroller :
         (*17*)
         load_texture "resources/ui/dark_boss_enemy.png";
         (*18*)
+        load_texture "resources/ui/leaf_explosion_booster.png";
+        (*19*)
+        load_texture "resources/ui/leaf_transform_booster.png";
+        (*20*)
+        load_texture "resources/ui/light_explosion_booster.png";
+        (*21*)
+        load_texture "resources/ui/light_transform_booster.png";
+        (*22*)
+        load_texture "resources/ui/water_explosion_booster.png";
+        (*23*)
+        load_texture "resources/ui/water_transform_booster.png";
+        (*24*)
+        load_texture "resources/ui/fire_explosion_booster.png";
+        (*25*)
+        load_texture "resources/ui/fire_transform_booster.png";
+        (*26*)
+        load_texture "resources/ui/dark_explosion_booster.png";
+        (*27*)
+        load_texture "resources/ui/dark_transform_booster.png";
+        (*28*)
+        load_texture "resources/ui/horizontal_zone.png";
+        (*29*)
+        load_texture "resources/ui/vertical_zone.png";
+        (*30*)
+        load_texture "resources/ui/cross_zone.png";
+        (*31*)
+        load_texture "resources/ui/square_zone.png";
+        (*32*)
       |]
     in
 
