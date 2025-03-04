@@ -38,16 +38,16 @@ module Enemiesview :
            * (10 * scale) / Enemy.get_shield enemy
        in
        draw_line_ex
-         (Vector2.create (float x_pos) (float y_pos))
-         (Vector2.create (float shield_bar_length) (float y_pos))
+         (Vector2.create (float (x_pos + 23)) (float y_pos))
+         (Vector2.create (float (shield_bar_length + 23)) (float y_pos))
          10. Color.blue);
     if Enemy.get_pv_remaining enemy > 0 then
       let life_bar_length =
         x_pos + (Enemy.get_pv_remaining enemy * 10 * scale / Enemy.get_pv enemy)
       in
       draw_line_ex
-        (Vector2.create (float x_pos) (float (y_pos + 10)))
-        (Vector2.create (float life_bar_length) (float (y_pos + 10)))
+        (Vector2.create (float (x_pos + 23)) (float (y_pos + 10)))
+        (Vector2.create (float (life_bar_length + 23)) (float (y_pos + 10)))
         10. Color.red
 
   let draw_enemy_font enemy x_pos y_pos scale textures =

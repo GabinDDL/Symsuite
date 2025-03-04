@@ -52,7 +52,7 @@ struct
     in
     let goalsview = Goalsview.init (2, 30, 20) in
     let nbmovesview =
-      Nbmovesview.init (Config.Globals.screen_width - 200, 100)
+      Nbmovesview.init (Config.Globals.screen_width - 200, 70)
     in
     let enemiesview = Enemiesview.init (120, 150, 20) in
     let alliesview = Alliesview.init (30, 370, 15) in
