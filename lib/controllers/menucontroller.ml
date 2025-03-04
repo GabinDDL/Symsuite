@@ -76,6 +76,7 @@ struct
 
   let run (mc : t) =
     Random.self_init ();
+    Raylib.set_trace_log_level None;
     init_window Config.Globals.screen_width Config.Globals.screen_height
       "Symsuite";
     set_target_fps 60;
