@@ -58,10 +58,7 @@ module Gameview :
     let button1 =
       Button.init (Config.Globals.screen_width - 100) 0 100 60 "Menu" Menu
     in
-    let button2 =
-      Button.init (Config.Globals.screen_width - 210) 0 100 60 "Test" None
-    in
-    let buttons = [ button1; button2 ] in
+    let buttons = [ button1 ] in
     {
       buttons;
       board_view = boardview;
