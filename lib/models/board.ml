@@ -274,7 +274,9 @@ let update_zone f b coord = function
 
 let update_with_booster b coord element = function
   | Booster.Explosion z -> update_zone (update_explosion element) b coord z
-  | Booster.Transform z -> update_zone (update_transform element) b coord z
+  | Booster.Transform z ->
+      b.contents.(coord.C.y).(coord.C.x) <- Tile (Tile.init element None);
+      update_zone (update_transform element) b coord z
 
 let update_neighbors_obstacles b coord =
   let neighbours = get_strict_neighbours_coord coord in
