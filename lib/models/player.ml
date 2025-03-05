@@ -76,16 +76,15 @@ let update_content p tlst =
 let get_damage_allies_caused p tlst el el_opt =
   Ally.get_damages_caused_of_list p.allies tlst el el_opt
 
-let get_damage_allies_cause_on_enemies p tlst enemies =
-  List.fold_left
-    (fun acc e ->
+let get_damage_allies_cause_on_first_enemy p tlst enemies =
+  match enemies with
+  | [] -> 0
+  | e :: _ ->
       get_damage_allies_caused p tlst (Enemy.get_element1 e)
         (Enemy.get_possible_element2 e)
-      + acc)
-    0 enemies
 
 let get_damage_player_caused p tlst = List.length tlst * p.profile.stat.attack
 
 let get_damages_caused p tlst enemies =
   get_damage_player_caused p tlst
-  + get_damage_allies_cause_on_enemies p tlst enemies
+  + get_damage_allies_cause_on_first_enemy p tlst enemies
