@@ -38,3 +38,10 @@ Tests (see TODOs last week )
 TODO
 
 [ ] Minimal GUI at least to "see" the state of a game
+
+
+## 05/03/2025 Bernardi
+
+TODO
+
+[ ] Continuez.
