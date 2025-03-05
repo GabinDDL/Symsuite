@@ -179,7 +179,7 @@ let update_cross_zone f b coord =
     (* Update diagonal zone considering the condition and the update for x *)
     if condition b x || y >= b.dim.height then acc
     else
-      let c = C.{ x; y = coord.y } in
+      let c = C.{ x; y } in
       match f b c with
       | None ->
           update_diagonal_cases condition update_x (update_x x) (y + 1) acc
@@ -209,7 +209,7 @@ let update_cross_zone f b coord =
       acc
   else
     update_diagonal_cases condition_x_right update_x_right
-      (b.dim.width - 1 - coord.y)
+      (b.dim.width - coord.C.x - 1 - coord.y)
       0 acc
 
 let update_horizontal_zone f b coord =
@@ -234,11 +234,14 @@ let update_vertical_zone f b coord =
   in
   aux 0 []
 
-let update_transform b c =
+let update_transform element b c =
   match b.contents.(c.C.y).(c.C.x) with
   | Case.Tile t ->
       b.contents.(c.C.y).(c.C.x) <-
-        Case.Tile (Tile.init (Tile.get_element t) (Tile.get_boost t));
+        Case.Tile (Tile.init element (Tile.get_boost t));
+      None
+  | Case.Empty ->
+      b.contents.(c.C.y).(c.C.x) <- Case.Tile (Tile.init element None);
       None
   | _ -> None
 
@@ -255,7 +258,7 @@ let update_obstacle_after_hit b c = function
         None)
   | _ -> None
 
-let update_explosion b c =
+let update_explosion _ b c =
   match b.contents.(c.C.y).(c.C.x) with
   | Case.Tile _ as case ->
       b.contents.(c.C.y).(c.C.x) <- Empty;
@@ -269,9 +272,11 @@ let update_zone f b coord = function
   | Zone.Cross -> update_cross_zone f b coord
   | Zone.Square -> update_square_zone f b coord
 
-let update_with_booster b coord = function
-  | Booster.Explosion z -> update_zone update_explosion b coord z
-  | Booster.Transform z -> update_zone update_transform b coord z
+let update_with_booster b coord element = function
+  | Booster.Explosion z -> update_zone (update_explosion element) b coord z
+  | Booster.Transform z ->
+      b.contents.(coord.C.y).(coord.C.x) <- Tile (Tile.init element None);
+      update_zone (update_transform element) b coord z
 
 let update_neighbors_obstacles b coord =
   let neighbours = get_strict_neighbours_coord coord in
@@ -292,11 +297,39 @@ let update_with_coord b coord =
           b.contents.(coord.C.y).(coord.C.x) <- Empty;
           let obstacles = update_neighbors_obstacles b coord in
           (t, coord) :: obstacles
-      | Some boost -> update_with_booster b coord boost)
+      | Some boost -> update_with_booster b coord (Tile.get_element t') boost)
   | _ -> []
 
+let separate_tiles b coords =
+  let rec aux accTile accExpl accTransf = function
+    | [] -> (accTile, accExpl, accTransf)
+    | c :: tl -> (
+        match b.contents.(c.C.y).(c.C.x) with
+        | Tile t -> (
+            match Tile.get_boost t with
+            | None -> aux (c :: accTile) accExpl accTransf tl
+            | Some (Booster.Explosion _) ->
+                aux accTile (c :: accExpl) accTransf tl
+            | Some (Booster.Transform _) ->
+                aux accTile accExpl (c :: accTransf) tl)
+        | _ -> aux accTile accExpl accTransf tl)
+  in
+  aux [] [] [] coords
+
 let update b coords =
-  (b, List.fold_left (fun acc c -> update_with_coord b c @ acc) [] coords)
+  let tiles, expl, transf = separate_tiles b coords in
+  let update_with_tiles =
+    List.fold_left (fun acc c -> update_with_coord b c @ acc) [] tiles
+  in
+  let update_with_expl =
+    List.fold_left
+      (fun acc c -> update_with_coord b c @ acc)
+      update_with_tiles expl
+  in
+  ( b,
+    List.fold_left
+      (fun acc c -> update_with_coord b c @ acc)
+      update_with_expl transf )
 
 let rec try_to_fill_with b c cf =
   match b.contents.(cf.C.y).(cf.C.x) with
@@ -332,7 +365,7 @@ let fill_by_step b clst =
     | hd :: tl ->
         if contain_empty_upside b hd then aux (hd :: acc) tl
         else (
-          fill_case b hd;
+          if Case.is_empty b.contents.(hd.C.y).(hd.C.x) then fill_case b hd;
           aux acc tl)
   in
   aux [] clst
