@@ -1,0 +1,110 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{minted}
+
+\title{Rapport d'Avancement du Projet}
+\author{Gabin Dudillieu, Michel Lin}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+\subsection{Objectif du projet}
+
+Le sujet du projet est l'implémentation d'un jeu existant en OCaml appelé \textit{\href{https://bestfiends.com/}{Best Fiends}}, qui est un jeu de "tile-matching".
+L'objectif est non seulement de développer ce jeu, mais aussi de mettre en place un projet structuré avec des tests unitaires, une intégration continue (CI) et des bonnes pratiques de développement logiciel.
+
+\subsection{Métriques du projet}
+
+Pour nous, notre projet est un succès si il est jouable sans erreur ou plantage du code, et si il comporte une interface graphique minimale pour pouvoir utiliser les fonctionnalités que l'on
+aurait implémenté. Aussi, nous devons avoir réussis à concevoir un code testé et testable, documenté et réutilisable si jamais nous ou quelqu'un d'autre voulons le reprendre.
+Actuellement, nous pensons avoir remplis les objectifs que nous nous sommes fixés malgré les quelques retards et problèmes rencontrés pour l'implémentation de certaines fonctionnalités.
+
+\section{Implémentation}
+\subsection{Réalisation du projet}
+
+Nous travaillons en binôme et organisons une réunion hebdomadaire pour répartir les tâches et suivre l’avancement du projet.
+L’utilisation de Git est au cœur de notre workflow : chaque modification majeure est soumise via une merge request, qui doit être validée par l'autre membre avant intégration.
+En cas de problème, nous utilisons les commentaires sur Git pour communiquer efficacement et résoudre les éventuelles difficultés.
+
+\subsection{Logiciel codé}
+
+Nous avons conçu un jeu jouable avec une interface graphique. Il commence par un menu permettant de lancer une partie. Pendant le jeu, s'affichent : des alliés avec un compteur décroissant, des ennemis avec une barre de vie et de bouclier, des objectifs à atteindre, un nombre de mouvements limité, ainsi qu’un plateau où sélectionner des tuiles adjacentes selon leur élément et gérer des obstacles.
+Si le compteur d’un allié atteint 0, un bonus est généré, transformant ou détruisant les tuiles selon une zone d'effet (\texttt{horizontal}, \texttt{vertical}, \texttt{croix}, \texttt{carré}). Un ennemi éliminé peut remplir un objectif. La partie est perdue si les mouvements s'épuisent et gagnée si tous les objectifs sont complétés. Un écran de fin permet alors de relancer ou quitter le jeu à tout moment.
+
+\subsection{Structure du projet}
+
+Notre projet est partagé en 3 sections : les modeles, les vues et les controleurs.
+
+\subsubsection{Modeles}
+
+Les modèles sont composés de plusieurs modules interconnectés. Le principal est le module \texttt{Game}, qui représente une partie. Il inclut le type d'état du jeu, son profil et son contenu, ainsi que plusieurs méthodes permettant de mettre à jour la partie.
+
+\paragraph{Définition d'une instance de \texttt{Game}}
+
+Une instance de \texttt{Game} est définie par un \textbf{profil} (avec un \texttt{id}, un \texttt{nom} et un \texttt{contenu}) et plusieurs éléments composant son \textbf{contenu}.
+Le \textbf{plateau de jeu (Board)} est constitué d'un ensemble de \texttt{Cases} et de ses dimensions. Il peut être mis à jour selon les actions du joueur (mouvement, destruction, remplissage, etc.). Une \texttt{Case} peut être un \textbf{Obstacle} (destructible ou non), une \textbf{Tuile} (contenant un \texttt{Élément} et un \texttt{Booster} de type \texttt{Transform} ou \texttt{Explosion}, avec une zone d'impact \texttt{Horizontal}, \texttt{Vertical}, \texttt{Cross} ou \texttt{Square}), une \textbf{Case vide} (à remplir) ou une \textbf{Case non jouable}.
+Les \textbf{ennemis} possèdent un \texttt{nom}, des \texttt{statistiques} et appartiennent à la catégorie \texttt{Boss} ou \texttt{Classic}. Ils ont un ou deux \texttt{Éléments}, ainsi que des points de \texttt{vie} et de \texttt{bouclier} pouvant être décrémentés. Un ennemi est considéré comme \texttt{mort} lorsque ses points de vie atteignent zéro.
+Les \textbf{objectifs (Goals)} concernent soit la destruction de tuiles spécifiques, soit l'élimination d'ennemis donnés. Le jeu suit également un \textbf{compteur de mouvements}, décrémenté à chaque action du joueur.
+Une Game contient le type de l'état de jeu, qui est récupérable par une méthode, et qui peut être Win si le joueur a remplis les objectifs, Lose si il n'y a plus assez de mouvements au joueur, ou en cours sinon.
+
+\paragraph{Structure du Joueur et des Alliés}
+
+Une instance de \texttt{Game} contient aussi les données du \textbf{joueur (Player)} et de ses \textbf{alliés (Allies)}.
+Le \textbf{joueur} possède un \texttt{profil} (\texttt{nom} et \texttt{statistiques}) ainsi qu'un inventaire hors jeu incluant ses \texttt{Alliés} et ses \texttt{Collectibles} (bourse avec \texttt{pièces de cuivre} et \texttt{pièces d'argent}).
+Un \textbf{allié} est défini par un \texttt{profil} (\texttt{nom}, \texttt{statistiques}, \texttt{catégorie} \texttt{Brute} ou \texttt{Multiple}, \texttt{niveau}, \texttt{Élément} et \texttt{Booster générable}). La génération du Booster dépend du nombre de tuiles de son élément collectées. En jeu, il possède un \texttt{compteur} pour la génération du Booster.
+
+\subsubsection{Vues}
+
+Dans notre projet, les modules dédiés aux vues suivent une structure uniforme, chacun étant lié à un modèle spécifique. Chaque module suit une syntaxe standardisée comprenant au minimum les deux méthodes : \textbf{init}, qui initialise les données et structures nécessaires, et \textbf{draw}, qui assure le rendu graphique.
+Les modules possédant une vue sont : \texttt{Allies}, \texttt{Game}, \texttt{Board}, \texttt{Case}, \texttt{Enemies}, \texttt{Goals}, \texttt{NbMoves}, \texttt{Obstacles} et \texttt{Tiles}.
+Le module \texttt{Button} constitue une exception puisqu'il repose sur un élément externe de la bibliothèque \textbf{Raygui}.
+
+\subsubsection{Controleurs}
+
+Il existe plusieurs contrôleurs correspondant aux grandes étapes du jeu, chacun étant composé des éléments minimaux suivants : un type pour les paramètres d'initialisation, un pour le résultat d'un run, ainsi que des méthodes pour l'initialisation et l'exécution du contrôleur.
+
+Il y a un contrôleur pour le menu, un autre pour la partie en cours et un dernier pour la fin de jeu. Chacun est composé des vues nécessaires ainsi que des modèles associés.
+
+\subsection{Représentation des données}
+
+La majorité des données de notre projet sont représentées par des modules, utilisant des types sommes ou des enregistrements pour structurer les informations stockées.  
+Pour représenter les coordonnées des mouvements du joueur, nous avons opté pour une modélisation sous forme de pile. Cela permet un accès rapide au dernier élément ajouté afin de le comparer avec une nouvelle coordonnée potentielle et de retirer efficacement les éléments précédents si le joueur repasse sur une tuile déjà sélectionnée.  
+Concernant le \texttt{Board}, nous avons initialement utilisé des listes avant d'opter pour une structure en tableau (\texttt{array} de \texttt{array} de cases), facilitant un accès direct aux éléments en temps constant. Nous travaillons actuellement à remplacer cette approche par l'utilisation de monades d'état, afin de simuler les effets de bord offerts par les tableaux tout en conservant un modèle purement fonctionnel.
+
+\subsection{Technologies utilisées}
+\begin{itemize}
+    \item Opam : Notre projet utilise \texttt{Opam} comme gestionnaire de paquets pour gérer les dépendances et faciliter l’installation des bibliothèques OCaml.
+	\item Raylib : Pour la partie graphique de notre projet,
+	      nous avons longuement hésité entre \textit{Raylib} , \textit{SDL} et \textit{Js\_of\_OCaml}.
+	      Bien que \textit{Js\_of\_OCaml} permette de compiler du code OCaml en JavaScript et d'exécuter le jeu directement dans un navigateur,
+	      nous avons finalement opté pour \textit{Raylib}.
+    \item Alcotest : Pour les tests, nous avons intégré \texttt{Alcotest}, une bibliothèque permettant d’écrire et d’exécuter des tests unitaires de manière structurée et lisible.
+    \item Ocamldoc : Nous utilisons \texttt{Ocamldoc} pour générer automatiquement la documentation de notre code à partir des commentaires structurés, facilitant ainsi la compréhension et la maintenance du projet.
+\end{itemize}
+
+
+
+\section{Jalons}
+
+\subsection{Organisation temporelle des tâches}
+\begin{figure}[H]
+	\hspace{-3.5cm} % Ajoute un espace horizontal avant l'image
+	\includegraphics[width=1.6\textwidth]{sch_org_temp.png}
+	\caption{Schéma initial d'organisation temporelle du projet}
+	\label{fig:mon-image}
+\end{figure}
+
+\subsection{Tâches déjà terminées}
+\begin{figure}[H]
+	\hspace{-3.5cm} % Ajoute un espace horizontal avant l'image
+	\includegraphics[width=1.6\textwidth]{sch_org_temp_mi_projet.png}
+	\caption{Schéma d'organisation temporelle du projet effectué jusqu'à maintenant}
+	\label{fig:mon-image}
+\end{figure}
+
+\end{document}
