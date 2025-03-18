@@ -8,7 +8,7 @@ type t = {
 (* Pretty printers *)
 
 let pp_element_goals fmt lst =
-  if List.is_empty lst then () else Format.fprintf fmt "Element :\n";
+  if lst = [] then () else Format.fprintf fmt "Element :\n";
   List.iter (fun (e, i) -> Format.fprintf fmt "- (%a, %d)\n" Element.pp e i) lst
 
 let pp_int_goal str fmt = function
