@@ -26,8 +26,10 @@ let pp_content fmt = function
   | { board; enemies; goals; nb_moves } ->
       Format.fprintf fmt
         "@[<v>{@;board = %a;@;enemies = %a;@;goals = %a;@;nb_moves = %d;@;}@]"
-        Board.pretty_print board Enemy.pp_list enemies Goals.pretty_print goals
-        nb_moves
+        (fun fmt board ->
+          let _, _ = State.run (Board.pretty_print fmt) board in
+          ())
+        board Enemy.pp_list enemies Goals.pretty_print goals nb_moves
 
 let pp_profile formatter = function
   | { id; name; content } ->
@@ -79,7 +81,10 @@ let update_coordinate_stack coordinate game =
           Stack.truncate coordinate game.coordinate_stack
         else Stack.push coordinate game.coordinate_stack
   in
-  if Board.is_correct_move game.content.board new_coodinate_stack then
+  let correct_move, _ =
+    State.run (Board.is_correct_move new_coodinate_stack) game.content.board
+  in
+  if correct_move then
     {
       content = game.content;
       player = game.player;
@@ -91,8 +96,8 @@ let update game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])
   else
-    let new_board, cases_and_coords =
-      Board.update game.content.board game.coordinate_stack
+    let cases_and_coords, new_board =
+      State.run (Board.update game.coordinate_stack) game.content.board
     in
     let cases, coords =
       List.fold_left
@@ -112,7 +117,9 @@ let update game =
 
     let new_board =
       List.fold_left
-        (fun acc (element, boost) -> Board.add_booster acc element boost)
+        (fun acc (element, boost) ->
+          let (), new_board = State.run (Board.add_booster element boost) acc in
+          new_board)
         new_board boosts
     in
     let damages =
@@ -137,7 +144,7 @@ let update game =
       coords )
 
 let fill_game_board game coords =
-  let b, coords = Board.fill_by_step game.content.board coords in
+  let coords, b = State.run (Board.fill_by_step coords) game.content.board in
   ({ game with content = { game.content with board = b } }, coords)
 
 let clear_coordinate_stack game = { game with coordinate_stack = [] }
