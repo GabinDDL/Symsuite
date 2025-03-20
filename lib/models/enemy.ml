@@ -1,3 +1,5 @@
+open Parsers
+
 type category = Boss | Basic
 type stat = { pv : int; shield : int }
 type elements = { element1 : Element.t; element2 : Element.t option }
@@ -67,6 +69,42 @@ let init name category element1 element2 level =
     pv_remaining = stat.pv;
     shield_remaining = stat.shield;
   }
+
+let init_default_enemies () = [ init "Arbos" Boss Leaf None 30 ]
+
+let parse_category = function
+  | EnemiesAST.Basic -> Basic
+  | EnemiesAST.Boss -> Boss
+
+let parse_element = function
+  | EnemiesAST.Fire -> Element.Fire
+  | EnemiesAST.Water -> Element.Water
+  | EnemiesAST.Leaf -> Element.Leaf
+  | EnemiesAST.Dark -> Element.Dark
+  | EnemiesAST.Light -> Element.Light
+
+let parse_enemies (enemies : EnemiesAST.enemy list) =
+  Result.ok
+    (List.map
+       (fun (e : EnemiesAST.enemy) ->
+         let category = parse_category e.category in
+         let element1 = parse_element e.element1 in
+         let element2 =
+           Option.bind e.element2 (fun e -> Some (parse_element e))
+         in
+         init e.name category element1 element2 e.level)
+       enemies)
+
+let init_enemies level =
+  let e = Fileparser.Parser.get_level_enemies level in
+  let e = Result.bind e (fun enemies -> parse_enemies enemies) in
+  match e with
+  | Result.Ok e -> e
+  | Result.Error s ->
+      Format.fprintf Format.err_formatter "%s\n" s;
+      Format.fprintf Format.err_formatter "Initialising default enemies...\n";
+      Format.pp_print_flush Format.err_formatter ();
+      init_default_enemies ()
 
 (* Getter functions *)
 

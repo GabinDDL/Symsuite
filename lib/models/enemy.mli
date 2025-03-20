@@ -19,6 +19,9 @@ val init : string -> category -> Element.t -> Element.t option -> int -> t
     initialized with [name], [type], [resistance] and [weakness]. Its stats are
     calculated according to the level given. *)
 
+val init_enemies : int -> t list
+(* [init_enemies level] returns enemies of [level] *)
+
 (* Getter functions *)
 
 val get_name : t -> string

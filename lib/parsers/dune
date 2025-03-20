@@ -3,11 +3,11 @@
 (library
  (name parsers)
  (libraries menhirLib sexplib dune-site)
- (modules parserboard boardAST)
+ (modules parserboard boardAST parserenemies enemiesAST)
  (preprocess
   (pps ppx_sexp_conv)))
 
 (menhir
- (modules parserboard)
+ (modules parserboard parserenemies)
  (infer true)
  (flags --explain --table))
