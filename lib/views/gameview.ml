@@ -14,6 +14,8 @@ module type S = sig
             - [Menu] : asked to the controller to go back to menu *)
 
   include View.ControllerView with type action := action
+
+  val default : unit -> t
 end
 
 module Gameview :
@@ -83,7 +85,7 @@ module Gameview :
     Enemiesview.Enemiesview.draw gv.enemies_view
       (Game.get_enemies game, textures);
     Alliesview.Alliesview.draw gv.allies_view (Game.get_allies game, textures);
-    Button.draw_list gv.buttons textures;
+    Button.draw_list gv.buttons (fun _ -> ()) textures;
 
     end_drawing ()
 
@@ -123,4 +125,22 @@ module Gameview :
             (Vector2.create (float mouse_x) (float mouse_y))
         with _ -> None
     else None
+
+  let default () =
+    let boardview =
+      Boardview.Boardview.init
+        ( Config.Globals.grid_pos_x,
+          Config.Globals.grid_pos_y,
+          Config.Globals.grid_width,
+          Config.Globals.grid_height,
+          Config.Globals.grid_size,
+          Color.black )
+    in
+    let goalsview = Goalsview.Goalsview.init (2, 30, 20) in
+    let nbmovesview =
+      Nbmovesview.Nbmovesview.init (Config.Globals.screen_width - 200, 70)
+    in
+    let enemiesview = Enemiesview.Enemiesview.init (120, 150, 20) in
+    let alliesview = Alliesview.Alliesview.init (30, 370, 15) in
+    init (boardview, goalsview, nbmovesview, enemiesview, alliesview)
 end

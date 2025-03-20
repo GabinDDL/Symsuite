@@ -48,6 +48,14 @@ val add_ally : t -> Ally.profile -> (t, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
     ensuring that the player has only one ally per element *)
 
+val increase_collectibles : t -> Collectibles.t -> t
+(** [increase_collectibles player collectibles] return a new player with his
+    collectibles increased by the [collectibles]*)
+
+val decrease_silver_coins : t -> int -> t
+(** [decrease_silver_coins player value] return a new plaer with his silver
+    coins decrease by [value] if it's possible *)
+
 val update_content :
   ingame_content -> Tile.t list -> ingame_content * (Element.t * Booster.t) list
 (** [update_content p tlst] returns the player content with its allies counter

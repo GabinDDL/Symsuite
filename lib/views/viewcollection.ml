@@ -10,3 +10,4 @@ module Menuview = Menuview.Menuview
 module Nbmovesview = Nbmovesview.Nbmovesview
 module Ostacleview = Obstacleview.Obstacleview
 module Tileview = Tileview.Tileview
+module Alliesmanagementview = Alliesmanagementview.Alliesmanagementview

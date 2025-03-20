@@ -5,15 +5,17 @@ open Views.Viewcollection
 module Menucontroller :
   Controller.Controller with type init_params = unit with type run_result = unit =
 struct
-  type t = { view : Menuview.t }
+  type t = {
+    player : Player.t;
+    level_pointer : int;
+    levels : Game.profile list;
+    view : Menuview.t;
+  }
+
   type init_params = unit
   type run_result = unit
 
-  let init () =
-    let mv = Menuview.init () in
-    { view = mv }
-
-  let init_gamecontroller_test () =
+  let test_game_profile_lst () =
     let board =
       Board.init 1
         (Board.init_dimension ~height:Config.Globals.grid_size
@@ -25,6 +27,17 @@ struct
     let nb_moves = 30 in
     let enemy1 = Enemy.init "miaou" Boss Leaf None 30 in
     let game_content = Game.init_content board [ enemy1 ] goals nb_moves in
+
+    let game_profile_1 = Game.init_profile 1 "Level1" game_content in
+    let game_profile_2 = Game.init_profile 2 "Level2" game_content in
+    let game_profile_3 = Game.init_profile 3 "Level3" game_content in
+    [ game_profile_1; game_profile_2; game_profile_3 ]
+
+  let init () =
+    let levels = test_game_profile_lst () in
+    let level_pointer = 0 in
+
+    let mv = Menuview.init () in
     let player = Player.init "Bob" in
     let allies_profile =
       [
@@ -32,6 +45,7 @@ struct
         Ally.init_profile "Amazone" Multiple Fire (Transform Vertical) 5;
         Ally.init_profile "Aries" Multiple Leaf (Explosion Cross) 5;
         Ally.init_profile "Apollon" Multiple Light (Transform Square) 5;
+        Ally.init_profile "Hades" Multiple Dark (Transform Cross) 5;
       ]
     in
     let player =
@@ -39,40 +53,93 @@ struct
         (fun acc a -> Result.value ~default:acc (Player.add_ally acc a))
         player allies_profile
     in
+    { player; level_pointer; levels; view = mv }
+
+  let init_gamecontroller_test player =
+    let board =
+      Board.init 1
+        (Board.init_dimension ~height:Config.Globals.grid_size
+           ~width:Config.Globals.grid_size ())
+    in
+    let goals =
+      Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
+    in
+    let nb_moves = 30 in
+    let enemy1 = Enemy.init "miaou" Boss Leaf None 30 in
+    let game_content = Game.init_content board [ enemy1 ] goals nb_moves in
+
     let player_ingame = Player.init_ingame_content player in
     let game = Game.init game_content player_ingame in
-    let boardview =
-      Boardview.init
-        ( Config.Globals.grid_pos_x,
-          Config.Globals.grid_pos_y,
-          Config.Globals.grid_width,
-          Config.Globals.grid_height,
-          Config.Globals.grid_size,
-          Color.black )
-    in
-    let goalsview = Goalsview.init (2, 30, 20) in
-    let nbmovesview =
-      Nbmovesview.init (Config.Globals.screen_width - 200, 70)
-    in
-    let enemiesview = Enemiesview.init (120, 150, 20) in
-    let alliesview = Alliesview.init (30, 370, 15) in
-
-    let gameview =
-      Gameview.init (boardview, goalsview, nbmovesview, enemiesview, alliesview)
-    in
+    let gameview = Gameview.default () in
     Gamecontroller.Gamecontroller.init (game, gameview)
+
+  let get_gamecontroller_from_level_pointer levels level_pointer player =
+    try
+      let game_content =
+        Game.get_content_from_profile (List.nth levels level_pointer)
+      in
+      let player_ingame = Player.init_ingame_content player in
+      let game = Game.init game_content player_ingame in
+      let gameview = Gameview.default () in
+      Gamecontroller.Gamecontroller.init (game, gameview)
+    with _ -> init_gamecontroller_test player
 
   let rec loop (mc : t) (textures : Texture.t array) =
     if window_should_close () then ()
     else
       let mv = mc.view in
-      Menuview.draw mv textures;
+      Menuview.draw mv (mc.player, mc.level_pointer, mc.levels, textures);
       let action = Menuview.handle_event mv in
       match action with
       | Menuview.Play ->
-          Gamecontroller.Gamecontroller.run (init_gamecontroller_test ());
-          loop mc textures
-      | Menuview.None -> loop mc textures
+          let won_collectibles =
+            Gamecontroller.Gamecontroller.run
+              (get_gamecontroller_from_level_pointer mc.levels mc.level_pointer
+                 mc.player)
+          in
+          let new_player =
+            Player.increase_collectibles mc.player won_collectibles
+          in
+          let new_mc = { mc with player = new_player } in
+          loop new_mc textures
+      | Menuview.Next ->
+          let new_level_pointer =
+            if mc.level_pointer < List.length mc.levels - 1 then
+              mc.level_pointer + 1
+            else mc.level_pointer
+          in
+          let new_mc = { mc with level_pointer = new_level_pointer } in
+          loop new_mc textures
+      | Menuview.Previous ->
+          let new_level_pointer =
+            if mc.level_pointer > 0 then mc.level_pointer - 1
+            else mc.level_pointer
+          in
+          let new_mc = { mc with level_pointer = new_level_pointer } in
+          loop new_mc textures
+      | Menuview.Allies ->
+          let new_player =
+            Alliesmanagementcontroller.Alliesmanagementcontroller.run
+              (Alliesmanagementcontroller.Alliesmanagementcontroller.init
+                 mc.player)
+          in
+          let new_mc = { mc with player = new_player } in
+
+          loop new_mc textures
+      | Menuview.Add_Coins ->
+          let new_collectibles =
+            Collectibles.increase_silver_coins
+              (Collectibles.increase_copper_coins (Collectibles.init ()) 60)
+              60
+          in
+          let new_player =
+            Player.increase_collectibles mc.player new_collectibles
+          in
+
+          let new_mc = { mc with player = new_player } in
+
+          loop new_mc textures
+      | _ -> loop mc textures
 
   let run (mc : t) =
     Random.self_init ();

@@ -88,3 +88,23 @@ let get_damage_player_caused p tlst = List.length tlst * p.profile.stat.attack
 let get_damages_caused p tlst enemies =
   get_damage_player_caused p tlst
   + get_damage_allies_cause_on_first_enemy p tlst enemies
+
+let increase_collectibles player collectibles =
+  let clts =
+    Collectibles.increase_silver_coins player.collectibles
+      (Collectibles.get_silver_coins_number collectibles)
+  in
+  let clts =
+    Collectibles.increase_copper_coins clts
+      (Collectibles.get_copper_coins_number collectibles)
+  in
+  { player with collectibles = clts }
+
+let decrease_silver_coins player value =
+  if Collectibles.get_silver_coins_number player.collectibles >= value then
+    {
+      player with
+      collectibles =
+        Collectibles.decrease_silver_coins player.collectibles value;
+    }
+  else player

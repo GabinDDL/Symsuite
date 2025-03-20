@@ -58,7 +58,7 @@ module Alliesview :
       | [] -> ()
       | a :: b ->
           draw_ally a pos_x pos_y av.scale textures;
-          aux b (pos_x + 120) pos_y
+          aux b (pos_x + 96) pos_y
     in
     aux allies av.pos_x av.pos_y
 end
