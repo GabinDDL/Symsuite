@@ -1,5 +1,4 @@
 module C = Coordinate
-module StateMonad = struct end
 open State
 
 type dimension = { width : int; height : int }
