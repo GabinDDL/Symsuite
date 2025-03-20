@@ -1,0 +1,13 @@
+(include_subdirs no)
+
+(library
+ (name parsers)
+ (libraries menhirLib sexplib dune-site)
+ (modules parserboard boardAST)
+ (preprocess
+  (pps ppx_sexp_conv)))
+
+(menhir
+ (modules parserboard)
+ (infer true)
+ (flags --explain --table))

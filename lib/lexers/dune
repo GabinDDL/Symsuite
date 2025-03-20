@@ -1,0 +1,8 @@
+(include_subdirs no)
+
+(library
+ (name lexers)
+ (modules lexerboard)
+ (libraries parsers))
+
+(ocamllex lexerboard)

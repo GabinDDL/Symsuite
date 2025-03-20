@@ -18,8 +18,6 @@ struct
   let test_game_profile_lst () =
     let board =
       Board.init 1
-        (Board.init_dimension ~height:Config.Globals.grid_size
-           ~width:Config.Globals.grid_size ())
     in
     let goals =
       Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
