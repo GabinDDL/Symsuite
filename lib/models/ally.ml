@@ -33,7 +33,8 @@ let pp_profile fmt = function
         "Ally profile :\n\
          - Name : %s\n\
          - Type : %a\n\
-         - Level : %dElement : %a\n\
+         - Level : %d\n\
+         - Element : %a\n\
          - Stat : %a\n\
          - Booster : %a\n\
          - Limit : %d\n"
@@ -79,14 +80,15 @@ let get_booster p = p.booster
 let get_can_use_limit p = p.can_use_limit
 let get_profile c = c.profile
 let get_use_counter c = c.use_counter
-
+let get_attack p = p.stat.attack
+let get_stat p = p.stat
 (* Ally functions *)
 
 let get_copper_coins_needed_to_level_up level = 5 * level
 let get_silver_coins_needed_to_level_up level = level
 
 let can_increase_level collectibles profile =
-  if profile.level > max_ally_level then false
+  if profile.level >= max_ally_level then false
   else
     (* Check if collectibles contains the good amount of coins *)
     Collectibles.get_copper_coins_number collectibles
@@ -109,8 +111,8 @@ let increase_level collectibles profile =
     (* Returns the profile with level incremented and collectibles
        with coins used *)
     ( { profile with level = profile.level + 1 },
-      Collectibles.decrease_copper_coins
-        (Collectibles.decrease_silver_coins collectibles
+      Collectibles.decrease_silver_coins
+        (Collectibles.decrease_copper_coins collectibles
            (get_copper_coins_needed_to_level_up profile.level))
         profile.level )
   else (profile, collectibles)
@@ -188,3 +190,5 @@ let get_damages_caused_of_list contents tlst el el_opt =
   List.fold_left
     (fun acc a -> get_damages_caused a tlst el el_opt + acc)
     0 contents
+
+let is_level_max profile = profile.level >= max_ally_level

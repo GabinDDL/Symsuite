@@ -80,6 +80,9 @@ val get_enemies : t -> Enemy.t list
 val get_allies : t -> Ally.ingame_content list
 (** [get_allis game] return the allies of the [game]*)
 
+val get_content_from_profile : profile -> content
+val get_id_from_profile : profile -> int
+
 val clear_coordinate_stack : t -> t
 (** [clear_coordinate_stack game ] return [game] with its coordinate_stack
     cleared *)

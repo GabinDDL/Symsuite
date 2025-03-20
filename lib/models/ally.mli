@@ -3,6 +3,8 @@
     - [Multiple] witch attack multiple enemies at once, but with less damage *)
 type category = Brute | Multiple
 
+type stat
+
 type profile
 (** Type used to represents ally profile with its [name], its [category], its
     [level], its [element], its base [stat], its [booster] it can invoked and
@@ -20,7 +22,7 @@ val pp_profile : Format.formatter -> profile -> unit
 val pp_ingame_content : Format.formatter -> ingame_content -> unit
 val pp_profile_list : Format.formatter -> profile list -> unit
 val pp_ingame_content_list : Format.formatter -> ingame_content list -> unit
-
+val pp_stat : Format.formatter -> stat -> unit
 (* Init functions *)
 
 val init_profile :
@@ -43,6 +45,10 @@ val get_booster : profile -> Booster.t
 val get_can_use_limit : profile -> int
 val get_profile : ingame_content -> profile
 val get_use_counter : ingame_content -> int
+val get_attack : profile -> int
+val get_stat : profile -> stat
+val get_copper_coins_needed_to_level_up : int -> int
+val get_silver_coins_needed_to_level_up : int -> int
 
 (* Ally functions *)
 
@@ -99,3 +105,5 @@ val get_damages_caused_of_list :
 (** [get_damages_caused_of_list ingame_contents id tlst element element_opt]
     returns the total damage all allies do on the possibly elements [element]
     and [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
+
+val is_level_max : profile -> bool

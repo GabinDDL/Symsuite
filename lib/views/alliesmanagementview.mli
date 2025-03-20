@@ -1,0 +1,19 @@
+open Raylib
+
+module type S = sig
+  type action =
+    | Upgrade_A0
+    | Upgrade_A1
+    | Upgrade_A2
+    | Upgrade_A3
+    | Upgrade_A4
+    | Menu
+    | None
+
+  include View.ControllerView with type action := action
+end
+
+module Alliesmanagementview :
+  S
+    with type init_params = Models.Player.t
+    with type draw_params = Models.Player.t * string * Texture.t array

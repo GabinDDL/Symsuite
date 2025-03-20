@@ -13,6 +13,8 @@ module type S = sig
             - [Menu] : asked to the controller to go back to menu *)
 
   include View.ControllerView with type action := action
+
+  val default : unit -> t
 end
 
 module Gameview :

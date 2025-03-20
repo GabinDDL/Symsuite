@@ -147,3 +147,5 @@ let get_nb_moves g = g.content.nb_moves
 let get_enemies g = g.content.enemies
 let get_coordinate_stack g = g.coordinate_stack
 let get_allies g = Player.get_allies_of_content g.player
+let get_content_from_profile (gp : profile) = gp.content
+let get_id_from_profile (gp : profile) = gp.id

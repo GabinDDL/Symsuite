@@ -24,12 +24,16 @@ let get_action b = b.action
 let contain (point : Vector2.t) (bv : 'a t) =
   check_collision_point_rec point bv.rect
 
-let draw _ (bv : 'a t) =
-  if button bv.rect bv.text then
-    trace_log (TraceLogLevel.to_int TraceLogLevel.Info) "test raygui "
-  else ()
+let color_to_int r g b a = (r lsl 24) lor (g lsl 16) lor (b lsl 8) lor a
 
-let draw_list (bvlst : 'a t list) textures = List.iter (draw textures) bvlst
+let draw _ st (bv : 'a t) =
+  let default = get_style (Button `Base_color_normal) in
+  st ();
+  if button bv.rect bv.text then () else ();
+  set_style (Button `Base_color_normal) default
+
+let draw_list (bvlst : 'a t list) style textures =
+  List.iter (fun bv -> draw textures style bv) bvlst
 
 let trigger_list (bvlst : 'a t list) (point : Vector2.t) =
   let button = List.find (contain point) bvlst in

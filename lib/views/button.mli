@@ -15,10 +15,10 @@ val get_action : 'a t -> 'a
 
 (* Button function *)
 
-val draw : Texture.t array -> 'a t -> unit
+val draw : Texture.t array -> (unit -> unit) -> 'a t -> unit
 (** [draw textures button] draw [button] *)
 
-val draw_list : 'a t list -> Texture.t array -> unit
+val draw_list : 'a t list -> (unit -> unit) -> Texture.t array -> unit
 (** [draw_list buttons textures] draw all the button in [buttons]*)
 
 val contain : Vector2.t -> 'a t -> bool
@@ -27,3 +27,5 @@ val contain : Vector2.t -> 'a t -> bool
 val trigger_list : 'a t list -> Vector2.t -> 'a
 (** [trigger_list buttons point] return the first button's action that contain
     the [point], raise Not_found if no button contain [point]*)
+
+val color_to_int : int -> int -> int -> int -> int

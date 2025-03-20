@@ -5,25 +5,30 @@ open Models
 module Gamecontroller :
   Controller.Controller
     with type init_params = Game.t * Gameview.t
-    with type run_result = unit = struct
+    with type run_result = Collectibles.t = struct
   type t = { game : Game.t; view : Gameview.t }
   type init_params = Game.t * Gameview.t
-  type run_result = unit
+  type run_result = Collectibles.t
 
   let init (game, gameview) = { game; view = gameview }
 
   let rec loop (gc : t) textures =
-    if window_should_close () then ()
+    if window_should_close () then Collectibles.init ()
     else
       let gv = gc.view in
       (* update the game's view *)
       Gameview.draw gv (gc.game, textures);
       let action = Gameview.handle_event gv in
       match action with
-      | Menu -> ()
+      | Menu -> Collectibles.init ()
       | _ ->
           let new_gc = handle_action action gc textures in
           if not (handle_end new_gc) then loop new_gc textures
+          else
+            Collectibles.increase_silver_coins
+              (Collectibles.increase_copper_coins (Collectibles.init ()) 60)
+              60
+  (*the amount is only for test*)
 
   and handle_end new_gc =
     if Game.has_won new_gc.game then (
@@ -155,7 +160,8 @@ module Gamecontroller :
       |]
     in
 
-    loop gc textures;
+    let collectibles = loop gc textures in
 
-    Array.iter unload_texture textures
+    Array.iter unload_texture textures;
+    collectibles
 end
