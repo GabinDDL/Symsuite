@@ -92,9 +92,10 @@ module Boardview :
         let is_highlight = List.mem Coordinate.{ x = row; y = col } lst_coord in
         (*draw the case*)
         try
-          let case =
-            Result.get_ok (Board.get_case board Coordinate.{ x = row; y = col })
+          let case_result, _ =
+            State.run (Board.get_case Coordinate.{ x = row; y = col }) board
           in
+          let case = Result.get_ok case_result in
           Caseview.Caseview.draw
             (Caseview.Caseview.init ())
             (case, x_pos, y_pos, cell_width, cell_height, is_highlight, textures)
