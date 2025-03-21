@@ -15,12 +15,31 @@ struct
   type init_params = unit
   type run_result = unit
 
+  let max_nb_moves = 100
+  let init_default_nbmoves () = 30
+
+  let parse_nb_moves nb =
+    if nb > max_nb_moves then Result.error "Nbmoves is upper to max"
+    else Result.ok nb
+
+  let init_nbmoves level =
+    let nbmoves = Fileparser.Parser.get_level_nbmoves level in
+    let nbmoves = Result.bind nbmoves (fun nb -> parse_nb_moves nb) in
+    match nbmoves with
+    | Result.Ok nb -> nb
+    | Result.Error s ->
+        Format.fprintf Format.err_formatter "%s\n" s;
+        Format.fprintf Format.err_formatter
+          "Initialising default nbmoves level...\n";
+        Format.pp_print_flush Format.err_formatter ();
+        init_default_nbmoves ()
+
   let test_game_profile_lst () =
     let board = Board.init 1 in
     let goals =
       Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
     in
-    let nb_moves = 30 in
+    let nb_moves = init_nbmoves 1 in
     let enemies = Enemy.init_enemies 1 in
     let game_content = Game.init_content board enemies goals nb_moves in
 

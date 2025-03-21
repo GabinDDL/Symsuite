@@ -4,6 +4,7 @@ open Lexers
 let resources_directory = "resources/"
 let board_directory = resources_directory ^ "boards/"
 let enemies_directory = resources_directory ^ "enemies/"
+let nbmoves_directory = resources_directory ^ "nbmoves/"
 
 let parse_file filename parser lexer =
   try
@@ -27,3 +28,10 @@ let get_level_enemies level =
     parse_file
       (enemies_directory ^ "enemies" ^ string_of_int level ^ ".txt")
       Parserenemies.enemies Lexerenemies.token
+
+let get_level_nbmoves level =
+  if level < 0 then Result.error "Wrong level number"
+  else
+    parse_file
+      (nbmoves_directory ^ "nbmoves" ^ string_of_int level ^ ".txt")
+      Parsernbmoves.nbmoves Lexernbmoves.token

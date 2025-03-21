@@ -2,7 +2,7 @@
 
 (library
  (name lexers)
- (modules lexerboard lexerenemies)
+ (modules lexerboard lexerenemies lexernbmoves)
  (libraries parsers))
 
-(ocamllex lexerboard lexerenemies)
+(ocamllex lexerboard lexerenemies lexernbmoves)
