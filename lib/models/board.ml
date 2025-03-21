@@ -558,19 +558,19 @@ let fill_by_step clst =
   aux (return []) clst
 
 let add_booster e boost =
-  let case = Case.Tile (Tile.init e (Some boost)) in
+  let boost = Case.Tile (Tile.init e (Some boost)) in
   let rec update_first_element_tile x y =
     let* b = get in
     if x >= b.dim.width then update_first_element_tile 0 (y + 1)
     else if y >= b.dim.height then
-      let* _ = set_case C.{ x = 0; y = 0 } case in
+      let* _ = set_case C.{ x = 0; y = 0 } boost in
       return ()
     else
       let* case = get_case C.{ x; y } in
       match case with
       | Result.Ok (Tile t)
         when Tile.get_element t = e && Tile.get_boost t = None ->
-          let* _ = set_case C.{ x; y } (Tile t) in
+          let* _ = set_case C.{ x; y } boost in
           return ()
       | _ -> update_first_element_tile (x + 1) y
   in
