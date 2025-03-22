@@ -1,3 +1,5 @@
+open Parsers
+
 type t = {
   element : (Element.t * int) list;
   destructible : int option;
@@ -45,6 +47,74 @@ let init ?(element = []) ?(destructible = -1) ?(basic_enemy = -1)
     basic_enemy = get_good_init_int_goal basic_enemy;
     boss_enemy = get_good_init_int_goal boss_enemy;
   }
+
+let parse_obstacle_goal g =
+  let rec aux rgoals acc gls =
+    match (acc, gls) with
+    | _, [] -> (rgoals, acc)
+    | -1, GoalsAST.Obstacle n :: tl ->
+        if is_good_init_int_goal n then aux rgoals n tl else aux rgoals (-1) tl
+    | n1, GoalsAST.Obstacle n2 :: tl ->
+        if is_good_init_int_goal n1 then aux rgoals (max n1 n2) tl
+        else aux rgoals acc tl
+    | _, hd :: tl -> aux (hd :: rgoals) acc tl
+  in
+  aux [] (-1) g
+
+let parse_enemy_goal g c =
+  let rec aux rgoals acc gls =
+    match (acc, gls) with
+    | _, [] -> (rgoals, acc)
+    | -1, GoalsAST.Enemy (e, n) :: tl when e = c ->
+        if is_good_init_int_goal n then aux rgoals n tl else aux rgoals (-1) tl
+    | n1, GoalsAST.Enemy (e, n2) :: tl when e = c ->
+        if is_good_init_int_goal n1 then aux rgoals (max n1 n2) tl
+        else aux rgoals acc tl
+    | _, hd :: tl -> aux (hd :: rgoals) acc tl
+  in
+  aux [] (-1) g
+
+let parse_element = function
+  | GoalsAST.Fire -> Element.Fire
+  | GoalsAST.Water -> Element.Water
+  | GoalsAST.Leaf -> Element.Leaf
+  | GoalsAST.Dark -> Element.Dark
+  | GoalsAST.Light -> Element.Light
+
+let parse_element_goals g =
+  let rec aux rgoals acc gls =
+    match gls with
+    | [] -> (rgoals, acc)
+    | GoalsAST.Element (e, n) :: tl ->
+        if is_good_init_int_goal n then
+          aux rgoals ((parse_element e, n) :: acc) tl
+        else aux rgoals acc tl
+    | hd :: tl -> aux (hd :: rgoals) acc tl
+  in
+  aux [] [] g
+
+let init_default_goals () =
+  init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
+
+let parse_goals g =
+  let rgoals, obst = parse_obstacle_goal g in
+  let rgoals, basen = parse_enemy_goal rgoals GoalsAST.Basic in
+  let rgoals, bossn = parse_enemy_goal rgoals GoalsAST.Boss in
+  let _, el = parse_element_goals rgoals in
+  Result.ok
+    (init ~element:el ~destructible:obst ~basic_enemy:basen ~boss_enemy:bossn ())
+
+let init_goals level =
+  let g = Fileparser.Parser.get_level_goals level in
+  let g = Result.bind g (fun goals -> parse_goals goals) in
+  match g with
+  | Result.Ok g -> g
+  | Result.Error s ->
+      Format.fprintf Format.err_formatter "%s\n" s;
+      Format.fprintf Format.err_formatter
+        "Initialising default goals level...\n";
+      Format.pp_print_flush Format.err_formatter ();
+      init_default_goals ()
 
 (* Getters functions *)
 

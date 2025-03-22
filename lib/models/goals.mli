@@ -21,6 +21,9 @@ val init :
   unit ->
   t
 
+val init_goals : int -> t
+(** [init_goals level] returns goals generated considering [level] of it *)
+
 (* Getters functions *)
 
 val get_element_goals : t -> (Element.t * int) list

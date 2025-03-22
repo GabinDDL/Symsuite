@@ -36,9 +36,7 @@ struct
 
   let test_game_profile_lst () =
     let board = Board.init 1 in
-    let goals =
-      Goals.init ~element:[ (Fire, 2); (Leaf, 3) ] ~destructible:2 ()
-    in
+    let goals = Goals.init_goals 1 in
     let nb_moves = init_nbmoves 1 in
     let enemies = Enemy.init_enemies 1 in
     let game_content = Game.init_content board enemies goals nb_moves in
