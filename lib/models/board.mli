@@ -25,7 +25,7 @@ val init_dimension : ?height:int -> ?width:int -> unit -> dimension
     [height] initialized with min_height and min_width *)
 
 val init : int -> t
-(** [init level] returns a board generated considering [level] of it and *)
+(** [init level] returns a board generated considering [level] of it *)
 
 val is_not_inside : Coordinate.t -> (t, bool) State.t
 (** [is_not_inside board coord] returns true if the coordinate [coord] is not
