@@ -49,7 +49,7 @@ let init_stat type_enemy level =
         pv = 200 * (level / 3);
         shield = (if level > 10 then 20 * level / 10 else 0);
       }
-  | Basic -> { pv = 20 * (level / 3); shield = 0 }
+  | Basic -> { pv = 50 * (level / 3); shield = 0 }
 
 let init_elements element1 element2 =
   match element2 with

@@ -1,7 +1,7 @@
 E,E,E,E,E,E,E;
 E,E,E,E,E,E,E;
 E,E,E,E,E,E,E;
-U,2,U,2,U,2,U;
+2,U,2,U,2,U,2;
 E,E,E,E,E,E,E;
 E,E,E,E,E,E,E;
 E,E,E,E,E,E,E;

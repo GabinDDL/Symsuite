@@ -1,2 +1,2 @@
-Squishy,BASIC,WATER,3;
+Squishy,BASIC,WATER,5;
 Quator,BOSS,WATER,5;
