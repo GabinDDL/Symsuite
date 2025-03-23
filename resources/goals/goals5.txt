@@ -1,0 +1,4 @@
+BASIC:1;
+BOSS:1;
+LIGHT:30;
+DARK:30;

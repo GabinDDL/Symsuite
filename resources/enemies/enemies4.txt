@@ -1,0 +1,3 @@
+Malini,BASIC,DARK,3;
+Malini,BASIC,DARK,3;
+Sinistro,BOSS,DARK,5;

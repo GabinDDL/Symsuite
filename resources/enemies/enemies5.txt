@@ -1,0 +1,3 @@
+Lumos,BASIC,LIGHT,3;
+Malini,BASIC,DARK,3;
+Sanity,BOSS,LIGHT,5;
