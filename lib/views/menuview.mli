@@ -1,7 +1,7 @@
 open Raylib
 
 module type S = sig
-  type action = Play | Previous | Next | Allies | Add_Coins | None
+  type action = Play | Previous | Next | Allies | Add_Coins | Level_Up | None
 
   include View.ControllerView with type action := action
 end
@@ -9,5 +9,4 @@ end
 module Menuview :
   S
     with type init_params = unit
-    with type draw_params =
-      Models.Player.t * int * Models.Game.profile list * Texture.t array
+    with type draw_params = Models.Player.t * int * int * Texture.t array
