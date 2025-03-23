@@ -8,7 +8,7 @@ struct
   type t = {
     player : Player.t;
     level_pointer : int;
-    levels : Game.profile list;
+    level_max : int;
     view : Menuview.t;
   }
 
@@ -34,21 +34,17 @@ struct
         Format.pp_print_flush Format.err_formatter ();
         init_default_nbmoves ()
 
-  let test_game_profile_lst () =
-    let board = Board.init 1 in
-    let goals = Goals.init_goals 1 in
-    let nb_moves = init_nbmoves 1 in
-    let enemies = Enemy.init_enemies 1 in
+  let init_level lvl =
+    let board = Board.init lvl in
+    let goals = Goals.init_goals lvl in
+    let nb_moves = init_nbmoves lvl in
+    let enemies = Enemy.init_enemies lvl in
     let game_content = Game.init_content board enemies goals nb_moves in
-
-    let game_profile_1 = Game.init_profile 1 "Level1" game_content in
-    let game_profile_2 = Game.init_profile 2 "Level2" game_content in
-    let game_profile_3 = Game.init_profile 3 "Level3" game_content in
-    [ game_profile_1; game_profile_2; game_profile_3 ]
+    Game.init_profile lvl ("Level" ^ string_of_int lvl) game_content
 
   let init () =
-    let levels = test_game_profile_lst () in
-    let level_pointer = 0 in
+    let level_max = 5 in
+    let level_pointer = 1 in
 
     let mv = Menuview.init () in
     let player = Player.init "Bob" in
@@ -66,7 +62,7 @@ struct
         (fun acc a -> Result.value ~default:acc (Player.add_ally acc a))
         player allies_profile
     in
-    { player; level_pointer; levels; view = mv }
+    { player; level_pointer; level_max; view = mv }
 
   let init_gamecontroller_test player =
     let board = Board.init 1 in
@@ -82,10 +78,10 @@ struct
     let gameview = Gameview.default () in
     Gamecontroller.Gamecontroller.init (game, gameview)
 
-  let get_gamecontroller_from_level_pointer levels level_pointer player =
+  let get_gamecontroller_from_level_pointer level_pointer player =
     try
       let game_content =
-        Game.get_content_from_profile (List.nth levels level_pointer)
+        Game.get_content_from_profile (init_level level_pointer)
       in
       let player_ingame = Player.init_ingame_content player in
       let game = Game.init game_content player_ingame in
@@ -97,31 +93,35 @@ struct
     if window_should_close () then ()
     else
       let mv = mc.view in
-      Menuview.draw mv (mc.player, mc.level_pointer, mc.levels, textures);
+      Menuview.draw mv (mc.player, mc.level_pointer, mc.level_max, textures);
       let action = Menuview.handle_event mv in
       match action with
       | Menuview.Play ->
-          let won_collectibles =
+          let won_collectibles, haswon =
             Gamecontroller.Gamecontroller.run
-              (get_gamecontroller_from_level_pointer mc.levels mc.level_pointer
-                 mc.player)
+              (get_gamecontroller_from_level_pointer mc.level_pointer mc.player)
           in
           let new_player =
             Player.increase_collectibles mc.player won_collectibles
+          in
+          let new_player =
+            if haswon then Player.increase_level new_player else new_player
           in
           let new_mc = { mc with player = new_player } in
           loop new_mc textures
       | Menuview.Next ->
           let new_level_pointer =
-            if mc.level_pointer < List.length mc.levels - 1 then
-              mc.level_pointer + 1
+            if
+              mc.level_pointer < mc.level_max
+              && Player.get_level mc.player > mc.level_pointer
+            then mc.level_pointer + 1
             else mc.level_pointer
           in
           let new_mc = { mc with level_pointer = new_level_pointer } in
           loop new_mc textures
       | Menuview.Previous ->
           let new_level_pointer =
-            if mc.level_pointer > 0 then mc.level_pointer - 1
+            if mc.level_pointer > 1 then mc.level_pointer - 1
             else mc.level_pointer
           in
           let new_mc = { mc with level_pointer = new_level_pointer } in
@@ -148,6 +148,8 @@ struct
           let new_mc = { mc with player = new_player } in
 
           loop new_mc textures
+      | Menuview.Level_Up ->
+          loop { mc with player = Player.increase_level mc.player } textures
       | _ -> loop mc textures
 
   let run (mc : t) =

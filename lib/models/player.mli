@@ -32,7 +32,7 @@ val get_allies : t -> Ally.profile list
 val get_allies_of_content : ingame_content -> Ally.ingame_content list
 val get_collectibles : t -> Collectibles.t
 val get_number_of_allies : t -> int
-
+val get_level : t -> int
 (* Player functions *)
 
 val can_increase_level_of_ally : t -> int -> (bool, string) result
@@ -55,6 +55,8 @@ val increase_collectibles : t -> Collectibles.t -> t
 val decrease_silver_coins : t -> int -> t
 (** [decrease_silver_coins player value] return a new plaer with his silver
     coins decrease by [value] if it's possible *)
+
+val increase_level : t -> t
 
 val update_content :
   ingame_content -> Tile.t list -> ingame_content * (Element.t * Booster.t) list
