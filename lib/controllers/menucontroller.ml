@@ -54,11 +54,11 @@ struct
     let player = Player.init "Bob" in
     let allies_profile =
       [
-        Ally.init_profile "Iris" Brute Water (Explosion Horizontal) 5;
-        Ally.init_profile "Amazone" Multiple Fire (Transform Vertical) 5;
-        Ally.init_profile "Aries" Multiple Leaf (Explosion Cross) 5;
-        Ally.init_profile "Apollon" Multiple Light (Transform Square) 5;
-        Ally.init_profile "Hades" Multiple Dark (Transform Cross) 5;
+        Ally.init_profile "Iris" Brute Water (Explosion Horizontal) 10;
+        Ally.init_profile "Amazone" Multiple Fire (Transform Vertical) 10;
+        Ally.init_profile "Aries" Multiple Leaf (Explosion Cross) 10;
+        Ally.init_profile "Apollon" Multiple Light (Transform Square) 10;
+        Ally.init_profile "Hades" Multiple Dark (Transform Cross) 10;
       ]
     in
     let player =
