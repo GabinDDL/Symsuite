@@ -1,0 +1,7 @@
+V,E,E,E,E,E,V;
+E,E,E,1,E,E,E;
+E,E,1,E,1,E,E;
+E,2,E,E,E,2,E;
+E,E,1,E,1,E,E;
+E,E,E,1,E,E,E;
+V,E,E,E,E,E,V;

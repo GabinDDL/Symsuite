@@ -1,0 +1,2 @@
+Lutin,BASIC,LEAF,5;
+Arbos,BOSS,LEAFDARK,5;

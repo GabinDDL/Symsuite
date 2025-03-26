@@ -1,0 +1,3 @@
+Slimy,BASIC,FIRE,5;
+Creepy,BASIC,DARK,5;
+Fireman,BOSS,FIRELIGHT,6;

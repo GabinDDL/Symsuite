@@ -10,14 +10,15 @@ tags: ["tile game" "french" "puzzle" "ocaml project" "GUI"]
 depends: [
   "ocaml"
   "dune" {>= "3.11"}
+  "dune-site"
+  "sexplib"
+  "menhir"
+  "ppx_sexp_conv"
   "odoc" {with-doc}
   "ppx_deriving"
   "alcotest" {with-test}
-  "js_of_ocaml"
-  "js_of_ocaml-lwt"
   "qcheck" {with-test}
   "qcheck-alcotest" {with-test}
-  "tsdl"
   "raylib"
   "raygui"
 ]

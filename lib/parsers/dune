@@ -1,0 +1,20 @@
+(include_subdirs no)
+
+(library
+ (name parsers)
+ (libraries menhirLib sexplib dune-site)
+ (modules
+  parserboard
+  boardAST
+  parserenemies
+  enemiesAST
+  parsernbmoves
+  parsergoals
+  goalsAST)
+ (preprocess
+  (pps ppx_sexp_conv)))
+
+(menhir
+ (modules parserboard parserenemies parsernbmoves parsergoals)
+ (infer true)
+ (flags --explain --table))

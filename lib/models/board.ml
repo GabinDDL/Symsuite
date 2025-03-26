@@ -1,5 +1,6 @@
 module C = Coordinate
 open State
+open Parsers
 
 type dimension = { width : int; height : int }
 type t = { content : Case.t list list; dim : dimension (* TODO add Barriers *) }
@@ -35,8 +36,8 @@ let rec fold_left_m f acc lst =
 
 let min_width = 5
 let min_height = 5
-let max_width = 30
-let max_height = 30
+let max_width = 15
+let max_height = 15
 
 let init_dimension ?(height = min_height) ?(width = min_width) () =
   {
@@ -44,7 +45,61 @@ let init_dimension ?(height = min_height) ?(width = min_width) () =
     height = max (min height max_height) min_height;
   }
 
-let init _ dim =
+let rec transpose list =
+  match list with
+  | [] -> []
+  | [] :: tll -> transpose tll
+  | (hd :: tl) :: tll ->
+      (hd :: List.map List.hd tll) :: transpose (tl :: List.map List.tl tll)
+
+let rec change_parsing_board acc_lines acc_line line board =
+  match (line, board) with
+  | [], [] -> transpose (List.rev (acc_line :: acc_lines))
+  | [], hd :: tl ->
+      change_parsing_board (List.rev acc_line :: acc_lines) [] hd tl
+  | BoardAST.Void :: tl, _ ->
+      change_parsing_board acc_lines (Case.Void :: acc_line) tl board
+  | BoardAST.Element :: tl, _ ->
+      change_parsing_board acc_lines
+        (Case.generate_random_element () :: acc_line)
+        tl board
+  | BoardAST.BreakableObstacle i :: tl, _ ->
+      change_parsing_board acc_lines
+        (Case.Obstacle (Obstacle.init_breakable i) :: acc_line)
+        tl board
+  | BoardAST.UnbreakableObstacle :: tl, _ ->
+      change_parsing_board acc_lines
+        (Case.Obstacle Obstacle.init_unbreakable :: acc_line)
+        tl board
+
+let parse_board b =
+  let height = List.length b in
+  if height < min_height || height > max_height then
+    Result.error "Wrong number of row for board"
+  else
+    match b with
+    | [] -> Result.error "Wrong empty board"
+    | hd :: _ ->
+        let width = List.length hd in
+        if
+          List.exists
+            (fun row ->
+              let w = List.length row in
+              w < min_width || w > max_width || w <> width)
+            b
+        then Result.error "Wrong number of column for board"
+        else
+          Result.ok
+            {
+              content = change_parsing_board [] [] [] b;
+              dim = init_dimension ~height ~width ();
+            }
+
+let init_default_board () =
+  let dim =
+    init_dimension ~height:Config.Globals.grid_size
+      ~width:Config.Globals.grid_size ()
+  in
   let l =
     List.init dim.width (fun _ ->
         List.init dim.height (fun i ->
@@ -55,6 +110,17 @@ let init _ dim =
             else Case.generate_random_element ()))
   in
   { content = l; dim }
+
+let init level =
+  let b = Fileparser.Parser.get_level_board level in
+  let b = Result.bind b (fun board -> parse_board board) in
+  match b with
+  | Result.Ok b -> b
+  | Result.Error s ->
+      Format.fprintf Format.err_formatter "%s\n" s;
+      Format.fprintf Format.err_formatter "Initialising default level...\n";
+      Format.pp_print_flush Format.err_formatter ();
+      init_default_board ()
 
 (* Error results *)
 
@@ -492,19 +558,19 @@ let fill_by_step clst =
   aux (return []) clst
 
 let add_booster e boost =
-  let case = Case.Tile (Tile.init e (Some boost)) in
+  let boost = Case.Tile (Tile.init e (Some boost)) in
   let rec update_first_element_tile x y =
     let* b = get in
     if x >= b.dim.width then update_first_element_tile 0 (y + 1)
     else if y >= b.dim.height then
-      let* _ = set_case C.{ x = 0; y = 0 } case in
+      let* _ = set_case C.{ x = 0; y = 0 } boost in
       return ()
     else
       let* case = get_case C.{ x; y } in
       match case with
       | Result.Ok (Tile t)
         when Tile.get_element t = e && Tile.get_boost t = None ->
-          let* _ = set_case C.{ x; y } (Tile t) in
+          let* _ = set_case C.{ x; y } boost in
           return ()
       | _ -> update_first_element_tile (x + 1) y
   in

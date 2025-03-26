@@ -1,7 +1,7 @@
 type stat = { attack : int }
 (** Type used to characterized base stat of player like [attack] *)
 
-type profile = { name : string; stat : stat }
+type profile = { name : string; stat : stat; level : int }
 
 type t = {
   profile : profile;
@@ -16,8 +16,8 @@ type ingame_content = { profile : profile; allies : Ally.ingame_content list }
 let pp_stat fmt s = Format.fprintf fmt "Attack : %d" s.attack
 
 let pp_profile fmt p =
-  Format.fprintf fmt "Player profile :\nName : %s\nStat : %a" p.name pp_stat
-    p.stat
+  Format.fprintf fmt "Player profile :\nName : %s\nLevel : %d\nStat : %a" p.name
+    p.level pp_stat p.stat
 
 let pretty_print fmt (p : t) =
   Format.fprintf fmt "Player : %a\nAllies profile :\n%a\nCollectibles : %a"
@@ -31,7 +31,7 @@ let pp_ingame_content fmt p =
 (* Init functions *)
 
 let init_stat () = { attack = 1 }
-let init_profile name = { name; stat = init_stat () }
+let init_profile name = { name; level = 1; stat = init_stat () }
 
 let init name =
   {
@@ -52,7 +52,7 @@ let get_allies (p : t) = p.allies
 let get_allies_of_content (c : ingame_content) = c.allies
 let get_collectibles p = p.collectibles
 let get_number_of_allies (p : t) = List.length p.allies
-
+let get_level (p : t) = p.profile.level
 (* Player functions *)
 
 let can_increase_level_of_ally (p : t) id =
@@ -108,3 +108,7 @@ let decrease_silver_coins player value =
         Collectibles.decrease_silver_coins player.collectibles value;
     }
   else player
+
+let increase_level (player : t) =
+  let new_profile = { player.profile with level = player.profile.level + 1 } in
+  { player with profile = new_profile }
