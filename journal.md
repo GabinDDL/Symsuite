@@ -45,3 +45,22 @@ TODO
 TODO
 
 [ ] Continuez.
+
+## 26/03/2025 Degorre
+
+DONE :
+
+- monade pour les effets sur le board
+- parsing du niveau
+- système d'alliés
+- menu de sélection de niveau
+
+TODO :
+
+(continuer selon le plan)
+
+[ ] alliés qui font des dégâts
+[ ] bel affichage du niveau
+[ ] sélection des bonus depuis un menu
+[ ] système de sauvegardes
+
