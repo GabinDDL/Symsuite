@@ -3,8 +3,9 @@ open Models
 open Views.Viewcollection
 
 module Menucontroller :
-  Controller.Controller with type init_params = unit with type run_result = unit =
-struct
+  Controller.Controller
+    with type init_params = Player.t
+    with type run_result = unit = struct
   type t = {
     player : Player.t;
     level_pointer : int;
@@ -12,7 +13,7 @@ struct
     view : Menuview.t;
   }
 
-  type init_params = unit
+  type init_params = Player.t
   type run_result = unit
 
   let max_nb_moves = 100
@@ -42,26 +43,11 @@ struct
     let game_content = Game.init_content board enemies goals nb_moves in
     Game.init_profile lvl ("Level" ^ string_of_int lvl) game_content
 
-  let init () =
+  let init (player : Player.t) =
     let level_max = 5 in
     let level_pointer = 1 in
 
     let mv = Menuview.init () in
-    let player = Player.init "Bob" in
-    let allies_profile =
-      [
-        Ally.init_profile "Iris" Brute Water (Explosion Horizontal) 10;
-        Ally.init_profile "Amazone" Multiple Fire (Transform Vertical) 10;
-        Ally.init_profile "Aries" Multiple Leaf (Explosion Cross) 10;
-        Ally.init_profile "Apollon" Multiple Light (Transform Square) 10;
-        Ally.init_profile "Hades" Multiple Dark (Transform Cross) 10;
-      ]
-    in
-    let player =
-      List.fold_left
-        (fun acc a -> Result.value ~default:acc (Player.add_ally acc a))
-        player allies_profile
-    in
     { player; level_pointer; level_max; view = mv }
 
   let init_gamecontroller_test player =
@@ -89,6 +75,16 @@ struct
       Gamecontroller.Gamecontroller.init (game, gameview)
     with _ -> init_gamecontroller_test player
 
+  let save_game p =
+    try
+      let oc =
+        open_out
+          ("resources/save/" ^ Player.get_name (Player.get_profile p) ^ ".ser")
+      in
+      Marshal.to_channel oc p [];
+      close_out oc
+    with _ -> ()
+
   let rec loop (mc : t) (textures : Texture.t array) =
     if window_should_close () then ()
     else
@@ -107,6 +103,7 @@ struct
           let new_player =
             if haswon then Player.increase_level new_player else new_player
           in
+          save_game new_player;
           let new_mc = { mc with player = new_player } in
           loop new_mc textures
       | Menuview.Next ->
@@ -132,6 +129,7 @@ struct
               (Alliesmanagementcontroller.Alliesmanagementcontroller.init
                  mc.player)
           in
+          save_game new_player;
           let new_mc = { mc with player = new_player } in
 
           loop new_mc textures
@@ -144,20 +142,18 @@ struct
           let new_player =
             Player.increase_collectibles mc.player new_collectibles
           in
-
           let new_mc = { mc with player = new_player } in
-
           loop new_mc textures
       | Menuview.Level_Up ->
           loop { mc with player = Player.increase_level mc.player } textures
+      | Save ->
+          save_game mc.player;
+          loop mc textures
+      | Back -> ()
       | _ -> loop mc textures
 
   let run (mc : t) =
     Random.self_init ();
-    Raylib.set_trace_log_level None;
-    init_window Config.Globals.screen_width Config.Globals.screen_height
-      "Symsuite";
-    set_target_fps 60;
     let textures = [| load_texture "resources/ui/landscape.png" |] in
     loop mc textures;
     Array.iter unload_texture textures

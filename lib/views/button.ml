@@ -26,15 +26,18 @@ let contain (point : Vector2.t) (bv : 'a t) =
 
 let color_to_int r g b a = (r lsl 24) lor (g lsl 16) lor (b lsl 8) lor a
 
-let draw _ st (bv : 'a t) =
+let draw st (bv : 'a t) =
   let default = get_style (Button `Base_color_normal) in
   st ();
   if button bv.rect bv.text then () else ();
   set_style (Button `Base_color_normal) default
 
-let draw_list (bvlst : 'a t list) style textures =
-  List.iter (fun bv -> draw textures style bv) bvlst
+let draw_list (bvlst : 'a t list) style =
+  List.iter (fun bv -> draw style bv) bvlst
 
 let trigger_list (bvlst : 'a t list) (point : Vector2.t) =
   let button = List.find (contain point) bvlst in
   button.action
+
+let draw_button_wcolor button color =
+  draw (fun _ -> Raygui.set_style (Button `Base_color_normal) color) button

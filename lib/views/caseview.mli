@@ -8,4 +8,4 @@ module Caseview :
   S
     with type init_params = unit
     with type draw_params =
-      Models.Case.t * int * int * int * int * bool * Texture.t array
+      Models.Case.t * int * int * int * int * bool * bool * Texture.t array

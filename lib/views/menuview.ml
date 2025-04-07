@@ -1,7 +1,16 @@
 open Raylib
 
 module type S = sig
-  type action = Play | Previous | Next | Allies | Add_Coins | Level_Up | None
+  type action =
+    | Play
+    | Previous
+    | Next
+    | Allies
+    | Add_Coins
+    | Level_Up
+    | Save
+    | Back
+    | None
 
   include View.ControllerView with type action := action
 end
@@ -11,8 +20,25 @@ module Menuview :
     with type init_params = unit
     with type draw_params = Models.Player.t * int * int * Texture.t array =
 struct
-  type action = Play | Previous | Next | Allies | Add_Coins | Level_Up | None
-  type t = { buttons : action Button.t list }
+  type action =
+    | Play
+    | Previous
+    | Next
+    | Allies
+    | Add_Coins
+    | Level_Up
+    | Save
+    | Back
+    | None
+
+  type t = {
+    buttons : action Button.t list;
+    b_prev : action Button.t;
+    b_next : action Button.t;
+    b_save : action Button.t;
+    b_back : action Button.t;
+  }
+
   type init_params = unit
   type draw_params = Models.Player.t * int * int * Texture.t array
 
@@ -20,18 +46,20 @@ struct
 
   let init () =
     let b_play = Button.init 190 300 120 80 "" Play in
-    let b_prev = Button.init 80 320 80 50 "" Previous in
-    let b_next = Button.init 340 320 80 50 "" Next in
-    let b_allies = Button.init 220 600 80 50 "" Allies in
+    let b_prev = Button.init 80 320 60 50 "" Previous in
+    let b_next = Button.init 360 320 60 50 "" Next in
+    let b_allies = Button.init 190 650 120 60 "" Allies in
+    let b_save = Button.init 440 0 60 60 "#6#SAVE" Save in
+    let b_back = Button.init 380 0 60 60 "#159#BACK" Back in
 
-    let buttons = [ b_play; b_prev; b_next; b_allies ] in
-    { buttons }
+    let buttons = [ b_play; b_allies ] in
+    { buttons; b_prev; b_next; b_save; b_back }
 
   let draw_background (_ : t) textures =
     let texture = textures.(0) in
     draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
 
-  let draw_title () = draw_text "SYMSUITE" 120 150 50 Color.white
+  let draw_title () = draw_text "SYMSUITE" 57 140 75 Color.white
 
   let draw_player_info p =
     draw_text
@@ -42,22 +70,31 @@ struct
       (Format.asprintf "Player Level : %d" (Models.Player.get_level p))
       10 10 20 Color.black
 
-  let draw (mv : t) (p, (level_pointer : int), (_ : int), textures) =
+  let draw (mv : t) (p, (level_pointer : int), (level_max : int), textures) =
     begin_drawing ();
     clear_background Color.raywhite;
     draw_background mv textures;
     draw_title ();
     draw_player_info p;
-    Button.draw_list mv.buttons
-      (fun _ ->
+    Button.draw_list mv.buttons (fun _ ->
         Raygui.set_style (Button `Base_color_normal)
-          (Button.color_to_int 200 200 200 100))
-      textures;
+          (Button.color_to_int 128 92 64 10));
     let level_id = level_pointer in
-    draw_text ("Start level: " ^ string_of_int level_id) 205 332 15 Color.black;
-    draw_text "<-" 100 328 40 Color.black;
-    draw_text "->" 370 328 40 Color.black;
-    draw_text "Allies" 235 615 20 Color.black;
+    draw_text ("Start level : " ^ string_of_int level_id) 200 332 15 Color.black;
+
+    if level_id > 1 then (
+      Button.draw_button_wcolor mv.b_prev (Button.color_to_int 100 25 100 100);
+
+      draw_text "<-" 95 328 40 Color.black);
+    if level_id < level_max && Models.Player.get_level p > level_id then (
+      Button.draw_button_wcolor mv.b_next (Button.color_to_int 255 100 100 100);
+
+      draw_text "->" 375 328 40 Color.black);
+    draw_text "ALLIES" 225 670 15 Color.black;
+
+    Button.draw_button_wcolor mv.b_save (Button.color_to_int 255 231 0 100);
+
+    Button.draw_button_wcolor mv.b_back (Button.color_to_int 255 165 0 100);
 
     end_drawing ()
 
@@ -66,7 +103,8 @@ struct
     let mouse_y = get_mouse_y () in
     if is_mouse_button_released MouseButton.Left then
       try
-        Button.trigger_list mv.buttons
+        Button.trigger_list
+          (mv.b_back :: mv.b_save :: mv.b_prev :: mv.b_next :: mv.buttons)
           (Vector2.create (float mouse_x) (float mouse_y))
       with _ -> None
     else if is_key_released Key.P then Add_Coins

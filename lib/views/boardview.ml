@@ -44,45 +44,7 @@ module Boardview :
   let get_color_grid v = v.color_grid
 
   (* Boardview functions *)
-
-  let draw_grid (bv : t) =
-    let cell_width = bv.width / bv.grid_size in
-    let cell_height = bv.height / bv.grid_size in
-    for row = 0 to bv.grid_size do
-      let y_pos = row * cell_height in
-      draw_line bv.pos_x (y_pos + bv.pos_y) (bv.width + bv.pos_x)
-        (y_pos + bv.pos_y) bv.color_grid
-    done;
-    for col = 0 to bv.grid_size do
-      let x_pos = col * cell_width in
-      draw_line (x_pos + bv.pos_x) bv.pos_y (x_pos + bv.pos_x)
-        (bv.height + bv.pos_y) bv.color_grid
-    done
-
-  let draw_background (bv : t) _ =
-    draw_rectangle bv.pos_x bv.pos_y bv.width bv.height
-      (Color.create 255 229 204 255)
-
-  let draw_overlay (bv : t) _ =
-    let cell_width = bv.width / bv.grid_size in
-    let cell_height = bv.height / bv.grid_size in
-    for col = 0 to bv.grid_size - 1 do
-      for row = 0 to bv.grid_size - 1 do
-        let x_pos = (row * cell_width) + bv.pos_x in
-        let y_pos = (col * cell_height) + bv.pos_y in
-        let color =
-          if (row + col) mod 2 = 0 then Color.create 0 30 0 50
-          else Color.create 0 30 0 100
-        in
-        draw_rectangle x_pos y_pos cell_width cell_height color
-      done
-    done
-
   let draw (bv : t) (board, lst_coord, textures) =
-    (*draw the background of the board*)
-    draw_background bv textures;
-    draw_overlay bv textures;
-    draw_grid bv;
     let cell_width = bv.width / bv.grid_size in
     let cell_height = bv.height / bv.grid_size in
     for col = 0 to bv.grid_size - 1 do
@@ -90,15 +52,22 @@ module Boardview :
         let x_pos = (row * cell_width) + bv.pos_x in
         let y_pos = (col * cell_height) + bv.pos_y in
         let is_highlight = List.mem Coordinate.{ x = row; y = col } lst_coord in
-        (*draw the case*)
         try
           let case_result, _ =
             State.run (Board.get_case Coordinate.{ x = row; y = col }) board
           in
+          let switch_color = (row + col) mod 2 = 0 in
           let case = Result.get_ok case_result in
           Caseview.Caseview.draw
             (Caseview.Caseview.init ())
-            (case, x_pos, y_pos, cell_width, cell_height, is_highlight, textures)
+            ( case,
+              x_pos,
+              y_pos,
+              cell_width,
+              cell_height,
+              is_highlight,
+              switch_color,
+              textures )
         with _ -> ()
       done
     done

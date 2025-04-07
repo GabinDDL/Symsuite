@@ -96,38 +96,32 @@ module Alliesmanagementview :
         draw_allies player (x + 100) y (idx + 1) tl textures
     | [] -> ()
 
-  let draw_upgrade_button player idx button textures =
+  let draw_upgrade_button player idx button =
     match Models.Player.can_increase_level_of_ally player idx with
     | Ok true ->
-        Button.draw textures
-          (fun _ ->
-            Raygui.set_style (Button `Base_color_normal)
-              (Button.color_to_int 100 250 100 100))
-          button
+        Button.draw_button_wcolor button (Button.color_to_int 100 250 100 100)
     | _ -> ()
 
-  let rec draw_upgrade_buttons player lst idx textures =
+  let rec draw_upgrade_buttons player lst idx =
     match lst with
     | button :: tl ->
-        draw_upgrade_button player idx button textures;
-        draw_upgrade_buttons player tl (idx + 1) textures
+        draw_upgrade_button player idx button;
+        draw_upgrade_buttons player tl (idx + 1)
     | [] -> ()
 
   let draw (mv : t) (p, error_msg, textures) =
     begin_drawing ();
     clear_background Color.raywhite;
     draw_background mv textures;
-    Button.draw_list mv.buttons
-      (fun _ ->
+    Button.draw_list mv.buttons (fun _ ->
         Raygui.set_style (Button `Base_color_normal)
-          (Button.color_to_int 200 200 200 100))
-      textures;
+          (Button.color_to_int 200 200 200 100));
     draw_text
       (Format.asprintf "%a" Models.Collectibles.pretty_print
          (Models.Player.get_collectibles p))
       10 80 20 Color.black;
     draw_allies p 15 200 0 (Models.Player.get_allies p) textures;
-    draw_upgrade_buttons p mv.upgrade_buttons 0 textures;
+    draw_upgrade_buttons p mv.upgrade_buttons 0;
     draw_text error_msg 300 10 14 Color.black;
 
     end_drawing ()
