@@ -35,6 +35,9 @@ val init_ingame_contents : profile list -> ingame_content list
 (** [init_ingame_contents profiles] returns the ingame_contents initialized and
     associated to profiles *)
 
+val init_allies : unit -> profile list
+(** [init_allies] initialize the default allies*)
+
 (* Getter functions *)
 
 val get_name : profile -> string
@@ -107,3 +110,5 @@ val get_damages_caused_of_list :
     and [element_opt] of the enemy attacked, with destroyed tiles [tlst] *)
 
 val is_level_max : profile -> bool
+(** [is_level_max p] return true if the ally is at the maximal level, false
+    otherwise. *)

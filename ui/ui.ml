@@ -1,3 +1,3 @@
-open Symsuite.Controllers.Menucontroller
+open Symsuite.Controllers.Savecontroller
 
-let _ = Menucontroller.run (Menucontroller.init ())
+let _ = Savecontroller.run (Savecontroller.init ())

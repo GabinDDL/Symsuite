@@ -38,7 +38,7 @@ module Endgameview :
     clear_background Color.white;
     Goalsview.Goalsview.draw ev.goals_view (goals, textures);
     draw_text (Format.asprintf "%a" Game.pp_state state) 210 280 30 Color.white;
-    Button.draw_list ev.buttons (fun _ -> ()) textures;
+    Button.draw_list ev.buttons (fun _ -> ());
     end_drawing ()
 
   let handle_event (ev : t) =

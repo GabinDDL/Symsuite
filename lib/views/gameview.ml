@@ -85,7 +85,7 @@ module Gameview :
     Enemiesview.Enemiesview.draw gv.enemies_view
       (Game.get_enemies game, textures);
     Alliesview.Alliesview.draw gv.allies_view (Game.get_allies game, textures);
-    Button.draw_list gv.buttons (fun _ -> ()) textures;
+    Button.draw_list gv.buttons (fun _ -> ());
 
     end_drawing ()
 

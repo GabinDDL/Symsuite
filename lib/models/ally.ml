@@ -70,6 +70,15 @@ let init_ingame_contents profiles =
     (fun profile -> { profile; use_counter = profile.can_use_limit })
     profiles
 
+let init_allies () =
+  [
+    init_profile "Iris" Brute Water (Explosion Horizontal) 10;
+    init_profile "Amazone" Multiple Fire (Transform Vertical) 10;
+    init_profile "Aries" Multiple Leaf (Explosion Cross) 10;
+    init_profile "Apollon" Multiple Light (Transform Square) 10;
+    init_profile "Hades" Multiple Dark (Transform Cross) 10;
+  ]
+
 (* Getter functions *)
 
 let get_name p = p.name

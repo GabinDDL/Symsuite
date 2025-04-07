@@ -1,7 +1,16 @@
 open Raylib
 
 module type S = sig
-  type action = Play | Previous | Next | Allies | Add_Coins | Level_Up | None
+  type action =
+    | Play
+    | Previous
+    | Next
+    | Allies
+    | Add_Coins
+    | Level_Up
+    | Save
+    | Back
+    | None
 
   include View.ControllerView with type action := action
 end
