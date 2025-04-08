@@ -44,6 +44,14 @@ val increase_level_of_ally : t -> int -> (t, string) result
     [collectibles] decreased and the level of its [id] [ally] increased if its
     collectibles are sufficient *)
 
+val change_booster_type_of_ally : t -> int -> (t, string) result
+(** [change_booster_of_ally player id] returns the player with its ally's
+    booster type at id changed *)
+
+val change_booster_zone_of_ally : t -> int -> (t, string) result
+(** [change_booster_of_ally player id] returns the player with its ally's
+    booster zone at id changed *)
+
 val add_ally : t -> Ally.profile -> (t, string) result
 (** [add_ally player ally] returns [player] with [ally] added into its list,
     ensuring that the player has only one ally per element *)

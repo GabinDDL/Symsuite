@@ -63,6 +63,16 @@ let increase_level_of_ally (p : t) id =
   | Ok (allies, collectibles) -> Result.ok { p with allies; collectibles }
   | Error _ as e -> e
 
+let change_booster_type_of_ally (p : t) id =
+  match Ally.change_booster_type_of id p.allies with
+  | Ok allies -> Result.ok { p with allies }
+  | Error _ as e -> e
+
+let change_booster_zone_of_ally (p : t) id =
+  match Ally.change_booster_zone_of id p.allies with
+  | Ok allies -> Result.ok { p with allies }
+  | Error _ as e -> e
+
 let add_ally (p : t) ally =
   let ally_element = Ally.get_element ally in
   if List.exists (fun a -> ally_element = Ally.get_element a) p.allies then
