@@ -40,3 +40,5 @@ _opam/
 *.out
 *.pdf
 
+# Saves
+*.ser
