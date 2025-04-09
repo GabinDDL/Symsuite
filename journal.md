@@ -64,3 +64,18 @@ TODO :
 [ ] sélection des bonus depuis un menu
 [ ] système de sauvegardes
 
+
+## 09/04/2025 Bernardi
+
+
+DONE:
+
+[X] sélection des bonus depuis un menu
+[X] système de sauvegardes
+
+TODO :
+
+(continuer selon le plan)
+
+[ ] sélection des bonus depuis un menu
+[ ] système de sauvegardes
