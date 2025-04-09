@@ -126,6 +126,28 @@ let increase_level collectibles profile =
         profile.level )
   else (profile, collectibles)
 
+let change_booster_type profile =
+  let new_booster =
+    match profile.booster with
+    | Booster.Explosion z -> Booster.Transform z
+    | Booster.Transform z -> Booster.Explosion z
+  in
+  { profile with booster = new_booster }
+
+let change_booster_zone profile =
+  let new_booster =
+    match profile.booster with
+    | Booster.Explosion Zone.Horizontal -> Booster.Explosion Zone.Vertical
+    | Booster.Transform Zone.Horizontal -> Booster.Transform Zone.Vertical
+    | Booster.Explosion Zone.Vertical -> Booster.Explosion Zone.Cross
+    | Booster.Transform Zone.Vertical -> Booster.Transform Zone.Cross
+    | Booster.Explosion Zone.Cross -> Booster.Explosion Zone.Square
+    | Booster.Transform Zone.Cross -> Booster.Transform Zone.Square
+    | Booster.Explosion Zone.Square -> Booster.Explosion Zone.Horizontal
+    | Booster.Transform Zone.Square -> Booster.Transform Zone.Horizontal
+  in
+  { profile with booster = new_booster }
+
 let apply_ith_and_get_result i f lst =
   (* Search the ith element and return the list with the new ith element and result of function *)
   let rec aux i = function
@@ -143,6 +165,23 @@ let apply_ith_and_get_result i f lst =
 
 let increase_level_of id collectibles profiles =
   apply_ith_and_get_result id (increase_level collectibles) profiles
+
+let change_ith idx f lst =
+  let rec aux i = function
+    | [] -> Result.error "List too short"
+    | hd :: tl ->
+        if i = 0 then
+          let hd = f hd in
+          Result.ok (hd :: tl)
+        else Result.bind (aux (i - 1) tl) (fun tl -> Result.ok (hd :: tl))
+  in
+  if idx < 0 then Result.error "Invalid argument" else aux idx lst
+
+let change_booster_type_of id profiles =
+  change_ith id change_booster_type profiles
+
+let change_booster_zone_of id profiles =
+  change_ith id change_booster_zone profiles
 
 let is_use_counter_null content = content.use_counter = 0
 

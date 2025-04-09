@@ -79,6 +79,22 @@ val increase_level_of :
     [ally] level increased by 1, and [collectibles] with its decreased elements
     if the number of collectibles is sufficient *)
 
+val change_booster_type : profile -> profile
+(** [change_booster_type profile] change the booster type into the next one *)
+
+val change_booster_zone : profile -> profile
+(** [change_booster_zone profile] change the booster zone into the next one *)
+
+val change_booster_type_of :
+  int -> profile list -> (profile list, string) result
+(** [change_booster_type profile] change the booster type of id ally into the
+    next one *)
+
+val change_booster_zone_of :
+  int -> profile list -> (profile list, string) result
+(** [change_booster_zone profile] change the booster zone of id ally into the
+    next one *)
+
 val update_content :
   ingame_content ->
   Tile.t list ->

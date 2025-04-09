@@ -3,10 +3,20 @@ open Raylib
 module type S = sig
   type action =
     | Upgrade_A0
+    | Change_booster_zone_A0
+    | Change_booster_type_A0
     | Upgrade_A1
+    | Change_booster_type_A1
+    | Change_booster_zone_A1
     | Upgrade_A2
+    | Change_booster_type_A2
+    | Change_booster_zone_A2
     | Upgrade_A3
+    | Change_booster_type_A3
+    | Change_booster_zone_A3
     | Upgrade_A4
+    | Change_booster_type_A4
+    | Change_booster_zone_A4
     | Menu
     | None
 
