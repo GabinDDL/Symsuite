@@ -3,9 +3,9 @@ open Raylib
 (* Type of textures *)
 type t
 
-val landscape : string
 (** Individuals texture names *)
 
+val landscape : string
 val obstacle : string
 val dark : string
 val light : string
