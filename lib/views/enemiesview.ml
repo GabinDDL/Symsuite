@@ -4,7 +4,7 @@ open Models
 module type S = sig
   include View.View
 
-  val draw_enemy : Enemy.t -> int -> int -> int -> Texture.t array -> unit
+  val draw_enemy : Enemy.t -> int -> int -> int -> Textures.t -> unit
   val get_pos_x : t -> int
   val get_pos_y : t -> int
   val get_scale : t -> int
@@ -13,10 +13,10 @@ end
 module Enemiesview :
   S
     with type init_params = int * int * int
-    with type draw_params = Enemy.t list * Texture.t array = struct
+    with type draw_params = Enemy.t list * Textures.t = struct
   type t = { pos_x : int; pos_y : int; scale : int }
   type init_params = int * int * int
-  type draw_params = Enemy.t list * Texture.t array
+  type draw_params = Enemy.t list * Textures.t
 
   (* Init functions *)
 
@@ -53,25 +53,38 @@ module Enemiesview :
   let draw_enemy_font enemy x_pos y_pos scale textures =
     let element = Enemy.get_element1 enemy in
     let category = Enemy.get_category enemy in
-    let texture =
+    let texture_opt =
       match (element, category) with
-      | Element.Leaf, Enemy.Basic -> textures.(9)
-      | Element.Leaf, Enemy.Boss -> textures.(10)
-      | Element.Light, Enemy.Basic -> textures.(11)
-      | Element.Light, Enemy.Boss -> textures.(12)
-      | Element.Water, Enemy.Basic -> textures.(13)
-      | Element.Water, Enemy.Boss -> textures.(14)
-      | Element.Fire, Enemy.Basic -> textures.(15)
-      | Element.Fire, Enemy.Boss -> textures.(16)
-      | Element.Dark, Enemy.Basic -> textures.(17)
-      | Element.Dark, Enemy.Boss -> textures.(18)
+      | Element.Leaf, Enemy.Basic ->
+          Textures.find textures Textures.leaf_basic_enemy
+      | Element.Leaf, Enemy.Boss ->
+          Textures.find textures Textures.leaf_boss_enemy
+      | Element.Light, Enemy.Basic ->
+          Textures.find textures Textures.light_basic_enemy
+      | Element.Light, Enemy.Boss ->
+          Textures.find textures Textures.light_boss_enemy
+      | Element.Water, Enemy.Basic ->
+          Textures.find textures Textures.water_basic_enemy
+      | Element.Water, Enemy.Boss ->
+          Textures.find textures Textures.water_boss_enemy
+      | Element.Fire, Enemy.Basic ->
+          Textures.find textures Textures.fire_basic_enemy
+      | Element.Fire, Enemy.Boss ->
+          Textures.find textures Textures.fire_boss_enemy
+      | Element.Dark, Enemy.Basic ->
+          Textures.find textures Textures.dark_basic_enemy
+      | Element.Dark, Enemy.Boss ->
+          Textures.find textures Textures.dark_boss_enemy
       | _ -> failwith "Don't have neutral textures"
     in
-    draw_texture_ex texture
-      (Vector2.create (float x_pos) (float (y_pos + 20)))
-      0.
-      (float scale /. 12.5)
-      Color.white
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture
+          (Vector2.create (float x_pos) (float (y_pos + 20)))
+          0.
+          (float scale /. 12.5)
+          Color.white)
+      texture_opt
 
   let draw_enemy enemy x_pos y_pos scale textures =
     draw_lines enemy x_pos y_pos scale;

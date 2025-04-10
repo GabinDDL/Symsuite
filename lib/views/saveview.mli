@@ -1,5 +1,3 @@
-open Raylib
-
 module type S = sig
   type action = Continue of int | Delete of int | None
 
@@ -13,4 +11,4 @@ module Saveview :
       Models.Player.t option
       * Models.Player.t option
       * Models.Player.t option
-      * Texture.t array
+      * Textures.t

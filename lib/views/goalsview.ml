@@ -8,10 +8,10 @@ end
 module Goalsview :
   S
     with type init_params = int * int * int
-    with type draw_params = Goals.t * Texture.t array = struct
+    with type draw_params = Goals.t * Textures.t = struct
   type t = { pos_x : int; pos_y : int; scale : int }
   type init_params = int * int * int
-  type draw_params = Goals.t * Texture.t array
+  type draw_params = Goals.t * Textures.t
 
   (* Goalsview functions *)
 

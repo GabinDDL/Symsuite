@@ -4,5 +4,5 @@ module type Controller = sig
   type run_result
 
   val init : init_params -> t
-  val run : t -> run_result
+  val run : t -> Views.Textures.t -> run_result
 end

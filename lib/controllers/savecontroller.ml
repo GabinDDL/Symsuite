@@ -45,12 +45,12 @@ struct
     in
     player
 
-  let rec start_with_save sc (i : int) =
+  let rec start_with_save sc (i : int) textures =
     let p =
       match get_save sc i with None -> init_new_player i | Some p -> p
     in
     let mc = Menucontroller.Menucontroller.init p in
-    Menucontroller.Menucontroller.run mc
+    Menucontroller.Menucontroller.run mc textures
 
   and get_save sc (i : int) =
     match i with
@@ -66,7 +66,7 @@ struct
     | i when i = 3 -> { sc with save3 = None }
     | _ -> sc
 
-  let rec loop (sc : t) (textures : Texture.t array) =
+  let rec loop (sc : t) textures =
     if window_should_close () then ()
     else
       let sv = sc.view in
@@ -74,12 +74,12 @@ struct
       let action = Saveview.handle_event sv in
       match action with
       | Continue i ->
-          start_with_save sc i;
+          start_with_save sc i textures;
           loop (init ()) textures
       | Delete i ->
           let confirm =
             let dsc = Deletesavecontroller.Deletesavecontroller.init () in
-            Deletesavecontroller.Deletesavecontroller.run dsc
+            Deletesavecontroller.Deletesavecontroller.run dsc textures
           in
           if confirm then (
             delete_save ("save" ^ string_of_int i ^ ".ser");
@@ -88,13 +88,7 @@ struct
           else loop sc textures
       | _ -> loop sc textures
 
-  let run (mc : t) =
+  let run (mc : t) textures =
     Random.self_init ();
-    Raylib.set_trace_log_level None;
-    init_window Config.Globals.screen_width Config.Globals.screen_height
-      "Symsuite";
-    set_target_fps 60;
-    let textures = [| load_texture "resources/ui/landscape.png" |] in
-    loop mc textures;
-    Array.iter unload_texture textures
+    loop mc textures
 end

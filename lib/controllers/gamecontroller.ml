@@ -23,7 +23,7 @@ module Gamecontroller :
       | Menu -> (Collectibles.init (), false)
       | _ -> (
           let new_gc = handle_action action gc textures in
-          match handle_end new_gc with
+          match handle_end new_gc textures with
           | 0 ->
               ( Collectibles.increase_silver_coins
                   (Collectibles.increase_copper_coins (Collectibles.init ()) 60)
@@ -32,20 +32,20 @@ module Gamecontroller :
           | 1 -> (Collectibles.init (), false)
           | _ -> loop new_gc textures)
 
-  and handle_end new_gc =
+  and handle_end new_gc textures =
     if Game.has_won new_gc.game then (
       let ec =
         Endgamecontroller.Endgamecontroller.init
           (Game.get_goals new_gc.game, Game.Won)
       in
-      Endgamecontroller.Endgamecontroller.run ec;
+      Endgamecontroller.Endgamecontroller.run ec textures;
       0)
     else if Game.has_lost new_gc.game then (
       let ec =
         Endgamecontroller.Endgamecontroller.init
           (Game.get_goals new_gc.game, Game.Lost)
       in
-      Endgamecontroller.Endgamecontroller.run ec;
+      Endgamecontroller.Endgamecontroller.run ec textures;
       1)
     else 2
 
@@ -79,91 +79,7 @@ module Gamecontroller :
     | None -> gc
 
   (* Fonction principale *)
-  let run gc =
-    (* Charger les textures *)
-    let textures =
-      [|
-        load_texture "resources/ui/leaf.png";
-        (*0*)
-        load_texture "resources/ui/light.png";
-        (*1*)
-        load_texture "resources/ui/water.png";
-        (*2*)
-        load_texture "resources/ui/fire.png";
-        (*3*)
-        load_texture "resources/ui/dark.png";
-        (*4*)
-        load_texture "resources/ui/landscape.png";
-        (*5*)
-        load_texture "resources/ui/wood_texture.jpg";
-        (*6*)
-        load_texture "resources/ui/pause.png";
-        (*7*)
-        load_texture "resources/ui/obstacle.png";
-        (*8*)
-        load_texture "resources/ui/leaf_basic_enemy.png";
-        (*9*)
-        load_texture "resources/ui/leaf_boss_enemy.png";
-        (*10*)
-        load_texture "resources/ui/light_basic_enemy.png";
-        (*11*)
-        load_texture "resources/ui/light_boss_enemy.png";
-        (*12*)
-        load_texture "resources/ui/water_basic_enemy.png";
-        (*13*)
-        load_texture "resources/ui/water_boss_enemy.png";
-        (*14*)
-        load_texture "resources/ui/fire_basic_enemy.png";
-        (*15*)
-        load_texture "resources/ui/fire_boss_enemy.png";
-        (*16*)
-        load_texture "resources/ui/dark_basic_enemy.png";
-        (*17*)
-        load_texture "resources/ui/dark_boss_enemy.png";
-        (*18*)
-        load_texture "resources/ui/leaf_explosion_booster.png";
-        (*19*)
-        load_texture "resources/ui/leaf_transform_booster.png";
-        (*20*)
-        load_texture "resources/ui/light_explosion_booster.png";
-        (*21*)
-        load_texture "resources/ui/light_transform_booster.png";
-        (*22*)
-        load_texture "resources/ui/water_explosion_booster.png";
-        (*23*)
-        load_texture "resources/ui/water_transform_booster.png";
-        (*24*)
-        load_texture "resources/ui/fire_explosion_booster.png";
-        (*25*)
-        load_texture "resources/ui/fire_transform_booster.png";
-        (*26*)
-        load_texture "resources/ui/dark_explosion_booster.png";
-        (*27*)
-        load_texture "resources/ui/dark_transform_booster.png";
-        (*28*)
-        load_texture "resources/ui/horizontal_zone.png";
-        (*29*)
-        load_texture "resources/ui/vertical_zone.png";
-        (*30*)
-        load_texture "resources/ui/cross_zone.png";
-        (*31*)
-        load_texture "resources/ui/square_zone.png";
-        (*32*)
-        load_texture "resources/ui/leaf_ally.png";
-        (*33*)
-        load_texture "resources/ui/light_ally.png";
-        (*34*)
-        load_texture "resources/ui/water_ally.png";
-        (*35*)
-        load_texture "resources/ui/fire_ally.png";
-        (*36*)
-        load_texture "resources/ui/dark_ally.png";
-        (*37*)
-      |]
-    in
-
+  let run gc textures =
     let collectibles = loop gc textures in
-
-    Array.iter unload_texture textures;
     collectibles
 end

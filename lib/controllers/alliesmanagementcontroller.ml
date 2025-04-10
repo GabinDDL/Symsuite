@@ -19,7 +19,7 @@ module Alliesmanagementcontroller :
     let av = Alliesmanagementview.init p in
     { player = p; view = av; error_msg = "" }
 
-  let rec loop ac (textures : Texture.t array) =
+  let rec loop ac textures =
     if window_should_close () then ac.player
     else
       let av = ac.view in
@@ -85,52 +85,7 @@ module Alliesmanagementcontroller :
         let new_ac = { ac with error_msg = s } in
         loop new_ac textures
 
-  let run (ac : t) =
-    let textures =
-      [|
-        load_texture "resources/ui/landscape.png";
-        (*0*)
-        load_texture "resources/ui/leaf_ally.png";
-        (*1*)
-        load_texture "resources/ui/light_ally.png";
-        (*2*)
-        load_texture "resources/ui/water_ally.png";
-        (*3*)
-        load_texture "resources/ui/fire_ally.png";
-        (*4*)
-        load_texture "resources/ui/dark_ally.png";
-        (*5*)
-        load_texture "resources/ui/horizontal_zone.png";
-        (*6*)
-        load_texture "resources/ui/vertical_zone.png";
-        (*7*)
-        load_texture "resources/ui/cross_zone.png";
-        (*8*)
-        load_texture "resources/ui/square_zone.png";
-        (*9*)
-        load_texture "resources/ui/leaf_explosion_booster.png";
-        (*10*)
-        load_texture "resources/ui/leaf_transform_booster.png";
-        (*11*)
-        load_texture "resources/ui/light_explosion_booster.png";
-        (*12*)
-        load_texture "resources/ui/light_transform_booster.png";
-        (*13*)
-        load_texture "resources/ui/water_explosion_booster.png";
-        (*14*)
-        load_texture "resources/ui/water_transform_booster.png";
-        (*15*)
-        load_texture "resources/ui/fire_explosion_booster.png";
-        (*16*)
-        load_texture "resources/ui/fire_transform_booster.png";
-        (*17*)
-        load_texture "resources/ui/dark_explosion_booster.png";
-        (*18*)
-        load_texture "resources/ui/dark_transform_booster.png";
-        (*19*)
-      |]
-    in
+  let run (ac : t) textures =
     let p = loop ac textures in
-    Array.iter unload_texture textures;
     p
 end

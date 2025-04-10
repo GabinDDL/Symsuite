@@ -85,7 +85,7 @@ module Menucontroller :
       close_out oc
     with _ -> ()
 
-  let rec loop (mc : t) (textures : Texture.t array) =
+  let rec loop (mc : t) textures =
     if window_should_close () then ()
     else
       let mv = mc.view in
@@ -96,6 +96,7 @@ module Menucontroller :
           let won_collectibles, haswon =
             Gamecontroller.Gamecontroller.run
               (get_gamecontroller_from_level_pointer mc.level_pointer mc.player)
+              textures
           in
           let new_player =
             Player.increase_collectibles mc.player won_collectibles
@@ -128,6 +129,7 @@ module Menucontroller :
             Alliesmanagementcontroller.Alliesmanagementcontroller.run
               (Alliesmanagementcontroller.Alliesmanagementcontroller.init
                  mc.player)
+              textures
           in
           save_game new_player;
           let new_mc = { mc with player = new_player } in
@@ -152,9 +154,7 @@ module Menucontroller :
       | Back -> ()
       | _ -> loop mc textures
 
-  let run (mc : t) =
+  let run (mc : t) textures =
     Random.self_init ();
-    let textures = [| load_texture "resources/ui/landscape.png" |] in
-    loop mc textures;
-    Array.iter unload_texture textures
+    loop mc textures
 end

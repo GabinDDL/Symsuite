@@ -15,7 +15,7 @@ end
 
 module Boardview :
   S
-    with type draw_params = Board.t * Coordinate.t list * Texture.t array
+    with type draw_params = Board.t * Coordinate.t list * Textures.t
     with type init_params = int * int * int * int * int * Color.t = struct
   type t = {
     pos_x : int;
@@ -27,7 +27,7 @@ module Boardview :
   }
 
   type init_params = int * int * int * int * int * Color.t
-  type draw_params = Board.t * Coordinate.t list * Texture.t array
+  type draw_params = Board.t * Coordinate.t list * Textures.t
 
   (* Init functions *)
 

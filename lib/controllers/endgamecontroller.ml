@@ -19,7 +19,7 @@ module Endgamecontroller :
     let ev = Endgameview.init () in
     { goals; state; view = ev }
 
-  let rec loop ec (textures : Texture.t array) =
+  let rec loop ec textures =
     if window_should_close () then ()
     else
       let ev = ec.view in
@@ -27,9 +27,5 @@ module Endgamecontroller :
       let action = Endgameview.handle_event ev in
       match action with Endgameview.Menu -> () | _ -> loop ec textures
 
-  let run ec =
-    let textures = [| load_texture "resources/ui/landscape.png" |] in
-
-    loop ec textures;
-    Array.iter unload_texture textures
+  let run ec textures = loop ec textures
 end

@@ -10,7 +10,7 @@ end
 module Endgameview :
   S
     with type init_params = unit
-    with type draw_params = Goals.t * Game.state * Texture.t array = struct
+    with type draw_params = Goals.t * Game.state * Textures.t = struct
   type action = Menu | None
 
   type t = {
@@ -20,7 +20,7 @@ module Endgameview :
   (** [buttons] : list of button [goals_view] : view of the goals *)
 
   type init_params = unit
-  type draw_params = Goals.t * Game.state * Texture.t array
+  type draw_params = Goals.t * Game.state * Textures.t
 
   let init () =
     let gv = Goalsview.Goalsview.init (160, 180, 20) in
@@ -29,10 +29,15 @@ module Endgameview :
     { buttons; goals_view = gv }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(0) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt =
+      Textures.find textures Textures.landscape
+    in
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
-  let draw (ev : t) (goals, state, (textures : Texture.t array)) =
+  let draw (ev : t) (goals, state, (textures : Textures.t)) =
     begin_drawing ();
     draw_background ev textures;
     clear_background Color.white;

@@ -7,12 +7,12 @@ module type S = sig
 end
 
 module Deletesaveview :
-  S with type init_params = unit with type draw_params = Texture.t array =
+  S with type init_params = unit with type draw_params = Textures.t =
 struct
   type action = Confirm | Cancel | None
   type t = { confirm_button : action Button.t; cancel_button : action Button.t }
   type init_params = unit
-  type draw_params = Texture.t array
+  type draw_params = Textures.t
 
   let init () =
     let confirm_button = Button.init 140 350 100 60 "Confirm" Confirm in
@@ -20,10 +20,10 @@ struct
     { confirm_button; cancel_button }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(0) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt = Textures.find textures Textures.landscape in
+    Option.iter (fun texture -> draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white) texture_opt
 
-  let draw (dsv : t) (textures : Texture.t array) =
+  let draw (dsv : t) (textures : Textures.t) =
     begin_drawing ();
     draw_background dsv textures;
     clear_background Color.white;

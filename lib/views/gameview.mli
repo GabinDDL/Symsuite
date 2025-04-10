@@ -1,5 +1,3 @@
-open Raylib
-
 module type S = sig
   type action =
     | UpdateGame
@@ -25,4 +23,4 @@ module Gameview :
       * Nbmovesview.Nbmovesview.t
       * Enemiesview.Enemiesview.t
       * Alliesview.Alliesview.t
-    with type draw_params = Models.Game.t * Texture.t array
+    with type draw_params = Models.Game.t * Textures.t
