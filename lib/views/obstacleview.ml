@@ -26,8 +26,7 @@ struct
               (Durability.get_max_durability dura),
             Textures.find textures Textures.obstacle )
       | Obstacle.Unbreakable ->
-          ( "I N F ",
-            Textures.find textures Textures.obstacle )
+          ("I N F ", Textures.find textures Textures.obstacle)
     in
     Option.iter
       (fun texture ->

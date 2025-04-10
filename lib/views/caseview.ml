@@ -12,9 +12,7 @@ module Caseview :
       Case.t * int * int * int * int * bool * bool * Textures.t = struct
   type t = unit
   type init_params = unit
-
-  type draw_params =
-    Case.t * int * int * int * int * bool * bool * Textures.t
+  type draw_params = Case.t * int * int * int * int * bool * bool * Textures.t
 
   (* Caseview function *)
 

@@ -22,14 +22,7 @@ let leaf = "leaf"
 let water = "water"
 
 let element_textures_path =
-  change_texture_path
-    [
-      dark;
-      light;
-      fire;
-      leaf;
-      water;
-    ]
+  change_texture_path [ dark; light; fire; leaf; water ]
 
 let horizontal_zone = "horizontal_zone"
 let vertical_zone = "vertical_zone"
@@ -38,12 +31,7 @@ let cross_zone = "cross_zone"
 
 let booster_zone_textures_path =
   change_texture_path
-    [
-      horizontal_zone;
-      vertical_zone;
-      square_zone;
-      cross_zone;
-    ]
+    [ horizontal_zone; vertical_zone; square_zone; cross_zone ]
 
 let dark_explosion_booster = "dark_explosion_booster"
 let dark_transform_booster = "dark_transform_booster"
@@ -79,13 +67,7 @@ let water_ally = "water_ally"
 
 let ally_textures_path =
   change_texture_path
-    [
-      dark_ally;
-      light_ally;
-      fire_ally;
-      leaf_ally;
-      water_ally;
-    ]
+    [ dark_ally; light_ally; fire_ally; leaf_ally; water_ally ]
 
 let dark_basic_enemy = "dark_basic_enemy"
 let dark_boss_enemy = "dark_boss_enemy"

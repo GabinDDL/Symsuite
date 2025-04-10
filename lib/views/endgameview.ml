@@ -29,9 +29,7 @@ module Endgameview :
     { buttons; goals_view = gv }
 
   let draw_background (_ : t) textures =
-    let texture_opt =
-      Textures.find textures Textures.landscape
-    in
+    let texture_opt = Textures.find textures Textures.landscape in
     Option.iter
       (fun texture ->
         draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)

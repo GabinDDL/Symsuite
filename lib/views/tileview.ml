@@ -30,42 +30,30 @@ struct
     let texture_opt =
       match (element, boost) with
       | Leaf, None -> Textures.find textures Textures.leaf
-      | Light, None ->
-          Textures.find textures Textures.light
-      | Water, None ->
-          Textures.find textures Textures.water
+      | Light, None -> Textures.find textures Textures.light
+      | Water, None -> Textures.find textures Textures.water
       | Fire, None -> Textures.find textures Textures.fire
       | Dark, None -> Textures.find textures Textures.dark
       | Leaf, Some (Explosion _) ->
-          Textures.find textures
-            Textures.leaf_explosion_booster
+          Textures.find textures Textures.leaf_explosion_booster
       | Light, Some (Explosion _) ->
-          Textures.find textures
-            Textures.light_explosion_booster
+          Textures.find textures Textures.light_explosion_booster
       | Water, Some (Explosion _) ->
-          Textures.find textures
-            Textures.water_explosion_booster
+          Textures.find textures Textures.water_explosion_booster
       | Fire, Some (Explosion _) ->
-          Textures.find textures
-            Textures.fire_explosion_booster
+          Textures.find textures Textures.fire_explosion_booster
       | Dark, Some (Explosion _) ->
-          Textures.find textures
-            Textures.dark_explosion_booster
+          Textures.find textures Textures.dark_explosion_booster
       | Leaf, Some (Transform _) ->
-          Textures.find textures
-            Textures.leaf_transform_booster
+          Textures.find textures Textures.leaf_transform_booster
       | Light, Some (Transform _) ->
-          Textures.find textures
-            Textures.light_transform_booster
+          Textures.find textures Textures.light_transform_booster
       | Water, Some (Transform _) ->
-          Textures.find textures
-            Textures.water_transform_booster
+          Textures.find textures Textures.water_transform_booster
       | Fire, Some (Transform _) ->
-          Textures.find textures
-            Textures.fire_transform_booster
+          Textures.find textures Textures.fire_transform_booster
       | Dark, Some (Transform _) ->
-          Textures.find textures
-            Textures.dark_transform_booster
+          Textures.find textures Textures.dark_transform_booster
       | Neutral, _ -> failwith "Not Implemented"
     in
     Option.iter
@@ -93,17 +81,10 @@ struct
             let texture_zone_opt =
               match z with
               | Zone.Horizontal ->
-                  Textures.find textures
-                    Textures.horizontal_zone
-              | Zone.Vertical ->
-                  Textures.find textures
-                    Textures.vertical_zone
-              | Zone.Cross ->
-                  Textures.find textures
-                    Textures.cross_zone
-              | Zone.Square ->
-                  Textures.find textures
-                    Textures.square_zone
+                  Textures.find textures Textures.horizontal_zone
+              | Zone.Vertical -> Textures.find textures Textures.vertical_zone
+              | Zone.Cross -> Textures.find textures Textures.cross_zone
+              | Zone.Square -> Textures.find textures Textures.square_zone
             in
             Option.iter
               (fun texture_zone ->

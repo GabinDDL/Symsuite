@@ -1,8 +1,7 @@
 module type S = sig
   include View.View
 
-  val draw_enemy :
-    Models.Enemy.t -> int -> int -> int -> Textures.t -> unit
+  val draw_enemy : Models.Enemy.t -> int -> int -> int -> Textures.t -> unit
   (** [draw_enemy enemy pos_x pos_y scale textures] *)
 
   val get_pos_x : t -> int

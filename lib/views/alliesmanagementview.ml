@@ -93,8 +93,10 @@ module Alliesmanagementview :
 
   let draw_background (_ : t) textures =
     let texture_opt = Textures.find textures Textures.landscape in
-    Option.iter (fun texture ->
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white) texture_opt
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
   let draw_ally player profile x_pos y_pos idx scale textures =
     let element = Models.Ally.get_element profile in
@@ -123,35 +125,25 @@ module Alliesmanagementview :
     let texture_type_opt =
       match (element, booster) with
       | Leaf, Explosion _ ->
-          Textures.find textures
-            Textures.leaf_explosion_booster
+          Textures.find textures Textures.leaf_explosion_booster
       | Leaf, Transform _ ->
-          Textures.find textures
-            Textures.leaf_transform_booster
+          Textures.find textures Textures.leaf_transform_booster
       | Light, Explosion _ ->
-          Textures.find textures
-            Textures.light_explosion_booster
+          Textures.find textures Textures.light_explosion_booster
       | Light, Transform _ ->
-          Textures.find textures
-            Textures.light_transform_booster
+          Textures.find textures Textures.light_transform_booster
       | Water, Explosion _ ->
-          Textures.find textures
-            Textures.water_explosion_booster
+          Textures.find textures Textures.water_explosion_booster
       | Water, Transform _ ->
-          Textures.find textures
-            Textures.water_transform_booster
+          Textures.find textures Textures.water_transform_booster
       | Fire, Explosion _ ->
-          Textures.find textures
-            Textures.fire_explosion_booster
+          Textures.find textures Textures.fire_explosion_booster
       | Fire, Transform _ ->
-          Textures.find textures
-            Textures.fire_transform_booster
+          Textures.find textures Textures.fire_transform_booster
       | Dark, Explosion _ ->
-          Textures.find textures
-            Textures.dark_explosion_booster
+          Textures.find textures Textures.dark_explosion_booster
       | Dark, Transform _ ->
-          Textures.find textures
-            Textures.dark_transform_booster
+          Textures.find textures Textures.dark_transform_booster
       | _ -> failwith "Don't have neutral textures"
     in
     Option.iter
