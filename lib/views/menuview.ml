@@ -69,7 +69,7 @@ module Menuview :
          (Models.Player.get_collectibles p))
       10 40 20 Color.black;
     draw_text
-      (Format.asprintf "Player Level : %d" (Models.Player.get_level p))
+      (Format.asprintf "Level : %d" (Models.Player.get_level p))
       10 10 20 Color.black
 
   let draw (mv : t) (p, (level_pointer : int), (level_max : int), textures) =

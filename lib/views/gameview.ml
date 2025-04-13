@@ -139,7 +139,7 @@ module Gameview :
           Config.Globals.grid_size,
           Color.black )
     in
-    let goalsview = Goalsview.Goalsview.init (2, 30, 20) in
+    let goalsview = Goalsview.Goalsview.init (2, 3, 0.5) in
     let nbmovesview =
       Nbmovesview.Nbmovesview.init (Config.Globals.screen_width - 200, 70)
     in
