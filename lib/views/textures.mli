@@ -6,6 +6,7 @@ type t
 (** Individuals texture names *)
 
 val landscape : string
+val energy : string
 val obstacle : string
 val dark : string
 val light : string
