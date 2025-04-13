@@ -7,4 +7,6 @@ module type S = sig
 end
 
 module Nbmovesview :
-  S with type init_params = int * int * float with type draw_params = int * Textures.t
+  S
+    with type init_params = int * int * float
+    with type draw_params = int * Textures.t

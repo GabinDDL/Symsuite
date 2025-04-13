@@ -84,7 +84,8 @@ module Gameview :
     Boardview.Boardview.draw gv.board_view
       (Game.get_board game, Game.get_coordinate_stack game, textures);
     Goalsview.Goalsview.draw gv.goals_view (Game.get_goals game, textures);
-    Nbmovesview.Nbmovesview.draw gv.nb_moves_view (Game.get_nb_moves game, textures);
+    Nbmovesview.Nbmovesview.draw gv.nb_moves_view
+      (Game.get_nb_moves game, textures);
     Enemiesview.Enemiesview.draw gv.enemies_view
       (Game.get_enemies game, textures);
     Alliesview.Alliesview.draw gv.allies_view (Game.get_allies game, textures);
