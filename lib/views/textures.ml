@@ -13,6 +13,8 @@ let change_texture_path textures_path =
 
 let landscape = "landscape"
 let landscape_texture_path = texture_name_to_path landscape
+let energy = "energy"
+let energy_texture_path = texture_name_to_path energy
 let obstacle = "obstacle"
 let obstacle_texture_path = texture_name_to_path obstacle
 let dark = "dark"
@@ -100,7 +102,7 @@ let enemy_textures_path =
     ]
 
 let all_textures_path =
-  landscape_texture_path :: obstacle_texture_path
+  landscape_texture_path :: energy_texture_path :: obstacle_texture_path
   :: List.flatten
        [
          element_textures_path;

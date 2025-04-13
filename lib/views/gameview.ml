@@ -84,7 +84,8 @@ module Gameview :
     Boardview.Boardview.draw gv.board_view
       (Game.get_board game, Game.get_coordinate_stack game, textures);
     Goalsview.Goalsview.draw gv.goals_view (Game.get_goals game, textures);
-    Nbmovesview.Nbmovesview.draw gv.nb_moves_view (Game.get_nb_moves game);
+    Nbmovesview.Nbmovesview.draw gv.nb_moves_view
+      (Game.get_nb_moves game, textures);
     Enemiesview.Enemiesview.draw gv.enemies_view
       (Game.get_enemies game, textures);
     Alliesview.Alliesview.draw gv.allies_view (Game.get_allies game, textures);
@@ -141,7 +142,7 @@ module Gameview :
     in
     let goalsview = Goalsview.Goalsview.init (2, 3, 0.5) in
     let nbmovesview =
-      Nbmovesview.Nbmovesview.init (Config.Globals.screen_width - 200, 70)
+      Nbmovesview.Nbmovesview.init (Config.Globals.screen_width - 100, 70, 0.70)
     in
     let enemiesview = Enemiesview.Enemiesview.init (120, 150, 20) in
     let alliesview = Alliesview.Alliesview.init (30, 370, 15) in
