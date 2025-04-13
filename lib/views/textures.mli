@@ -41,6 +41,8 @@ val leaf_basic_enemy : string
 val leaf_boss_enemy : string
 val water_basic_enemy : string
 val water_boss_enemy : string
+val basic_enemy : string
+val boss_enemy : string
 
 val get_all_textures : unit -> t
 (** Load every textures *)

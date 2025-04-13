@@ -17,10 +17,13 @@ module Goalsview :
 
   let init (pos_x, pos_y, scale) = { pos_x; pos_y; scale }
 
-  let draw_goal_texture gv texture nb place =
-    draw_texture_ex texture
-      (Vector2.create (float gv.pos_x) (float (gv.pos_y + (28 * place))))
-      0.0 gv.scale Color.white;
+  let draw_goal_texture gv texture_opt nb place =
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture
+          (Vector2.create (float gv.pos_x) (float (gv.pos_y + (28 * place))))
+          0.0 gv.scale Color.white)
+      texture_opt;
     draw_text
       (Format.asprintf ": %d" nb)
       (gv.pos_x + 30)
@@ -32,16 +35,16 @@ module Goalsview :
     let c =
       List.fold_left
         (fun acc (e, nb) ->
-          let texture =
+          let texture_opt =
             match e with
-            | Element.Leaf -> textures.(0)
-            | Element.Light -> textures.(1)
-            | Element.Water -> textures.(2)
-            | Element.Fire -> textures.(3)
-            | Element.Dark -> textures.(4)
+            | Element.Leaf -> Textures.find textures Textures.leaf
+            | Element.Light -> Textures.find textures Textures.light
+            | Element.Water -> Textures.find textures Textures.water
+            | Element.Fire -> Textures.find textures Textures.fire
+            | Element.Dark -> Textures.find textures Textures.dark
             | _ -> failwith "Can display neutral element"
           in
-          draw_goal_texture gv texture nb acc;
+          draw_goal_texture gv texture_opt nb acc;
           acc + 1)
         1
         (Goals.get_element_goals goals)
@@ -49,8 +52,8 @@ module Goalsview :
     let c =
       Option.fold
         ~some:(fun nb ->
-          let texture = textures.(8) in
-          draw_goal_texture gv texture nb c;
+          let texture_opt = Textures.find textures Textures.obstacle in
+          draw_goal_texture gv texture_opt nb c;
           c + 1)
         ~none:c
         (Goals.get_destructible_goal goals)
@@ -58,16 +61,16 @@ module Goalsview :
     let c =
       Option.fold
         ~some:(fun nb ->
-          let texture = textures.(9) in
-          draw_goal_texture gv texture nb c;
+          let texture_opt = Textures.find textures Textures.basic_enemy in
+          draw_goal_texture gv texture_opt nb c;
           c + 1)
         ~none:c
         (Goals.get_basic_enemy_goal goals)
     in
     Option.fold
       ~some:(fun nb ->
-        let texture = textures.(10) in
-        draw_goal_texture gv texture nb c)
+        let texture_opt = Textures.find textures Textures.boss_enemy in
+        draw_goal_texture gv texture_opt nb c)
       ~none:()
       (Goals.get_boss_enemy_goal goals)
 end
