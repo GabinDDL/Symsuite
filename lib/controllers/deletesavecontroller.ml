@@ -12,7 +12,7 @@ struct
     let dsv = Deletesaveview.init () in
     { view = dsv }
 
-  let rec loop dsc (textures : Texture.t array) =
+  let rec loop dsc textures =
     if window_should_close () then false
     else
       let dsv = dsc.view in
@@ -23,10 +23,7 @@ struct
       | Deletesaveview.Cancel -> false
       | _ -> loop dsc textures
 
-  let run dsc =
-    let textures = [| load_texture "resources/ui/landscape.png" |] in
-
+  let run dsc textures =
     let b = loop dsc textures in
-    Array.iter unload_texture textures;
     b
 end

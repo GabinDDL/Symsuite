@@ -26,7 +26,7 @@ module Gameview :
       * Nbmovesview.Nbmovesview.t
       * Enemiesview.Enemiesview.t
       * Alliesview.Alliesview.t
-    with type draw_params = Game.t * Texture.t array = struct
+    with type draw_params = Game.t * Textures.t = struct
   type action =
     | UpdateGame
     | UpdateCoordinateStack of Coordinate.t
@@ -52,7 +52,7 @@ module Gameview :
     * Enemiesview.Enemiesview.t
     * Alliesview.Alliesview.t
 
-  type draw_params = Game.t * Texture.t array
+  type draw_params = Game.t * Textures.t
 
   (* Gameview functions *)
 
@@ -71,8 +71,11 @@ module Gameview :
     }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(5) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt = Textures.find textures Textures.landscape in
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
   let draw (gv : t) (game, textures) =
     begin_drawing ();

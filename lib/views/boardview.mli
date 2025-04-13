@@ -17,5 +17,5 @@ end
 module Boardview :
   S
     with type draw_params =
-      Models.Board.t * Models.Coordinate.t list * Texture.t array
+      Models.Board.t * Models.Coordinate.t list * Textures.t
     with type init_params = int * int * int * int * int * Color.t

@@ -26,7 +26,7 @@ end
 module Alliesmanagementview :
   S
     with type init_params = Models.Player.t
-    with type draw_params = Models.Player.t * string * Texture.t array = struct
+    with type draw_params = Models.Player.t * string * Textures.t = struct
   type action =
     | Upgrade_A0
     | Change_booster_zone_A0
@@ -53,7 +53,7 @@ module Alliesmanagementview :
   }
 
   type init_params = Models.Player.t
-  type draw_params = Models.Player.t * string * Texture.t array
+  type draw_params = Models.Player.t * string * Textures.t
 
   let init _ =
     let b_menu = Button.init 0 0 80 50 "MENU" Menu in
@@ -92,58 +92,84 @@ module Alliesmanagementview :
     { buttons; upgrade_buttons; change_booster_buttons }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(0) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt = Textures.find textures Textures.landscape in
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
   let draw_ally player profile x_pos y_pos idx scale textures =
     let element = Models.Ally.get_element profile in
-    let texture =
+    let texture_opt =
       match element with
-      | Leaf -> textures.(1)
-      | Light -> textures.(2)
-      | Water -> textures.(3)
-      | Fire -> textures.(4)
-      | Dark -> textures.(5)
+      | Leaf -> Textures.find textures Textures.leaf_ally
+      | Light -> Textures.find textures Textures.light_ally
+      | Water -> Textures.find textures Textures.water_ally
+      | Fire -> Textures.find textures Textures.fire_ally
+      | Dark -> Textures.find textures Textures.dark_ally
       | _ -> failwith "Don't have neutral textures"
     in
     let booster = Models.Ally.get_booster profile in
-    let texture_zone =
+    let texture_zone_opt =
       let open Models.Booster in
       match booster with
-      | Explosion Horizontal | Transform Horizontal -> textures.(6)
-      | Explosion Vertical | Transform Vertical -> textures.(7)
-      | Explosion Cross | Transform Cross -> textures.(8)
-      | Explosion Square | Transform Square -> textures.(9)
+      | Explosion Horizontal | Transform Horizontal ->
+          Textures.find textures Textures.horizontal_zone
+      | Explosion Vertical | Transform Vertical ->
+          Textures.find textures Textures.vertical_zone
+      | Explosion Cross | Transform Cross ->
+          Textures.find textures Textures.cross_zone
+      | Explosion Square | Transform Square ->
+          Textures.find textures Textures.square_zone
     in
-    let texture_type =
+    let texture_type_opt =
       match (element, booster) with
-      | Leaf, Explosion _ -> textures.(10)
-      | Leaf, Transform _ -> textures.(11)
-      | Light, Explosion _ -> textures.(12)
-      | Light, Transform _ -> textures.(13)
-      | Water, Explosion _ -> textures.(14)
-      | Water, Transform _ -> textures.(15)
-      | Fire, Explosion _ -> textures.(16)
-      | Fire, Transform _ -> textures.(17)
-      | Dark, Explosion _ -> textures.(18)
-      | Dark, Transform _ -> textures.(19)
+      | Leaf, Explosion _ ->
+          Textures.find textures Textures.leaf_explosion_booster
+      | Leaf, Transform _ ->
+          Textures.find textures Textures.leaf_transform_booster
+      | Light, Explosion _ ->
+          Textures.find textures Textures.light_explosion_booster
+      | Light, Transform _ ->
+          Textures.find textures Textures.light_transform_booster
+      | Water, Explosion _ ->
+          Textures.find textures Textures.water_explosion_booster
+      | Water, Transform _ ->
+          Textures.find textures Textures.water_transform_booster
+      | Fire, Explosion _ ->
+          Textures.find textures Textures.fire_explosion_booster
+      | Fire, Transform _ ->
+          Textures.find textures Textures.fire_transform_booster
+      | Dark, Explosion _ ->
+          Textures.find textures Textures.dark_explosion_booster
+      | Dark, Transform _ ->
+          Textures.find textures Textures.dark_transform_booster
       | _ -> failwith "Don't have neutral textures"
     in
-    draw_texture_ex texture
-      (Vector2.create (float x_pos) (float y_pos))
-      0.
-      (float scale /. 13.5)
-      Color.white;
-    draw_texture_ex texture_type
-      (Vector2.create (float x_pos) (float y_pos +. 273.))
-      0.
-      (float scale /. 13.5)
-      Color.white;
-    draw_texture_ex texture_zone
-      (Vector2.create (float x_pos) (float y_pos +. 353.))
-      0.
-      (float scale /. 13.5)
-      Color.white;
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture
+          (Vector2.create (float x_pos) (float y_pos))
+          0.
+          (float scale /. 13.5)
+          Color.white)
+      texture_opt;
+    Option.iter
+      (fun texture_type ->
+        draw_texture_ex texture_type
+          (Vector2.create (float x_pos) (float y_pos +. 273.))
+          0.
+          (float scale /. 13.5)
+          Color.white)
+      texture_type_opt;
+    Option.iter
+      (fun texture_zone ->
+        draw_texture_ex texture_zone
+          (Vector2.create (float x_pos) (float y_pos +. 353.))
+          0.
+          (float scale /. 13.5)
+          Color.white)
+      texture_zone_opt;
     draw_text
       (Format.asprintf "Level: %d" (Models.Ally.get_level profile))
       x_pos (y_pos + 50) scale Color.white;

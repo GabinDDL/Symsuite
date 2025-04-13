@@ -1,5 +1,3 @@
-open Raylib
-
 module type S = sig
   type action =
     | Upgrade_A0
@@ -26,4 +24,4 @@ end
 module Alliesmanagementview :
   S
     with type init_params = Models.Player.t
-    with type draw_params = Models.Player.t * string * Texture.t array
+    with type draw_params = Models.Player.t * string * Textures.t

@@ -1,5 +1,3 @@
-open Raylib
-
 module type S = sig
   type action = Confirm | Cancel | None
 
@@ -7,4 +5,4 @@ module type S = sig
 end
 
 module Deletesaveview :
-  S with type init_params = unit with type draw_params = Texture.t array
+  S with type init_params = unit with type draw_params = Textures.t

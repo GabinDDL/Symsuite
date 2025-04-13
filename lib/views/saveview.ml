@@ -13,7 +13,7 @@ module Saveview :
       Models.Player.t option
       * Models.Player.t option
       * Models.Player.t option
-      * Texture.t array = struct
+      * Textures.t = struct
   type action = Continue of int | Delete of int | None
 
   type t = {
@@ -29,7 +29,7 @@ module Saveview :
     Models.Player.t option
     * Models.Player.t option
     * Models.Player.t option
-    * Texture.t array
+    * Textures.t
 
   (* Menuview functions*)
 
@@ -47,8 +47,11 @@ module Saveview :
     { buttons; b_delete1; b_delete2; b_delete3 }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(0) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt = Textures.find textures Textures.landscape in
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
   let draw_title () = draw_text "SYMSUITE" 57 140 75 Color.white
 

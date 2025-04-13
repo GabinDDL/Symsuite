@@ -18,8 +18,7 @@ end
 module Menuview :
   S
     with type init_params = unit
-    with type draw_params = Models.Player.t * int * int * Texture.t array =
-struct
+    with type draw_params = Models.Player.t * int * int * Textures.t = struct
   type action =
     | Play
     | Previous
@@ -40,7 +39,7 @@ struct
   }
 
   type init_params = unit
-  type draw_params = Models.Player.t * int * int * Texture.t array
+  type draw_params = Models.Player.t * int * int * Textures.t
 
   (* Menuview functions*)
 
@@ -56,8 +55,11 @@ struct
     { buttons; b_prev; b_next; b_save; b_back }
 
   let draw_background (_ : t) textures =
-    let texture = textures.(0) in
-    draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white
+    let texture_opt = Textures.find textures Textures.landscape in
+    Option.iter
+      (fun texture ->
+        draw_texture_ex texture (Vector2.create 0. 0.) 0. 1. Color.white)
+      texture_opt
 
   let draw_title () = draw_text "SYMSUITE" 57 140 75 Color.white
 

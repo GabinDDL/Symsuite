@@ -1,5 +1,3 @@
-open Raylib
-
 module type S = sig
   type action = Menu | None
 
@@ -9,4 +7,4 @@ end
 module Endgameview :
   S
     with type init_params = unit
-    with type draw_params = Models.Goals.t * Models.Game.state * Texture.t array
+    with type draw_params = Models.Goals.t * Models.Game.state * Textures.t
