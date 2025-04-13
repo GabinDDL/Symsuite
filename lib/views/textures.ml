@@ -79,6 +79,8 @@ let leaf_basic_enemy = "leaf_basic_enemy"
 let leaf_boss_enemy = "leaf_boss_enemy"
 let water_basic_enemy = "water_basic_enemy"
 let water_boss_enemy = "water_boss_enemy"
+let basic_enemy = "basic_enemy"
+let boss_enemy = "boss_enemy"
 
 let enemy_textures_path =
   change_texture_path
@@ -93,6 +95,8 @@ let enemy_textures_path =
       leaf_boss_enemy;
       water_basic_enemy;
       water_boss_enemy;
+      basic_enemy;
+      boss_enemy;
     ]
 
 let all_textures_path =

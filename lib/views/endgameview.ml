@@ -23,7 +23,7 @@ module Endgameview :
   type draw_params = Goals.t * Game.state * Textures.t
 
   let init () =
-    let gv = Goalsview.Goalsview.init (160, 180, 20) in
+    let gv = Goalsview.Goalsview.init (210, 40, 0.5) in
     let menu_button = Button.init 190 350 100 60 "Menu" Menu in
     let buttons = [ menu_button ] in
     { buttons; goals_view = gv }
