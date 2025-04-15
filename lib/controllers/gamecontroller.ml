@@ -21,6 +21,14 @@ module Gamecontroller :
       let action = Gameview.handle_event gv in
       match action with
       | Menu -> (Collectibles.init (), false)
+      | Help_4 ->
+          let hc = Helpcontroller.Helpcontroller.init 4 in
+          Helpcontroller.Helpcontroller.run hc textures;
+          loop gc textures
+      | Help_5 ->
+          let hc = Helpcontroller.Helpcontroller.init 5 in
+          Helpcontroller.Helpcontroller.run hc textures;
+          loop gc textures
       | _ -> (
           let new_gc = handle_action action gc textures in
           match handle_end new_gc textures with
@@ -75,8 +83,8 @@ module Gamecontroller :
         (* update of the coordinate stack *)
         let new_game = Game.update_coordinate_stack coord gc.game in
         { gc with game = new_game }
-    | Menu -> failwith "Menu"
     | None -> gc
+    | _ -> failwith "unreachable"
 
   (* Fonction principale *)
   let run gc textures =

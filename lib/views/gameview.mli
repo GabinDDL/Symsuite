@@ -3,6 +3,8 @@ module type S = sig
     | UpdateGame
     | UpdateCoordinateStack of Models.Coordinate.t
     | Menu
+    | Help_4
+    | Help_5
     | None
         (** type used to connect the view and the controller
             - [UpdateGame] : asked to the controller to update the game

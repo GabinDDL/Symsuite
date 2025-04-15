@@ -151,6 +151,10 @@ module Menucontroller :
       | Save ->
           save_game mc.player;
           loop mc textures
+      | Help_1 ->
+          let hc = Helpcontroller.Helpcontroller.init 1 in
+          Helpcontroller.Helpcontroller.run hc textures;
+          loop mc textures
       | Back -> ()
       | _ -> loop mc textures
 

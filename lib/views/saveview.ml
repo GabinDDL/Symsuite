@@ -58,7 +58,8 @@ module Saveview :
   let draw_player_info (p_opt : Models.Player.t option) x y =
     match p_opt with
     | None ->
-        draw_text "No data" (x + 82) (y + 40) 20 (Color.create 160 150 150 255)
+        draw_text "Start a new game" (x + 30) (y + 40) 20
+          (Color.create 160 150 150 255)
     | Some p ->
         draw_text
           (Format.asprintf "%a" Models.Collectibles.pretty_print
@@ -70,9 +71,9 @@ module Saveview :
           (x + 10) (y + 20) 20
           (Color.create 255 255 255 255)
 
-  let display_delete (p_opt : Models.Player.t option) button =
-    if p_opt != None then
-      Button.draw_button_wcolor button (Button.color_to_int 255 107 62 100)
+  let display_delete (_ : Models.Player.t option) button =
+    (* if p_opt != None then*)
+    Button.draw_button_wcolor button (Button.color_to_int 255 107 62 100)
 
   let draw (sv : t)
       ( (p_opt1 : Models.Player.t option),
@@ -94,6 +95,9 @@ module Saveview :
     draw_player_info p_opt1 130 300;
     draw_player_info p_opt2 130 420;
     draw_player_info p_opt3 130 540;
+
+    draw_text "Choose a save slot to start your adventure." 55 255 19
+      Color.white;
     end_drawing ()
 
   let handle_event (sv : t) =

@@ -6,6 +6,8 @@ module type S = sig
     | UpdateGame
     | UpdateCoordinateStack of Coordinate.t
     | Menu
+    | Help_4
+    | Help_5
     | None
         (** type used to connect the view and the controller
             - [UpdateGame] : asked to the controller to update the game
@@ -31,6 +33,8 @@ module Gameview :
     | UpdateGame
     | UpdateCoordinateStack of Coordinate.t
     | Menu
+    | Help_4
+    | Help_5
     | None
 
   type t = {
@@ -57,10 +61,13 @@ module Gameview :
   (* Gameview functions *)
 
   let init (boardview, goalsview, nbmovesview, enemiesview, alliesview) =
-    let button1 =
+    let b_menu =
       Button.init (Config.Globals.screen_width - 100) 0 100 60 "Menu" Menu
     in
-    let buttons = [ button1 ] in
+    let b_help_4 = Button.init 460 330 30 30 "#193#" Help_4 in
+    let b_help_5 = Button.init 74 2 30 30 "#193#" Help_5 in
+
+    let buttons = [ b_menu; b_help_4; b_help_5 ] in
     {
       buttons;
       board_view = boardview;
