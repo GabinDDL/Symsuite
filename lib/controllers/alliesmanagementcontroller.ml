@@ -52,6 +52,14 @@ module Alliesmanagementcontroller :
           change_ally_booster_type ac 4 textures
       | Alliesmanagementview.Change_booster_zone_A4 ->
           change_ally_booster_zone ac 4 textures
+      | Alliesmanagementview.Help_2 ->
+          let hc = Helpcontroller.Helpcontroller.init 2 in
+          Helpcontroller.Helpcontroller.run hc textures;
+          loop ac textures
+      | Alliesmanagementview.Help_3 ->
+          let hc = Helpcontroller.Helpcontroller.init 3 in
+          Helpcontroller.Helpcontroller.run hc textures;
+          loop ac textures
       | _ -> loop ac textures
 
   and upgrade_ally ac idx textures =

@@ -16,6 +16,8 @@ module type S = sig
     | Change_booster_type_A4
     | Change_booster_zone_A4
     | Menu
+    | Help_2
+    | Help_3
     | None
 
   include View.ControllerView with type action := action

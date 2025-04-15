@@ -13,3 +13,4 @@ module Tileview = Tileview.Tileview
 module Alliesmanagementview = Alliesmanagementview.Alliesmanagementview
 module Saveview = Saveview.Saveview
 module Deletesaveview = Deletesaveview.Deletesaveview
+module Helpview = Helpview.Helpview

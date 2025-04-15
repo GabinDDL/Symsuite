@@ -8,6 +8,7 @@ module type S = sig
     | Level_Up
     | Save
     | Back
+    | Help_1
     | None
 
   include View.ControllerView with type action := action

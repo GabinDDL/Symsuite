@@ -18,6 +18,8 @@ module type S = sig
     | Change_booster_type_A4
     | Change_booster_zone_A4
     | Menu
+    | Help_2
+    | Help_3
     | None
 
   include View.ControllerView with type action := action
@@ -44,6 +46,8 @@ module Alliesmanagementview :
     | Change_booster_type_A4
     | Change_booster_zone_A4
     | Menu
+    | Help_2
+    | Help_3
     | None
 
   type t = {
@@ -58,22 +62,24 @@ module Alliesmanagementview :
   let init _ =
     let b_menu = Button.init 0 0 80 50 "MENU" Menu in
     let b_upg0 = Button.init 25 380 50 50 "UP" Upgrade_A0 in
-    let b_chb0 = Button.init 12 470 60 60 "" Change_booster_type_A0 in
-    let b_chzb0 = Button.init 12 550 60 60 "" Change_booster_zone_A0 in
+    let b_chb0 = Button.init 12 490 60 60 "" Change_booster_type_A0 in
+    let b_chzb0 = Button.init 12 570 60 60 "" Change_booster_zone_A0 in
     let b_upg1 = Button.init 125 380 50 50 "UP" Upgrade_A1 in
-    let b_chb1 = Button.init 112 470 60 60 "" Change_booster_type_A1 in
-    let b_chzb1 = Button.init 112 550 60 60 "" Change_booster_zone_A1 in
+    let b_chb1 = Button.init 112 490 60 60 "" Change_booster_type_A1 in
+    let b_chzb1 = Button.init 112 570 60 60 "" Change_booster_zone_A1 in
     let b_upg2 = Button.init 225 380 50 50 "UP" Upgrade_A2 in
-    let b_chb2 = Button.init 212 470 60 60 "" Change_booster_type_A2 in
-    let b_chzb2 = Button.init 212 550 60 60 "" Change_booster_zone_A2 in
+    let b_chb2 = Button.init 212 490 60 60 "" Change_booster_type_A2 in
+    let b_chzb2 = Button.init 212 570 60 60 "" Change_booster_zone_A2 in
     let b_upg3 = Button.init 325 380 50 50 "UP" Upgrade_A3 in
-    let b_chb3 = Button.init 312 470 60 60 "" Change_booster_type_A3 in
-    let b_chzb3 = Button.init 312 550 60 60 "" Change_booster_zone_A3 in
+    let b_chb3 = Button.init 312 490 60 60 "" Change_booster_type_A3 in
+    let b_chzb3 = Button.init 312 570 60 60 "" Change_booster_zone_A3 in
     let b_upg4 = Button.init 425 380 50 50 "UP" Upgrade_A4 in
-    let b_chb4 = Button.init 412 470 60 60 "" Change_booster_type_A4 in
-    let b_chzb4 = Button.init 412 550 60 60 "" Change_booster_zone_A4 in
+    let b_chb4 = Button.init 412 490 60 60 "" Change_booster_type_A4 in
+    let b_chzb4 = Button.init 412 570 60 60 "" Change_booster_zone_A4 in
+    let b_help_2 = Button.init 460 150 30 30 "#193#" Help_2 in
+    let b_help_3 = Button.init 460 450 30 30 "#193#" Help_3 in
 
-    let buttons = [ b_menu ] in
+    let buttons = [ b_menu; b_help_2; b_help_3 ] in
     let upgrade_buttons = [ b_upg0; b_upg1; b_upg2; b_upg3; b_upg4 ] in
     let change_booster_buttons =
       [
@@ -157,7 +163,7 @@ module Alliesmanagementview :
     Option.iter
       (fun texture_type ->
         draw_texture_ex texture_type
-          (Vector2.create (float x_pos) (float y_pos +. 273.))
+          (Vector2.create (float x_pos) (float y_pos +. 293.))
           0.
           (float scale /. 13.5)
           Color.white)
@@ -165,7 +171,7 @@ module Alliesmanagementview :
     Option.iter
       (fun texture_zone ->
         draw_texture_ex texture_zone
-          (Vector2.create (float x_pos) (float y_pos +. 353.))
+          (Vector2.create (float x_pos) (float y_pos +. 373.))
           0.
           (float scale /. 13.5)
           Color.white)
@@ -213,7 +219,7 @@ module Alliesmanagementview :
         draw_upgrade_buttons player tl (idx + 1)
     | [] -> ()
 
-  let draw (mv : t) (p, error_msg, textures) =
+  let draw (mv : t) (p, _, textures) =
     begin_drawing ();
     clear_background Color.raywhite;
     draw_background mv textures;
@@ -229,7 +235,9 @@ module Alliesmanagementview :
       10 80 20 Color.black;
     draw_allies p 15 200 0 (Models.Player.get_allies p) textures;
     draw_upgrade_buttons p mv.upgrade_buttons 0;
-    draw_text error_msg 300 10 14 Color.black;
+    (*draw_text error_msg 300 10 14 Color.black;*)
+    draw_text "Customize your allies' abilities to fit your strategy." 20 455 18
+      Color.white;
 
     end_drawing ()
 
