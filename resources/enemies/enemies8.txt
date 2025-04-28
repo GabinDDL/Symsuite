@@ -1,0 +1,3 @@
+Nice,BASIC,LIGHT,22;
+Night,BASIC,DARK,22;
+Helldog,BOSS,FIRE,54;

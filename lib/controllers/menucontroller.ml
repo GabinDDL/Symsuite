@@ -44,7 +44,7 @@ module Menucontroller :
     Game.init_profile lvl ("Level" ^ string_of_int lvl) game_content
 
   let init (player : Player.t) =
-    let level_max = 5 in
+    let level_max = 8 in
     let level_pointer = 1 in
 
     let mv = Menuview.init () in

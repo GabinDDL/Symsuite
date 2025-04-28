@@ -34,8 +34,8 @@ module Gamecontroller :
           match handle_end new_gc textures with
           | 0 ->
               ( Collectibles.increase_silver_coins
-                  (Collectibles.increase_copper_coins (Collectibles.init ()) 60)
-                  60,
+                  (Collectibles.increase_copper_coins (Collectibles.init ()) 30)
+                  10,
                 true (*the amount is only for test*) )
           | 1 -> (Collectibles.init (), false)
           | _ -> loop new_gc textures)

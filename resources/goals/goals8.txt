@@ -1,0 +1,2 @@
+OBSTACLE:21;
+BOSS:1;

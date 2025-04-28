@@ -1,0 +1,2 @@
+Squishy,BASIC,WATER,18;
+Satan,BOSS,FIRE,30;
