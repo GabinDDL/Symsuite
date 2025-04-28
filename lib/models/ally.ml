@@ -119,7 +119,11 @@ let increase_level collectibles profile =
   if can_increase_level collectibles profile then
     (* Returns the profile with level incremented and collectibles
        with coins used *)
-    ( { profile with level = profile.level + 1 },
+    ( {
+        profile with
+        level = profile.level + 1;
+        stat = { attack = profile.stat.attack + ((profile.level + 1) * 3 / 2) };
+      },
       Collectibles.decrease_silver_coins
         (Collectibles.decrease_copper_coins collectibles
            (get_copper_coins_needed_to_level_up profile.level))
