@@ -45,8 +45,11 @@ val water_boss_enemy : string
 val basic_enemy : string
 val boss_enemy : string
 
-val get_all_textures : unit -> t
-(** Load every textures *)
+val get_all : unit -> t
+(** Load every textures of game and returns them *)
 
 val find : t -> string -> Texture.t option
 (** Search a texture of the structure from its texture name *)
+
+val unload : t -> unit
+(** Unload every given textures *)

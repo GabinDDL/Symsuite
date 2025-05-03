@@ -112,9 +112,12 @@ let all_textures_path =
          ally_textures_path;
        ]
 
-let get_all_textures () : t =
+let get_all () : t =
   Zipperlist.from_list
     (List.map (fun e -> (e, load_texture e)) all_textures_path)
 
 let find textures texture_name =
   Zipperlist.assoc_find textures (texture_name_to_path texture_name)
+
+let unload textures =
+    Zipperlist.assoc_iter unload_texture textures
