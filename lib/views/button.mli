@@ -24,7 +24,7 @@ val draw_list : 'a t list -> (unit -> unit) -> unit
 val contain : Vector2.t -> 'a t -> bool
 (** [contain point button] return true if [point] is contained in [button]*)
 
-val trigger_list : 'a t list -> Vector2.t -> 'a
+val trigger_list : 'a t list -> Vector2.t -> Sounds.t -> 'a option
 (** [trigger_list buttons point] return the first button's action that contain
     the [point], raise Not_found if no button contain [point]*)
 

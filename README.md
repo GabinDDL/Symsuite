@@ -245,3 +245,4 @@ What's more, there are no APIs in OCaml implementing this game or certain parts 
 ## Mention
 
 - Izaura Servanton for the name
+- The Noise distillery for musics Upbeat Chill and Harrowing Mystery of playlist The Elementalists

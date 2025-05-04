@@ -35,9 +35,11 @@ let draw st (bv : 'a t) =
 let draw_list (bvlst : 'a t list) style =
   List.iter (fun bv -> draw style bv) bvlst
 
-let trigger_list (bvlst : 'a t list) (point : Vector2.t) =
-  let button = List.find (contain point) bvlst in
-  button.action
+let trigger_list (bvlst : 'a t list) (point : Vector2.t) (sounds : Sounds.t) =
+  let button = List.find_opt (contain point) bvlst in
+  let button_sound = Sounds.find sounds Sounds.button_click in
+  Option.iter (fun _ -> Sounds.can_play_sound button_sound) button;
+  Option.map (fun b -> b.action) button
 
 let draw_button_wcolor button color =
   draw (fun _ -> Raygui.set_style (Button `Base_color_normal) color) button

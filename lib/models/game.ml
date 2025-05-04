@@ -92,6 +92,8 @@ let update_coordinate_stack coordinate game =
     }
   else game
 
+let get_coordinate_stack_length game = Stack.length game.coordinate_stack
+
 let update game =
   if List.length game.coordinate_stack < 3 then
     ({ game with coordinate_stack = [] }, [])

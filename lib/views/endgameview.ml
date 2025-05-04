@@ -44,13 +44,15 @@ module Endgameview :
     Button.draw_list ev.buttons (fun _ -> ());
     end_drawing ()
 
-  let handle_event (ev : t) =
+  let handle_event (ev : t) sounds =
     let mouse_x = get_mouse_x () in
     let mouse_y = get_mouse_y () in
     if is_mouse_button_released MouseButton.Left then
-      try
-        Button.trigger_list ev.buttons
-          (Vector2.create (float mouse_x) (float mouse_y))
-      with _ -> None
+      Option.fold
+        ~some:(fun e -> e)
+        ~none:None
+        (Button.trigger_list ev.buttons
+           (Vector2.create (float mouse_x) (float mouse_y))
+           sounds)
     else None
 end

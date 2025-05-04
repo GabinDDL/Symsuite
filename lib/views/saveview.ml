@@ -100,14 +100,16 @@ module Saveview :
       Color.white;
     end_drawing ()
 
-  let handle_event (sv : t) =
+  let handle_event (sv : t) (sounds : Sounds.t) =
     let mouse_x = get_mouse_x () in
     let mouse_y = get_mouse_y () in
     if is_mouse_button_released MouseButton.Left then
-      try
-        Button.trigger_list
-          (sv.b_delete1 :: sv.b_delete2 :: sv.b_delete3 :: sv.buttons)
-          (Vector2.create (float mouse_x) (float mouse_y))
-      with _ -> None
+      Option.fold
+        ~some:(fun e -> e)
+        ~none:None
+        (Button.trigger_list
+           (sv.b_delete1 :: sv.b_delete2 :: sv.b_delete3 :: sv.buttons)
+           (Vector2.create (float mouse_x) (float mouse_y))
+           sounds)
     else None
 end

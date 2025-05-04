@@ -7,6 +7,7 @@ val pop : 'a stack -> 'a * 'a stack
 val peek : 'a stack -> 'a option
 val is_empty : 'a stack -> bool
 val truncate : 'a -> 'a stack -> 'a stack
+val length : 'a stack -> int
 val is_in : 'a -> 'a stack -> bool
 
 val pp :

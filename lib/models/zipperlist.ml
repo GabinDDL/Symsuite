@@ -39,7 +39,7 @@ let rec assoc_iter_right f l =
   | _, [] -> ()
   | _, (_, e) :: _ ->
       f e;
-     assoc_iter_right f (mv_right l)
+      assoc_iter_right f (mv_right l)
 
 let assoc_iter f l =
   assoc_iter_left f l;

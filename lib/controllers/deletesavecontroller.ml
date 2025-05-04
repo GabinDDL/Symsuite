@@ -1,5 +1,6 @@
 open Raylib
-open Views.Viewcollection
+open Views
+open Viewcollection
 
 module Deletesavecontroller :
   Controller.Controller with type init_params = unit with type run_result = bool =
@@ -12,18 +13,21 @@ struct
     let dsv = Deletesaveview.init () in
     { view = dsv }
 
-  let rec loop dsc textures =
+  let rec loop dsc textures sounds music =
     if window_should_close () then false
     else
       let dsv = dsc.view in
       Deletesaveview.draw dsv textures;
-      let action = Deletesaveview.handle_event dsv in
+      let action = Deletesaveview.handle_event dsv sounds in
       match action with
       | Deletesaveview.Confirm -> true
       | Deletesaveview.Cancel -> false
-      | _ -> loop dsc textures
+      | _ ->
+          Musics.can_update music;
+          loop dsc textures sounds music
 
-  let run dsc textures =
-    let b = loop dsc textures in
+  let run dsc textures sounds musics =
+    let music = Musics.find musics Musics.menus in
+    let b = loop dsc textures sounds music in
     b
 end
