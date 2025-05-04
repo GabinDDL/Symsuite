@@ -51,6 +51,19 @@ If need be, you can invoke Dune to re-format the whole codebase:
 $ dune fmt
 ```
 
+If you need to install new project dependencies, use the following command:
+
+```
+$ opam install . --deps-only --with-test --with-doc
+```
+
+If you need to update dependencies versions, run the following command:
+```
+$ opam update
+```
+
+If you need to remove unused
+
 ## Building Symsuite
 
 To build the project, type:
