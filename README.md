@@ -82,16 +82,10 @@ instead.
 
 ## Running Symsuite
 
-To run the project model, type:
+To run the project, type:
 
 ```
 $ dune exec symsuite
-```
-
-To run the project ui, type:
-
-```
-$ dune exec ui
 ```
 
 ## Running the tests
