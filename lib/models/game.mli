@@ -54,6 +54,9 @@ val update_coordinate_stack : Coordinate.t -> t -> t
 (** [update_coordinate_stack coord game ] return a new game where the
     coordinate_stack is updated according to [coord] *)
 
+val get_coordinate_stack_length : t -> int
+(** [get_coordinate_stack_length game] return length of game coordinate stack *)
+
 val update : t -> t * Coordinate.t list
 (** [update game coords] return a updated [game] and the list of destructed
     cases coordinate sorted by y axe *)

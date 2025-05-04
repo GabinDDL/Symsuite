@@ -1,6 +1,7 @@
 open Raylib
 open Models
-open Views.Viewcollection
+open Views
+open Viewcollection
 
 module Menucontroller :
   Controller.Controller
@@ -85,19 +86,21 @@ module Menucontroller :
       close_out oc
     with _ -> ()
 
-  let rec loop (mc : t) textures =
+  let rec loop (mc : t) textures sounds musics music =
     if window_should_close () then ()
     else
       let mv = mc.view in
       Menuview.draw mv (mc.player, mc.level_pointer, mc.level_max, textures);
-      let action = Menuview.handle_event mv in
+      let action = Menuview.handle_event mv sounds in
       match action with
       | Menuview.Play ->
+          Musics.can_stop music;
           let won_collectibles, haswon =
             Gamecontroller.Gamecontroller.run
               (get_gamecontroller_from_level_pointer mc.level_pointer mc.player)
-              textures
+              textures sounds musics
           in
+          Musics.can_play music;
           let new_player =
             Player.increase_collectibles mc.player won_collectibles
           in
@@ -106,7 +109,8 @@ module Menucontroller :
           in
           save_game new_player;
           let new_mc = { mc with player = new_player } in
-          loop new_mc textures
+          Musics.can_update music;
+          loop new_mc textures sounds musics music
       | Menuview.Next ->
           let new_level_pointer =
             if
@@ -116,25 +120,27 @@ module Menucontroller :
             else mc.level_pointer
           in
           let new_mc = { mc with level_pointer = new_level_pointer } in
-          loop new_mc textures
+          Musics.can_update music;
+          loop new_mc textures sounds musics music
       | Menuview.Previous ->
           let new_level_pointer =
             if mc.level_pointer > 1 then mc.level_pointer - 1
             else mc.level_pointer
           in
           let new_mc = { mc with level_pointer = new_level_pointer } in
-          loop new_mc textures
+          Musics.can_update music;
+          loop new_mc textures sounds musics music
       | Menuview.Allies ->
           let new_player =
             Alliesmanagementcontroller.Alliesmanagementcontroller.run
               (Alliesmanagementcontroller.Alliesmanagementcontroller.init
                  mc.player)
-              textures
+              textures sounds musics
           in
           save_game new_player;
           let new_mc = { mc with player = new_player } in
-
-          loop new_mc textures
+          Musics.can_update music;
+          loop new_mc textures sounds musics music
       | Menuview.Add_Coins ->
           let new_collectibles =
             Collectibles.increase_silver_coins
@@ -145,20 +151,28 @@ module Menucontroller :
             Player.increase_collectibles mc.player new_collectibles
           in
           let new_mc = { mc with player = new_player } in
-          loop new_mc textures
+          Musics.can_update music;
+          loop new_mc textures sounds musics music
       | Menuview.Level_Up ->
-          loop { mc with player = Player.increase_level mc.player } textures
+          Musics.can_update music;
+          loop
+            { mc with player = Player.increase_level mc.player }
+            textures sounds musics music
       | Save ->
           save_game mc.player;
-          loop mc textures
+          Musics.can_update music;
+          loop mc textures sounds musics music
       | Help_1 ->
-          let hc = Helpcontroller.Helpcontroller.init 1 in
-          Helpcontroller.Helpcontroller.run hc textures;
-          loop mc textures
+          let hc = Helpcontroller.Helpcontroller.init (1, Musics.menus) in
+          Helpcontroller.Helpcontroller.run hc textures sounds musics;
+          Musics.can_update music;
+          loop mc textures sounds musics music
       | Back -> ()
-      | _ -> loop mc textures
+      | _ ->
+          Musics.can_update music;
+          loop mc textures sounds musics music
 
-  let run (mc : t) textures =
-    Random.self_init ();
-    loop mc textures
+  let run (mc : t) textures sounds musics =
+    let music = Musics.find musics Musics.menus in
+    loop mc textures sounds musics music
 end

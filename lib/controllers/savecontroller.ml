@@ -1,6 +1,7 @@
 open Raylib
 open Models
-open Views.Viewcollection
+open Views
+open Viewcollection
 
 module Savecontroller :
   Controller.Controller with type init_params = unit with type run_result = unit =
@@ -45,12 +46,12 @@ struct
     in
     player
 
-  let rec start_with_save sc (i : int) textures =
+  let rec start_with_save sc (i : int) textures sounds musics =
     let p =
       match get_save sc i with None -> init_new_player i | Some p -> p
     in
     let mc = Menucontroller.Menucontroller.init p in
-    Menucontroller.Menucontroller.run mc textures
+    Menucontroller.Menucontroller.run mc textures sounds musics
 
   and get_save sc (i : int) =
     match i with
@@ -66,29 +67,36 @@ struct
     | i when i = 3 -> { sc with save3 = None }
     | _ -> sc
 
-  let rec loop (sc : t) textures =
+  let rec loop (sc : t) textures sounds musics music =
     if window_should_close () then ()
     else
       let sv = sc.view in
       Saveview.draw sv (sc.save1, sc.save2, sc.save3, textures);
-      let action = Saveview.handle_event sv in
+      let action = Saveview.handle_event sv sounds in
       match action with
       | Continue i ->
-          start_with_save sc i textures;
-          loop (init ()) textures
+          start_with_save sc i textures sounds musics;
+          Musics.can_update music;
+          loop (init ()) textures sounds musics music
       | Delete i ->
           let confirm =
             let dsc = Deletesavecontroller.Deletesavecontroller.init () in
-            Deletesavecontroller.Deletesavecontroller.run dsc textures
+            Deletesavecontroller.Deletesavecontroller.run dsc textures sounds
+              musics
           in
           if confirm then (
             delete_save ("save" ^ string_of_int i ^ ".ser");
             let (new_sc : t) = reset_save sc i in
-            loop new_sc textures)
-          else loop sc textures
-      | _ -> loop sc textures
+            Musics.can_update music;
+            loop new_sc textures sounds musics music)
+          else Musics.can_update music;
+          loop sc textures sounds musics music
+      | _ ->
+          Musics.can_update music;
+          loop sc textures sounds musics music
 
-  let run (mc : t) textures =
-    Random.self_init ();
-    loop mc textures
+  let run (mc : t) textures sounds musics =
+    let music = Musics.find_with_reset musics Musics.menus in
+    loop mc textures sounds musics music;
+    Musics.can_stop music
 end

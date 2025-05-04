@@ -21,5 +21,5 @@ module type ControllerView = sig
 
   type action
 
-  val handle_event : t -> action
+  val handle_event : t -> Sounds.t -> action
 end
