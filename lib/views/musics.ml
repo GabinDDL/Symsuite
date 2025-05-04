@@ -3,6 +3,7 @@ open Models
 
 type t = (string * Music.t) Zipperlist.t
 
+let music_volume = 0.35
 let musics_path = "resources/ui/musics/"
 let musics_name_to_path music_name = musics_path ^ music_name ^ ".mp3"
 
@@ -21,7 +22,7 @@ let get_all () : t =
     (List.map
        (fun e ->
          let loaded = load_music_stream e in
-         set_music_volume loaded 0.35;
+         set_music_volume loaded music_volume;
          (e, loaded))
        musics_path)
 
