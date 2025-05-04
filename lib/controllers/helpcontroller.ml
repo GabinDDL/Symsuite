@@ -3,9 +3,16 @@ open Views
 open Viewcollection
 
 module Helpcontroller :
-  Controller.Controller with type init_params = int * string with type run_result = unit =
-struct
-    type t = { page_idx : int; total_page : int; view : Helpview.t; name_music_played : string }
+  Controller.Controller
+    with type init_params = int * string
+    with type run_result = unit = struct
+  type t = {
+    page_idx : int;
+    total_page : int;
+    view : Helpview.t;
+    name_music_played : string;
+  }
+
   type init_params = int * string
   type run_result = unit
 

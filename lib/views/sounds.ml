@@ -22,6 +22,7 @@ let get_all () : t =
 let find sounds sound_name =
   Zipperlist.assoc_find sounds (sounds_name_to_path sound_name)
 
-let can_play_sound sound_opt = Option.iter (fun s -> Raylib.play_sound s) sound_opt
+let can_play_sound sound_opt =
+  Option.iter (fun s -> Raylib.play_sound s) sound_opt
 
 let unload sounds = Zipperlist.assoc_iter unload_sound sounds

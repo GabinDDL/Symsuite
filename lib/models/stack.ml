@@ -23,7 +23,7 @@ let truncate e stack =
   in
   aux stack
 
-let length stack = List.length stack 
+let length stack = List.length stack
 
 let pp pp_element fmt stack =
   List.iter (Format.fprintf fmt "%a;" pp_element) stack
