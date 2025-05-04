@@ -33,6 +33,17 @@ module Endgamecontroller :
           loop ec textures sounds music
 
   let run ec textures sounds musics =
-    let music = Musics.find musics Musics.ingame in
-    loop ec textures sounds music
+    match ec.state with
+    | Ingame ->
+        let music = Musics.find musics Musics.ingame in
+        loop ec textures sounds music
+    | Won ->
+        let music = Musics.find_with_reset musics Musics.win in
+        loop ec textures sounds music;
+        Musics.can_stop music
+    | Lost ->
+        let music = Musics.find musics Musics.ingame in
+        Musics.can_set_music_pitch music 0.75;
+        loop ec textures sounds music;
+        Musics.can_set_music_pitch music 1.
 end

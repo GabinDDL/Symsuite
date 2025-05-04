@@ -13,7 +13,8 @@ let change_musics_path musics_path =
 
 let menus = "menus"
 let ingame = "ingame"
-let musics_path = change_musics_path [ menus; ingame ]
+let win = "win"
+let musics_path = change_musics_path [ menus; ingame; win ]
 
 let get_all () : t =
   Zipperlist.from_list
@@ -35,4 +36,5 @@ let find_with_reset musics music_name =
 let can_update mopt = Option.iter (fun m -> update_music_stream m) mopt
 let can_play mopt = Option.iter (fun m -> play_music_stream m) mopt
 let can_stop mopt = Option.iter (fun m -> stop_music_stream m) mopt
+let can_set_music_pitch mopt p = Option.iter (fun m -> set_music_pitch m p) mopt
 let unload musics = Zipperlist.assoc_iter unload_music_stream musics

@@ -7,6 +7,7 @@ type t
 
 val menus : string
 val ingame : string
+val win : string
 
 val get_all : unit -> t
 (** Load every music of game and returns them *)
@@ -25,6 +26,9 @@ val can_play : Music.t option -> unit
 
 val can_stop : Music.t option -> unit
 (** If given music is Some m, stop m *)
+
+val can_set_music_pitch : Music.t option -> float -> unit
+(** If given music is Some m, set the pith to another value *)
 
 val unload : t -> unit
 (** Unload every given musics *)
