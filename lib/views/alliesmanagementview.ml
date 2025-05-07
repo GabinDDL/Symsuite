@@ -60,24 +60,24 @@ module Alliesmanagementview :
   type draw_params = Models.Player.t * string * Textures.t
 
   let init _ =
-    let b_menu = Button.init 0 0 80 50 "MENU" Menu in
-    let b_upg0 = Button.init 25 380 50 50 "UP" Upgrade_A0 in
-    let b_chb0 = Button.init 12 490 60 60 "" Change_booster_type_A0 in
-    let b_chzb0 = Button.init 12 570 60 60 "" Change_booster_zone_A0 in
-    let b_upg1 = Button.init 125 380 50 50 "UP" Upgrade_A1 in
-    let b_chb1 = Button.init 112 490 60 60 "" Change_booster_type_A1 in
-    let b_chzb1 = Button.init 112 570 60 60 "" Change_booster_zone_A1 in
-    let b_upg2 = Button.init 225 380 50 50 "UP" Upgrade_A2 in
-    let b_chb2 = Button.init 212 490 60 60 "" Change_booster_type_A2 in
-    let b_chzb2 = Button.init 212 570 60 60 "" Change_booster_zone_A2 in
-    let b_upg3 = Button.init 325 380 50 50 "UP" Upgrade_A3 in
-    let b_chb3 = Button.init 312 490 60 60 "" Change_booster_type_A3 in
-    let b_chzb3 = Button.init 312 570 60 60 "" Change_booster_zone_A3 in
-    let b_upg4 = Button.init 425 380 50 50 "UP" Upgrade_A4 in
-    let b_chb4 = Button.init 412 490 60 60 "" Change_booster_type_A4 in
-    let b_chzb4 = Button.init 412 570 60 60 "" Change_booster_zone_A4 in
-    let b_help_2 = Button.init 460 150 30 30 "#193#" Help_2 in
-    let b_help_3 = Button.init 460 450 30 30 "#193#" Help_3 in
+    let b_menu = Button.init 420 0 80 50 "MENU" Menu in
+    let b_upg0 = Button.init 25 550 50 50 "UP" Upgrade_A0 in
+    let b_chb0 = Button.init 12 660 60 60 "" Change_booster_type_A0 in
+    let b_chzb0 = Button.init 12 730 60 60 "" Change_booster_zone_A0 in
+    let b_upg1 = Button.init 125 550 50 50 "UP" Upgrade_A1 in
+    let b_chb1 = Button.init 112 660 60 60 "" Change_booster_type_A1 in
+    let b_chzb1 = Button.init 112 730 60 60 "" Change_booster_zone_A1 in
+    let b_upg2 = Button.init 225 550 50 50 "UP" Upgrade_A2 in
+    let b_chb2 = Button.init 212 660 60 60 "" Change_booster_type_A2 in
+    let b_chzb2 = Button.init 212 730 60 60 "" Change_booster_zone_A2 in
+    let b_upg3 = Button.init 325 550 50 50 "UP" Upgrade_A3 in
+    let b_chb3 = Button.init 312 660 60 60 "" Change_booster_type_A3 in
+    let b_chzb3 = Button.init 312 730 60 60 "" Change_booster_zone_A3 in
+    let b_upg4 = Button.init 425 550 50 50 "UP" Upgrade_A4 in
+    let b_chb4 = Button.init 412 660 60 60 "" Change_booster_type_A4 in
+    let b_chzb4 = Button.init 412 730 60 60 "" Change_booster_zone_A4 in
+    let b_help_2 = Button.init 375 330 30 30 "#193#" Help_2 in
+    let b_help_3 = Button.init 460 620 30 30 "#193#" Help_3 in
 
     let buttons = [ b_menu; b_help_2; b_help_3 ] in
     let upgrade_buttons = [ b_upg0; b_upg1; b_upg2; b_upg3; b_upg4 ] in
@@ -171,7 +171,7 @@ module Alliesmanagementview :
     Option.iter
       (fun texture_zone ->
         draw_texture_ex texture_zone
-          (Vector2.create (float x_pos) (float y_pos +. 373.))
+          (Vector2.create (float x_pos) (float y_pos +. 363.))
           0.
           (float scale /. 13.5)
           Color.white)
@@ -232,11 +232,14 @@ module Alliesmanagementview :
     draw_text
       (Format.asprintf "%a" Models.Collectibles.pretty_print
          (Models.Player.get_collectibles p))
-      10 80 20 Color.black;
-    draw_allies p 15 200 0 (Models.Player.get_allies p) textures;
+      10 10 20 Color.black;
+    draw_allies p 15 370 0 (Models.Player.get_allies p) textures;
     draw_upgrade_buttons p mv.upgrade_buttons 0;
     (*draw_text error_msg 300 10 14 Color.black;*)
-    draw_text "Customize your allies' abilities to fit your strategy." 20 455 18
+    draw_text "Customize your allies' abilities to fit your strategy." 20 625 18
+      Color.white;
+
+    draw_text "Increase your allies' level." 130 340 18
       Color.white;
 
     end_drawing ()
