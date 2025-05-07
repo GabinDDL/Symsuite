@@ -239,8 +239,7 @@ module Alliesmanagementview :
     draw_text "Customize your allies' abilities to fit your strategy." 20 625 18
       Color.white;
 
-    draw_text "Increase your allies' level." 130 340 18
-      Color.white;
+    draw_text "Increase your allies' level." 130 340 18 Color.white;
 
     end_drawing ()
 
