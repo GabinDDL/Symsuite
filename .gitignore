@@ -38,7 +38,6 @@ _opam/
 *.aux
 *.log
 *.out
-*.pdf
 
 # Saves
 *.ser
