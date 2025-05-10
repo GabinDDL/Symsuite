@@ -253,3 +253,4 @@ What's more, there are no APIs in OCaml implementing this game or certain parts 
 
 - Izaura Servanton for the name
 - Best fiends ost for musics
+- Pauline Dudillieu for the landscape behind the game
